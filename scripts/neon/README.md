@@ -18,9 +18,9 @@ done
 
 ## Scène (temps 5)
 
-Le danseur d'origine est gardé. Le grain du projecteur et les traînées de mouvement autour de lui créaient des éclairs parasites : `clean.py` efface tous les traits dans le faisceau qui ne sont pas sur le danseur, en gardant les bords du projecteur, la scène et le public.
+Gilbert préfère les traits du néon d'origine (avant décembre 2026) pour cette scène. `depuis-ancien-neon.py` suit le centre lumineux de l'ancien néon (commit 40bb8b3) et le redessine avec le tube net :
 
 ```sh
-python3 scripts/neon/scene-scene/dancer.py 0.80 260 0.665   # silhouette du danseur (mask.npy)
-python3 scripts/neon/scene-scene/clean.py 0.665 12 60
+git show 40bb8b3:src/assets/images/neon/scene-scene.webp > /tmp/ancien.webp
+python3 scripts/neon/depuis-ancien-neon.py /tmp/ancien.webp src/assets/images/neon/scene-scene.webp 1800 0.28 40 1200 0.015
 ```

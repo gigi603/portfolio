@@ -3,7 +3,6 @@ scene-ecoute.webp 1800 1200 --k 8 --min-len 60 --sr 10
 scene-imagine.webp 1800 1200 --k 8 --min-len 60 --sr 10
 scene-cercle.webp 1800 1200 --k 8 --min-len 60 --sr 10
 scene-repete.webp 1800 1200 --k 6 --min-len 200 --sr 20 --pre 7 --hole 2500
-# scene-scene : éclairs retirés autour du danseur, voir scene-scene/ (python3 scripts/neon/scene-scene/dancer.py 0.80 260 0.665 && python3 scripts/neon/scene-scene/clean.py 0.665 12 60)
 toprock.png 1100 391 --k 4 --min-len 220 --sr 20
 popping.png 1100 383 --k 4 --min-len 220 --sr 20
 locking.webp 1100 314 --k 4 --min-len 220 --sr 20
@@ -13,3 +12,4 @@ moonwalk.png 900 108 --k 4 --min-len 160 --sr 16 --tube 4 --g1 2.4 --g2 6
 baskets.webp 800 80 --k 4 --min-len 120 --sr 16 --tube 3.4 --core 1.4 --g1 1.6 --g2 4
 casque.webp 800 80 --k 4 --min-len 120 --sr 16 --tube 3.4 --core 1.4 --g1 1.6 --g2 4
 vinyle.webp 800 80 --k 4 --min-len 120 --sr 16 --tube 3.4 --core 1.4 --g1 1.6 --g2 4
+# scene-scene : redessiné depuis l'ancien néon, voir README (depuis-ancien-neon.py)
