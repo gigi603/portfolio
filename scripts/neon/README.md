@@ -18,9 +18,9 @@ done
 
 ## Scène (temps 5)
 
-Gilbert préfère les traits du néon d'origine (avant décembre 2026) pour cette scène. `depuis-ancien-neon.py` suit le centre lumineux de l'ancien néon (commit 40bb8b3) et le redessine avec le tube net :
+Le danseur d'origine de `scene-scene` donnait trop de contours parasites (grain du projecteur, traînées de mouvement). Le décor (projecteur, scène, public) vient de l'illustration, et le danseur est remplacé par le tracé épuré de `toprock` posé sur la scène :
 
 ```sh
-git show 40bb8b3:src/assets/images/neon/scene-scene.webp > /tmp/ancien.webp
-python3 scripts/neon/depuis-ancien-neon.py /tmp/ancien.webp src/assets/images/neon/scene-scene.webp 1800 0.28 40 1200 0.015
+python3 scripts/neon/scene-scene/dancer.py 0.80 260 0.665   # repère la place du danseur (mask.npy)
+python3 scripts/neon/scene-scene/compose.py 0.665 30 toprock.png 1.0 0
 ```
