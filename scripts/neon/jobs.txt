@@ -1,0 +1,15 @@
+# fichier-source (src/assets/images/danse)  largeur-detection  largeur-sortie  options
+scene-ecoute.webp 1800 1200 --k 8 --min-len 60 --sr 10
+scene-imagine.webp 1800 1200 --k 8 --min-len 60 --sr 10
+scene-cercle.webp 1800 1200 --k 8 --min-len 60 --sr 10
+scene-repete.webp 1800 1200 --k 6 --min-len 200 --sr 20 --pre 7 --hole 2500
+scene-scene.webp 1800 1200 --k 6 --min-len 200 --sr 20 --pre 7 --hole 2500
+toprock.png 1100 391 --k 4 --min-len 220 --sr 20
+popping.png 1100 383 --k 4 --min-len 220 --sr 20
+locking.webp 1100 314 --k 4 --min-len 220 --sr 20
+running-man.webp 1100 540 --k 4 --min-len 220 --sr 20
+six-step.webp 1100 367 --k 4 --min-len 200 --sr 20
+moonwalk.png 900 108 --k 4 --min-len 160 --sr 16 --tube 4 --g1 2.4 --g2 6
+baskets.webp 800 80 --k 4 --min-len 120 --sr 16 --tube 3.4 --core 1.4 --g1 1.6 --g2 4
+casque.webp 800 80 --k 4 --min-len 120 --sr 16 --tube 3.4 --core 1.4 --g1 1.6 --g2 4
+vinyle.webp 800 80 --k 4 --min-len 120 --sr 16 --tube 3.4 --core 1.4 --g1 1.6 --g2 4

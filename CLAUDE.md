@@ -48,7 +48,7 @@ Depuis le 20/11/2026, l'accueil, la navigation et le contact sont en thème somb
 ## Skills disponibles (`.claude/skills/`)
 
 - `/etude-de-cas` : écrire ou revoir l'étude de cas d'un projet.
-- `/recherche-ux` : recherche UX/UI sourcée (5 recherches, 5 pages lues) et recommandation.
+- `/recherche-design` : recherche design ou UX sourcée, au moins 10 sites parcourus, chaque inspiration citée avec son lien, et une recommandation.
 - `/direction-visuelle` : 5 pistes visuelles ou palettes, contrastes WCAG calculés.
 - `/audit-ui` : audit d'un écran par rapport à la charte et aux bonnes pratiques.
 - `/publier` : mise en ligne sur `main`, seulement sur demande de Gilbert.

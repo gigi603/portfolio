@@ -11,7 +11,7 @@ Une direction = une intention en une phrase + une palette + une typographie + un
 ## Étapes
 
 1. **Pars de l'existant** : lis `.claude/rules/style-visuel.md`, `tailwind.config.js` et `src/index.css`. Note ce qui doit rester (violet `#9535D7`, bleu électrique `#6E8BFF`, fond `#0D0B17`, Urbanist, formes arrondies, univers danse/flow) sauf si Gilbert demande une rupture.
-2. **Recherche** : au moins 5 recherches web et 5 pages lues (tendances actuelles, références de portfolios, règles de contraste). Cite les sources.
+2. **Recherche** : applique la méthode de `/recherche-design` (au moins 10 sites parcourus : tendances actuelles, références de portfolios, règles de contraste). Cite chaque source avec son lien.
 3. **Propose 5 directions**, de la plus proche de l'existant à la plus audacieuse. Pour chacune :
    - nom court et intention (ce que le recruteur doit ressentir) ;
    - palette : fond, surface, texte principal, texte secondaire, accent, accent « néon », bordure, focus (hex) ;
