@@ -3,7 +3,7 @@ scene-ecoute.webp 1800 1200 --k 8 --min-len 60 --sr 10
 scene-imagine.webp 1800 1200 --k 8 --min-len 60 --sr 10
 scene-cercle.webp 1800 1200 --k 8 --min-len 60 --sr 10
 scene-repete.webp 1800 1200 --k 6 --min-len 200 --sr 20 --pre 7 --hole 2500
-scene-scene.webp 1800 1200 --k 6 --min-len 200 --sr 20 --pre 7 --hole 2500
+# scene-scene : danseur épuré, voir scene-scene/ (python3 scripts/neon/scene-scene/dancer.py 0.80 260 0.665 && python3 scripts/neon/scene-scene/compose.py 0.665 30 toprock.png 1.0 0)
 toprock.png 1100 391 --k 4 --min-len 220 --sr 20
 popping.png 1100 383 --k 4 --min-len 220 --sr 20
 locking.webp 1100 314 --k 4 --min-len 220 --sr 20

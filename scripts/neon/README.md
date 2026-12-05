@@ -15,3 +15,12 @@ grep -v '^#' scripts/neon/jobs.txt | while read f d o x; do
   python3 scripts/neon/neon.py src/assets/images/danse/$f src/assets/images/neon/${f%.*}.webp --detect $d --out-w $o $x
 done
 ```
+
+## Scène (temps 5)
+
+Le danseur d'origine de `scene-scene` donnait trop de contours parasites (grain du projecteur, traînées de mouvement). Le décor (projecteur, scène, public) vient de l'illustration, et le danseur est remplacé par le tracé épuré de `toprock` posé sur la scène :
+
+```sh
+python3 scripts/neon/scene-scene/dancer.py 0.80 260 0.665   # repère la place du danseur (mask.npy)
+python3 scripts/neon/scene-scene/compose.py 0.665 30 toprock.png 1.0 0
+```
