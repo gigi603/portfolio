@@ -18,9 +18,9 @@ done
 
 ## Scène (temps 5)
 
-Le danseur d'origine de `scene-scene` donnait trop de contours parasites (grain du projecteur, traînées de mouvement). Le décor (projecteur, scène, public) vient de l'illustration, et le danseur est remplacé par le tracé épuré de `toprock` posé sur la scène :
+Le danseur d'origine est gardé. Le grain du projecteur et les traînées de mouvement autour de lui créaient des éclairs parasites : `clean.py` efface tous les traits dans le faisceau qui ne sont pas sur le danseur, en gardant les bords du projecteur, la scène et le public.
 
 ```sh
-python3 scripts/neon/scene-scene/dancer.py 0.80 260 0.665   # repère la place du danseur (mask.npy)
-python3 scripts/neon/scene-scene/compose.py 0.665 30 toprock.png 1.0 0
+python3 scripts/neon/scene-scene/dancer.py 0.80 260 0.665   # silhouette du danseur (mask.npy)
+python3 scripts/neon/scene-scene/clean.py 0.665 12 60
 ```
