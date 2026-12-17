@@ -16,12 +16,31 @@ const projects = [
       videoMobile: '/videos/unfate-demo-mobile-{locale}.mp4',
       posterMobile: '/videos/unfate-demo-mobile-{locale}.jpg',
     },
-    // V1 (with the founder) next to V2 (rebuilt with Claude in Figma), shown inside the "evolution" section
+    // V1 (with the founder) next to V2 (rebuilt with Claude in Figma), shown inside the "evolution" section.
+    // zoomBefore/zoomAfter: crops of the area that changed, shown instead of the full screen on phones.
     evolution: {
       pairs: [
-        { key: 'lesson', before: require("@/assets/images/projects/unfate/v1-lecon.webp"), after: require("@/assets/images/projects/unfate/v2-lecon.webp") },
-        { key: 'quiz', before: require("@/assets/images/projects/unfate/v1-quiz.webp"), after: require("@/assets/images/projects/unfate/v2-quiz.webp") },
-        { key: 'certificate', before: require("@/assets/images/projects/unfate/v1-certificat.webp"), after: require("@/assets/images/projects/unfate/v2-certificat.webp") },
+        {
+          key: 'lesson',
+          before: require("@/assets/images/projects/unfate/v1-lecon.webp"),
+          after: require("@/assets/images/projects/unfate/v2-lecon.webp"),
+          zoomBefore: require("@/assets/images/projects/unfate/zoom-v1-lecon.webp"),
+          zoomAfter: require("@/assets/images/projects/unfate/zoom-v2-lecon.webp"),
+        },
+        {
+          key: 'quiz',
+          before: require("@/assets/images/projects/unfate/v1-quiz.webp"),
+          after: require("@/assets/images/projects/unfate/v2-quiz.webp"),
+          zoomBefore: require("@/assets/images/projects/unfate/zoom-v1-quiz.webp"),
+          zoomAfter: require("@/assets/images/projects/unfate/zoom-v2-quiz.webp"),
+        },
+        {
+          key: 'certificate',
+          before: require("@/assets/images/projects/unfate/v1-certificat.webp"),
+          after: require("@/assets/images/projects/unfate/v2-certificat.webp"),
+          zoomBefore: require("@/assets/images/projects/unfate/zoom-v1-certificat.webp"),
+          zoomAfter: require("@/assets/images/projects/unfate/zoom-v2-certificat.webp"),
+        },
       ],
       extras: [
         { key: 'system', src: require("@/assets/images/projects/unfate/v2-fondations.webp") },

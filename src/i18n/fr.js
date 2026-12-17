@@ -71,40 +71,22 @@ export default {
     "subtitle": "Deux coachs parisiennes racontent comment nous avons conçu leur site ensemble."
   },
   "skills": {
-    "count": "Temps",
+    "count": "Étape",
     "title": "Ce que je fais",
     "ux": {
-      "step": "Écouter",
       "name": "Comprendre et décider",
-      "description": "Je pars des utilisateurs : qui ils sont, ce qui les freine, ce dont ils ont besoin. Puis je tranche entre les options et je construis un parcours qui les aide pas à pas, pour que l'étape suivante soit toujours évidente.",
-      "tags": "Recherche UX | Parcours | Arbitrages"
-    },
-    "ui": {
-      "step": "Imaginer la choré",
-      "name": "Concevoir le système",
-      "description": "Je pilote Claude connecté à Figma : il génère les wireframes, les maquettes et les prototypes directement dans Figma, sur un design system tenu à jour pour que chaque écran trouve le bon rythme.",
-      "tags": "Design system | Claude + Figma | Wireframes | Prototypes"
-    },
-    "proto": {
-      "step": "Entrer dans le cercle",
-      "name": "Faire tester les prototypes",
-      "description": "Je fais tester mes prototypes à de vrais utilisateurs, en visio ou par un simple lien : le prototype s'ouvre directement sur un site, sans rien à installer. J'observe où ils hésitent et j'ajuste avant de développer. La réaction du cercle me dit si le parcours tient.",
-      "tags": "Tests utilisateurs | Prototypes Figma | Zoom | Itérations"
-    },
-    "test": {
-      "step": "Répéter",
-      "name": "Tester et ajuster",
-      "description": "Je définis ce qu'il faut vérifier, et mes agents QA et accessibilité le contrôlent : liens, traductions FR/EN, contrastes, navigation au clavier. Je relis chaque point sur mobile et sur ordinateur, puis je tranche ce qui doit être corrigé avant la mise en ligne.",
-      "tags": "QA | Accessibilité | Agents Claude | Revue mobile"
-    },
-    "dev": {
-      "step": "Monter sur scène",
-      "name": "Automatiser la production",
-      "description": "Claude Code développe ce que je conçois. Je fixe la direction, je suis chaque changement de près et rien ne part en ligne sans ma validation : un bon suivi aboutit à une bonne mise en scène.",
-      "tags": "Claude Code | Agents IA | Vue / Tailwind | Vercel"
+      "description": "Je pars des utilisateurs : qui ils sont, ce qui les freine, ce dont ils ont besoin. Puis je tranche entre les options et je construis un parcours qui les aide pas à pas, pour que l'étape suivante soit toujours évidente."
     },
     "subtitle": "Du problème jusqu'au produit en ligne : je décide, l'IA accélère, je vérifie tout.",
-    "tools": "Mes outils :"
+    "tools": "Mes outils :",
+    "design": {
+      "name": "Concevoir et faire tester",
+      "description": "Je conçois les parcours et les écrans dans Figma, sur un design system tenu à jour. Puis je fais tester les prototypes à de vrais utilisateurs, en visio ou par un simple lien : j'observe où ils hésitent et j'ajuste avant de développer."
+    },
+    "ship": {
+      "name": "Livrer avec Claude Code, en vérifiant tout",
+      "description": "Claude Code développe ce que je conçois. Je définis ce qu'il faut contrôler (liens, traductions FR/EN, contrastes, navigation au clavier), je relis chaque écran sur mobile et sur ordinateur, et rien ne part en ligne sans ma validation."
+    }
   },
   "about": {
     "title": "À propos",
@@ -112,7 +94,7 @@ export default {
     "cv": "Télécharger mon CV",
     "p1Start": "Je suis Gilbert, ",
     "p1Highlight": "product designer",
-    "p1End": " à Paris, avec un passé de développeur web. Je crée moi-même mon workflow et mes agents Claude, une petite équipe produit : recherche, design, rédaction, code et tests. C'est moi qui mène la danse : je fixe la direction, je tranche et je vérifie chaque livrable avant qu'il parte en ligne.",
+    "p1End": " à Paris, avec un passé de développeur web. Je crée moi-même mon workflow et mes agents Claude, une petite équipe produit : recherche, design, rédaction, code et tests. Je fixe la direction, je tranche et je vérifie chaque livrable avant qu'il parte en ligne.",
     "cta": "Me contacter",
     "chip1": "Design + rédaction",
     "chip2": "Du problème au produit en ligne"
@@ -521,7 +503,7 @@ export default {
         "decisions": "1. Un parcours toujours visible. Chaque cours se découpe en leçons numérotées, avec une barre de progression (« 3/6 completed ») et les étapes suivantes verrouillées : l'apprenant sait toujours où il en est et ce qui l'attend.\n2. S'entraîner avant d'être évalué. Une page d'entraînement précède l'examen, qui commence par des consignes claires, présente une question à la fois et se termine par les résultats et un certificat.\n3. Un catalogue pensé pour plusieurs formateurs. Les cartes de cours affichent le professeur, et l'apprenant retrouve ses cours en cours, favoris et terminés.\n4. Une inscription sans friction. Connexion avec Google ou par email, pour que l'apprenant arrive vite à son premier cours.\n5. Diversifier les moyens de paiement. C'était l'une des dernières étapes du projet : proposer plusieurs façons de payer, notamment des cryptomonnaies régulées comme les stablecoins en euro ou en dollar.",
         "evolution": "Le produit a été arrêté. J'ai ensuite repris le fichier Figma de moi-même, pour voir jusqu'où je pouvais aller en dirigeant Claude connecté à Figma.\n1. Auditer la V1. Claude a relevé les incohérences : 72 combinaisons de styles de texte, deux polices mélangées (Inter et Roboto), une police d'icônes manquante.\n2. Construire le design system. Sous ma direction, Claude a créé 34 couleurs de base, 23 tokens sémantiques, 39 styles de texte, les espacements, les ombres et 20 composants, puis les a appliqués aux 64 écrans sans changer leur apparence. J'ai fait comparer chaque écran à la V1 et vérifier les liens du prototype, puis j'ai validé le résultat.\n3. Aller plus loin grâce au système. Sur cette base, nous avons ajouté 33 écrans : connexion et inscription repensées, des versions mobiles, et un cours complet découpé en chapitres de deux ou trois leçons, chacune avec son état « terminé ». Les mêmes règles valent partout : la leçon en cours est en bleu, elle passe au vert une fois terminée, et la suivante ne s'active que lorsqu'on y arrive.",
         "outcome": "La V1 a posé les parcours de la plateforme avec le fondateur : catalogue, leçons, entraînement, examen et certificat. La V2 n'a pas été mise en ligne, c'est un travail personnel. Elle montre ce qu'un design system change : un nouvel écran se construit avec des composants existants au lieu de repartir de zéro, ce qui rend possible d'ajouter des cours et des formateurs sans perdre la cohérence.",
-        "retro": "Je poserais le design system dès le départ, avant les écrans : il aurait évité les 72 variantes de texte et rendu la plateforme plus facile à ouvrir à d'autres sujets que la crypto."
+        "retro": "Je testerais l'hypothèse avant de dessiner 64 écrans : quelques entretiens et une page d'inscription auraient montré plus tôt si les gens voulaient apprendre la DeFi. Et je poserais le design system dès le départ, pour ouvrir plus facilement la plateforme à d'autres sujets que la crypto."
       },
       "evolution": {
         "lesson": {
@@ -580,22 +562,17 @@ export default {
           "abordable",
           ", leçon après leçon"
         ],
-        "intro": "Une plateforme de cours en ligne qui relie un professeur à ses élèves, une entreprise à ses salariés ou un expert à tout particulier qui veut apprendre. J'ai conçu la V1 avec le fondateur, puis reconstruit une V2 sur un design system en dirigeant Claude.",
+        "intro": "Une plateforme de cours en ligne pour apprendre la DeFi pas à pas : j'ai conçu la V1 avec le fondateur, puis reconstruit une V2 sur un design system en dirigeant Claude.",
         "meta": {
-          "role": "Product design : moodboard, maquettes, prototype",
-          "client": "Le fondateur d'Unfate, porteur du projet",
-          "scope": "V1 avec le fondateur · V2 à mon initiative",
-          "tools": "Figma, Claude connecté à Figma",
-          "type": "Plateforme d'apprentissage en ligne",
-          "result": "64 écrans sur un design system, 33 écrans ajoutés"
+          "role": "Product design dans Figma : maquettes, prototype, puis design system de la V2",
+          "period": "V1 en 2023 [À CONFIRMER] · V2 en 2026",
+          "result": "Arrêté avant le lancement · V2 : 64 écrans repris, 33 ajoutés"
         },
         "context": {
           "title": "Un sujet qui intimide, une plateforme qui doit rester ouverte",
           "body": [
-            "Unfate est né de l'idée de son fondateur : un endroit où professeurs et entreprises mettent leurs cours à disposition, avec tout ce qu'il faut savoir sur un sujet au même endroit. Pour démarrer, nous avons mis en avant les cryptomonnaies, avec un premier cours sur la finance décentralisée (DeFi) en six étapes.",
-            "Nous travaillions dans un fichier Figma partagé : moodboard, maquettes et prototype y étaient commentés au fil de l'eau."
+            "La DeFi permet de faire fructifier son argent sans passer par une banque, mais en 2023 [À CONFIRMER] le grand public ne la connaissait pas, et encore moins ses possibilités de rendement. Avec le fondateur, nous avons fait un pari : si on éduque les gens, ils oseront. Unfate devait les accompagner pas à pas, en commençant par la crypto, puis s'ouvrir à d'autres sujets."
           ],
-          "callout": "La DeFi intimide. Le produit devait la rendre abordable, garder l'apprenant motivé d'une leçon à l'autre, et vérifier ce qu'il a retenu.",
           "cards": [
             {
               "tag": "frein",
@@ -617,30 +594,26 @@ export default {
               "title": "Rester générique",
               "text": "Accueillir plus tard d'autres sujets et d'autres formateurs."
             }
-          ]
+          ],
+          "cardsIntro": "Nos hypothèses de départ, tirées de la connaissance du marché du fondateur, pas encore testées auprès d'utilisateurs :"
         },
         "decisions": {
-          "title": "Cinq décisions pour que l'apprenant sache toujours où il en est",
+          "title": "Trois décisions pour que l'apprenant sache toujours où il en est",
           "items": [
             {
               "title": "Un parcours toujours visible",
-              "why": "Leçons numérotées, barre de progression et étapes suivantes verrouillées : on sait où on en est et ce qui nous attend."
+              "why": "Leçons numérotées, barre de progression et étapes suivantes verrouillées : on sait où on en est et ce qui nous attend.",
+              "rejected": "[À CONFIRMER] option écartée, parce que [À CONFIRMER] raison"
             },
             {
               "title": "S'entraîner avant d'être évalué",
-              "why": "Une page d'entraînement précède l'examen, qui avance une question à la fois et se termine par un certificat."
+              "why": "Une page d'entraînement précède l'examen, qui avance une question à la fois et se termine par un certificat.",
+              "rejected": "[À CONFIRMER] option écartée, parce que [À CONFIRMER] raison"
             },
             {
               "title": "Un catalogue pensé pour plusieurs formateurs",
-              "why": "Les cartes affichent le professeur, et l'apprenant retrouve ses cours en cours, favoris et terminés."
-            },
-            {
-              "title": "Une inscription sans friction",
-              "why": "Connexion avec Google ou par email, pour arriver vite au premier cours."
-            },
-            {
-              "title": "Diversifier les moyens de paiement",
-              "why": "Une des dernières étapes : plusieurs façons de payer, dont des stablecoins régulés en euro ou en dollar."
+              "why": "Les cartes affichent le professeur, et l'apprenant retrouve ses cours en cours, favoris et terminés.",
+              "rejected": "[À CONFIRMER] option écartée, parce que [À CONFIRMER] raison"
             }
           ]
         },
@@ -648,91 +621,10 @@ export default {
           "label": "De la V1 à la V2",
           "title": "Le produit s'est arrêté. J'ai repris le fichier pour tester un design system piloté par l'IA",
           "body": "De ma propre initiative, j'ai voulu voir jusqu'où je pouvais aller en dirigeant Claude connecté à Figma. Je fixais la direction, Claude exécutait, je vérifiais chaque écran.",
-          "steps": [
-            {
-              "title": "Auditer la V1",
-              "text": "Claude a relevé les incohérences du fichier.",
-              "figs": [
-                [
-                  "72",
-                  "styles de texte"
-                ],
-                [
-                  "2",
-                  "polices mélangées"
-                ],
-                [
-                  "1",
-                  "police d'icônes manquante"
-                ]
-              ]
-            },
-            {
-              "title": "Construire le système",
-              "text": "Puis l'appliquer aux 64 écrans sans changer leur apparence, écran par écran comparé à la V1.",
-              "figs": [
-                [
-                  "34",
-                  "couleurs"
-                ],
-                [
-                  "23",
-                  "tokens"
-                ],
-                [
-                  "39",
-                  "styles"
-                ],
-                [
-                  "20",
-                  "composants"
-                ]
-              ]
-            },
-            {
-              "title": "Aller plus loin",
-              "text": "Connexion repensée, versions mobiles, et un cours complet en chapitres de deux ou trois leçons.",
-              "figs": [
-                [
-                  "33",
-                  "écrans ajoutés"
-                ]
-              ]
-            }
-          ]
-        },
-        "screens": {
-          "label": "Le parcours en écrans",
-          "title": "De la connexion au certificat"
-        },
-        "how": {
-          "label": "Comment j'ai travaillé",
-          "title": "Je décide, l'IA accélère, je vérifie tout",
-          "steps": [
-            {
-              "title": "Cadrer",
-              "text": "Avec le fondateur, dans un Figma partagé : moodboard, parcours, commentaires au fil de l'eau."
-            },
-            {
-              "title": "Prototyper",
-              "text": "Maquettes et prototype cliquable, du catalogue jusqu'au certificat."
-            },
-            {
-              "title": "Systématiser",
-              "text": "Claude crée le design system sous ma direction et l'applique aux écrans."
-            },
-            {
-              "title": "Vérifier",
-              "text": "Chaque écran comparé à la V1, liens du prototype contrôlés, puis ma validation."
-            }
-          ]
-        },
-        "result": {
-          "title": "Un nouvel écran se construit avec des composants existants, sans repartir de zéro",
           "metrics": [
             [
               "64",
-              "écrans de la V1 passés sur le design system, sans changer leur apparence"
+              "écrans de la V1 repris sur le design system, sans changer leur apparence"
             ],
             [
               "+33",
@@ -743,7 +635,17 @@ export default {
               "composants réutilisables pour ouvrir la plateforme à d'autres sujets"
             ]
           ],
-          "note": "La V1 a posé les parcours avec le fondateur. La V2 n'a pas été mise en ligne : c'est un travail personnel."
+          "verify": {
+            "title": "Comment je vérifie",
+            "text": "Je fixe la direction et Claude exécute dans Figma. Je fais comparer chaque écran à la V1 et contrôler les liens du prototype, puis je valide moi-même avant de passer à la suite."
+          }
+        },
+        "result": {
+          "title": "Un produit arrêté avant son lancement",
+          "body": [
+            "Unfate n'a pas trouvé ses premiers clients, et les crises du secteur crypto ont fait retomber l'intérêt du public. Le produit s'est arrêté avant d'être lancé."
+          ],
+          "note": "La V2 n'a pas été mise en ligne : c'est un travail personnel, mené après l'arrêt du produit."
         }
       }
     }
@@ -809,19 +711,14 @@ export default {
   "home": {
     "demoLabel": "Démo interactive · Unfate",
     "demoAlt": "Démo interactive d'Unfate, la plateforme de cours en ligne",
-    "leadStart": "Je conçois des produits web qui ont ",
-    "leadFlow": "du flow",
-    "leadEnd": " : des parcours fluides pour vos utilisateurs, mis en ligne avec une équipe d'agents Claude que je dirige. Je vérifie chaque livrable.",
-    "workEyebrow": "Des parcours qui coulent",
+    "workEyebrow": "Études de cas",
     "caseStudy": "Étude de cas",
-    "processEyebrow": "Mon flow de travail",
+    "processEyebrow": "Ma méthode",
     "testimonialsEyebrow": "Retours clientes",
     "sceneAlts": [
       "Gilbert écoute deux personnes lui expliquer leur besoin, dessiné en trait de néon",
-      "Gilbert imagine la chorégraphie, dessinée dans une bulle au-dessus de sa tête",
-      "Gilbert montre un prototype sur son téléphone à un cercle de danseurs",
-      "Gilbert répète face au miroir, à côté d'une liste de points cochés",
-      "Gilbert danse sur scène devant le public"
+      "Gilbert montre un prototype sur son téléphone à un groupe de personnes",
+      "Gilbert à côté d'une liste de points cochés"
     ],
     "dance": {
       "eyebrow": "Le rythme, hors écran",
@@ -848,14 +745,11 @@ export default {
       ],
       "spots": "Mes spots : quai Saint-Bernard, La Felicità, la BnF"
     },
-    "resonance": {
-      "label": "Résonance",
-      "text": "Un appui juste, et tout le mouvement résonne. En design, c'est pareil : un détail bien placé se ressent dans tout le parcours."
-    },
     "photoAlt": "Gilbert Trinidad, souriant, pointe du doigt",
     "aboutTitleA": "C'est moi qui",
     "aboutTitleB": "mène la danse",
-    "skillsLabel": "Compétences mobilisées"
+    "skillsLabel": "Compétences mobilisées",
+    "lead": "Je conçois des produits web aux parcours clairs, de la recherche jusqu'à la mise en ligne. Je mène les décisions de design et je vérifie chaque livrable."
   },
   "cs": {
     "back": "Tous les projets",
@@ -876,7 +770,8 @@ export default {
       "scope": "Périmètre",
       "tools": "Outils",
       "type": "Type",
-      "result": "Résultat"
+      "result": "Résultat",
+      "period": "Période"
     },
     "tags": {
       "frein": "Frein",
@@ -899,6 +794,8 @@ export default {
     "next": "Diapositive suivante",
     "keysA": "Naviguez avec",
     "keysB": "pour quitter",
-    "esc": "Échap"
+    "esc": "Échap",
+    "rejected": "Écarté",
+    "zoomHint": "Zoom sur la zone qui change. Touchez une image pour voir l'écran entier."
   }
 }

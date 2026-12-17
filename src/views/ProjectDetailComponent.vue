@@ -22,9 +22,6 @@
           <p class="cs-lbl"><i aria-hidden="true"></i>{{ c('label') }}</p>
           <h1>{{ c('title')[0] }}<span class="grad">{{ c('title')[1] }}</span>{{ c('title')[2] }}</h1>
           <p class="cs-intro">{{ c('intro') }}</p>
-          <dl class="cs-meta">
-            <div v-for="key in metaKeys" :key="key" :class="{ res: key === 'result' }"><dt>{{ $t(`cs.meta.${key}`) }}</dt><dd>{{ c(`meta.${key}`) }}</dd></div>
-          </dl>
 
           <div class="cs-hero">
             <div class="browser">
@@ -42,14 +39,18 @@
             </div>
             <p v-if="project.demo" class="cs-disclaimer">{{ $t('demo.disclaimer') }}</p>
           </div>
+          <dl class="cs-meta" :class="{ m3: metaKeys.length === 3 }">
+            <div v-for="key in metaKeys" :key="key" :class="{ res: key === 'result' }"><dt>{{ $t(`cs.meta.${key}`) }}</dt><dd>{{ c(`meta.${key}`) }}</dd></div>
+          </dl>
         </header>
 
         <!-- 01 CONTEXT -->
         <section id="cs-context" class="cs-sec">
-          <p class="num"><em>01</em>{{ $t('cs.context') }}</p>
+          <p class="num"><em>{{ num('cs-context') }}</em>{{ $t('cs.context') }}</p>
           <h2>{{ c('context.title') }}</h2>
           <p v-for="(para, i) in c('context.body')" :key="i" class="body">{{ para }}</p>
-          <blockquote class="callout" data-aos="zoom-in">{{ c('context.callout') }}<small>{{ $t('cs.stake') }}</small></blockquote>
+          <blockquote v-if="c('context.callout')" class="callout" data-aos="zoom-in">{{ c('context.callout') }}<small>{{ $t('cs.stake') }}</small></blockquote>
+          <p v-if="c('context.cardsIntro')" class="cards-intro">{{ c('context.cardsIntro') }}</p>
           <div class="cards c4">
             <div v-for="(card, i) in c('context.cards')" :key="i" class="cs-card" data-aos="zoom-in" :data-aos-delay="i * 100">
               <span class="ctag" :class="`ctag-${card.tag}`">{{ $t(`cs.tags.${card.tag}`) }}</span>
@@ -61,22 +62,29 @@
 
         <!-- 02 DECISIONS -->
         <section id="cs-decisions" class="cs-sec">
-          <p class="num"><em>02</em>{{ $t('cs.decisions') }}</p>
+          <p class="num"><em>{{ num('cs-decisions') }}</em>{{ $t('cs.decisions') }}</p>
           <h2>{{ c('decisions.title') }}</h2>
           <ol class="dec">
             <li v-for="(item, i) in c('decisions.items')" :key="i" class="d" data-aos="zoom-in">
               <span class="n" aria-hidden="true">{{ pad(i + 1) }}</span>
               <h3>{{ item.title }}</h3>
-              <p class="why"><b>{{ $t('cs.why') }}</b>{{ item.why }}</p>
+              <div class="d-txt">
+                <p class="why"><b>{{ $t('cs.why') }}</b>{{ item.why }}</p>
+                <p v-if="item.rejected" class="why rej"><b>{{ $t('cs.rejected') }}</b>{{ item.rejected }}</p>
+              </div>
             </li>
           </ol>
         </section>
 
         <!-- 03 PROJECT SPECIFIC -->
         <section id="cs-third" class="cs-sec">
-          <p class="num"><em>03</em>{{ c('third.label') }}</p>
+          <p class="num"><em>{{ num('cs-third') }}</em>{{ c('third.label') }}</p>
           <h2>{{ c('third.title') }}</h2>
           <p v-if="c('third.body')" class="body">{{ c('third.body') }}</p>
+          <div v-if="c('third.metrics')" class="impact">
+            <div v-for="(m, i) in c('third.metrics')" :key="i" class="m" data-aos="zoom-in" :data-aos-delay="i * 100"><strong>{{ m[0] }}</strong><span>{{ m[1] }}</span></div>
+          </div>
+          <div v-if="c('third.verify')" class="verify" data-aos="zoom-in"><b>{{ c('third.verify.title') }}</b><p>{{ c('third.verify.text') }}</p></div>
           <ol v-if="c('third.steps')" class="steps3">
             <li v-for="(step, i) in c('third.steps')" :key="i" class="st" data-aos="zoom-in" :data-aos-delay="i * 100">
               <p class="k">{{ $t('cs.step', { n: i + 1 }) }}</p>
@@ -102,17 +110,18 @@
           <template v-if="project.evolution">
             <figure v-for="pair in project.evolution.pairs" :key="pair.key" class="ba-fig" data-aos="zoom-in">
               <div class="ba">
-                <button type="button" class="side v1" :aria-label="$t('gallery.open', { title: evoTitle(pair.key, 'before') })" @click="showEvo(pair.key, 'before')"><b>{{ $t('case.evoBefore') }}</b><img :src="pair.before" :alt="evoTitle(pair.key, 'before')" loading="lazy"></button>
-                <button type="button" class="side v2" :aria-label="$t('gallery.open', { title: evoTitle(pair.key, 'after') })" @click="showEvo(pair.key, 'after')"><b>{{ $t('case.evoAfter') }}</b><img :src="pair.after" :alt="evoTitle(pair.key, 'after')" loading="lazy"></button>
+                <button type="button" class="side v1" :aria-label="$t('gallery.open', { title: evoTitle(pair.key, 'before') })" @click="showEvo(pair.key, 'before')"><b>{{ $t('case.evoBefore') }}</b><picture><source v-if="pair.zoomBefore" media="(max-width: 700px)" :srcset="pair.zoomBefore"><img :src="pair.before" :alt="evoTitle(pair.key, 'before')" loading="lazy"></picture></button>
+                <button type="button" class="side v2" :aria-label="$t('gallery.open', { title: evoTitle(pair.key, 'after') })" @click="showEvo(pair.key, 'after')"><b>{{ $t('case.evoAfter') }}</b><picture><source v-if="pair.zoomAfter" media="(max-width: 700px)" :srcset="pair.zoomAfter"><img :src="pair.after" :alt="evoTitle(pair.key, 'after')" loading="lazy"></picture></button>
               </div>
+              <p v-if="pair.zoomAfter" class="zoom-hint">{{ $t('cs.zoomHint') }}</p>
               <figcaption><strong>{{ $t(`projects.${project.id}.evolution.${pair.key}.title`) }}.</strong> {{ $t(`projects.${project.id}.evolution.${pair.key}.caption`) }}</figcaption>
             </figure>
           </template>
         </section>
 
         <!-- 04 SCREENS -->
-        <section id="cs-screens" class="cs-sec">
-          <p class="num"><em>04</em>{{ c('screens.label') }}</p>
+        <section v-if="c('screens')" id="cs-screens" class="cs-sec">
+          <p class="num"><em>{{ num('cs-screens') }}</em>{{ c('screens.label') }}</p>
           <h2>{{ c('screens.title') }}</h2>
           <p class="hint">{{ $t('gallery.hint') }}</p>
           <div class="gal">
@@ -126,8 +135,8 @@
         </section>
 
         <!-- 05 METHOD -->
-        <section id="cs-method" class="cs-sec">
-          <p class="num"><em>05</em>{{ c('how.label') }}</p>
+        <section v-if="c('how')" id="cs-method" class="cs-sec">
+          <p class="num"><em>{{ num('cs-method') }}</em>{{ c('how.label') }}</p>
           <h2>{{ c('how.title') }}</h2>
           <ol class="how" data-aos="zoom-in">
             <li v-for="(step, i) in c('how.steps')" :key="i"><b>{{ pad(i + 1) }}</b><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li>
@@ -136,15 +145,17 @@
 
         <!-- 06 RESULT -->
         <section id="cs-result" class="cs-sec">
-          <p class="num"><em>06</em>{{ $t('cs.result') }}</p>
+          <p class="num"><em>{{ num('cs-result') }}</em>{{ $t('cs.result') }}</p>
           <h2>{{ c('result.title') }}</h2>
+          <p v-for="(para, i) in (c('result.body') || [])" :key="`rb${i}`" class="body">{{ para }}</p>
+          <p v-if="c('result.body') && c('result.note')" class="note">{{ c('result.note') }}</p>
           <template v-if="c('result.metrics')">
             <div class="impact">
               <div v-for="(m, i) in c('result.metrics')" :key="i" class="m" data-aos="zoom-in" :data-aos-delay="i * 100"><strong>{{ m[0] }}</strong><span>{{ m[1] }}</span></div>
             </div>
             <p class="note">{{ c('result.note') }}</p>
           </template>
-          <template v-else>
+          <template v-else-if="c('result.quote')">
             <figure class="quote" data-aos="zoom-in">
               <blockquote>{{ c('result.quote')[0] }}<span class="grad">{{ c('result.quote')[1] }}</span>{{ c('result.quote')[2] }}</blockquote>
               <figcaption>{{ c('result.author') }}</figcaption>
@@ -202,12 +213,15 @@ export default {
       activeSection: 'cs-overview',
       scrollFrame: null,
       demoShot: require('@/assets/images/neon/unfate-demo.webp'),
-      metaKeys: ['role', 'client', 'scope', 'tools', 'type', 'result'],
     }
   },
   computed: {
     project() {
       return projects.find(p => p.id === this.$route.params.id)
+    },
+    // Only the infos the project fills in (Unfate keeps three)
+    metaKeys() {
+      return ['role', 'period', 'client', 'scope', 'tools', 'type', 'result'].filter(key => this.c(`meta.${key}`))
     },
     next() {
       const i = projects.findIndex(p => p.id === this.project.id)
@@ -250,14 +264,16 @@ export default {
       } else {
         list.push(Object.assign({}, third, { type: 'steps', steps: this.c('third.steps') }))
       }
-      list.push({
-        type: 'screens', num: '04', label: label('cs.screens'), title: this.c('screens.title'),
+      if (this.c('screens')) list.push({
+        type: 'screens', num: this.num('cs-screens'), label: label('cs.screens'), title: this.c('screens.title'),
         images: p.images.slice(0, 3).map(img => ({ src: img.src, title: this.screenTitle(img) })),
-      }, {
-        type: 'how', num: '05', label: label('cs.method'), title: this.c('how.title'), steps: this.c('how.steps'),
-      }, {
-        type: 'result', num: '06', label: label('cs.result'), title: this.c('result.title'),
-        metrics: this.c('result.metrics'), quote: this.c('result.quote'), author: this.c('result.author'),
+      })
+      if (this.c('how')) list.push({
+        type: 'how', num: this.num('cs-method'), label: label('cs.method'), title: this.c('how.title'), steps: this.c('how.steps'),
+      })
+      list.push({
+        type: 'result', num: this.num('cs-result'), label: label('cs.result'), title: this.c('result.title'),
+        metrics: this.c('result.metrics') || this.c('third.metrics'), quote: this.c('result.quote'), author: this.c('result.author'),
         retro: this.$t(`projects.${id}.sections.retro`),
       })
       return list
@@ -265,8 +281,9 @@ export default {
     tocItems() {
       return [
         ['cs-overview', 'cs.overview'], ['cs-context', 'cs.context'], ['cs-decisions', 'cs.decisions'],
-        ['cs-third', null], ['cs-screens', 'cs.screens'], ['cs-method', 'cs.method'], ['cs-result', 'cs.result'],
-      ].map(([id, key]) => ({ id, label: key ? this.$t(key) : this.c('third.label') }))
+        ['cs-third', null], ['cs-screens', 'cs.screens', 'screens'], ['cs-method', 'cs.method', 'how'], ['cs-result', 'cs.result'],
+      ].filter(([, , needs]) => !needs || this.c(needs))
+        .map(([id, key]) => ({ id, label: key ? this.$t(key) : this.c('third.label') }))
     },
     viewerScreens() {
       if (!this.project) return []
@@ -305,6 +322,10 @@ export default {
     },
     pad(n) {
       return String(n).padStart(2, '0')
+    },
+    // Section number from its place in the contents (overview is 00)
+    num(id) {
+      return this.pad(this.tocItems.findIndex(item => item.id === id))
     },
     displayName(project) {
       return project.name === 'Melodie Yeremian' ? 'Mélodie Yeremian' : project.name
@@ -471,6 +492,7 @@ h2 { font-size: 42px; line-height: 1.12; font-weight: 800; margin-top: 18px; max
 .d .n { font-size: 34px; font-weight: 900; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .d h3 { font-size: 21px; font-weight: 800; line-height: 1.3; }
 .d .why { font-size: 15px; line-height: 1.6; color: var(--muted); font-weight: 500; }
+.d .rej { margin-top: 14px; }
 .d .why b { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
 
 .steps3 { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -516,6 +538,13 @@ figcaption strong { color: var(--muted); }
 .how h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
 .how p { font-size: 14.5px; line-height: 1.55; color: var(--muted); font-weight: 500; }
 
+.cards-intro { margin-top: 36px; font-size: 16px; line-height: 1.55; color: var(--muted); font-weight: 600; font-style: italic; }
+.cards-intro + .cards { margin-top: 18px; }
+.verify { margin-top: 28px; padding: 28px 30px; border-radius: 22px; border: 1px solid rgba(143, 176, 255, .3); background: rgba(110, 139, 255, .08); display: grid; grid-template-columns: 200px 1fr; gap: 30px; align-items: start; }
+.verify b { font-size: 12px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; color: var(--sky); }
+.verify p { font-size: 17px; line-height: 1.6; color: #EEEAF7; font-weight: 500; }
+.zoom-hint { display: none; }
+.ba picture { display: block; }
 .impact { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .m { padding: 34px 28px; border-radius: 24px; border: 1px solid rgba(181, 110, 240, .3); background: radial-gradient(90% 90% at 20% 0%, rgba(149, 53, 215, .28), transparent 70%), var(--card); }
 .m strong { display: block; font-size: 64px; font-weight: 900; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -586,6 +615,13 @@ figcaption strong { color: var(--muted); }
   .quote { padding: 26px; }
   .quote blockquote { font-size: 21px; }
   .retro { grid-template-columns: 1fr; gap: 12px; padding: 24px; }
+  .verify { grid-template-columns: 1fr; gap: 10px; padding: 22px; }
+  .verify p { font-size: 16px; }
+  .cs-meta.m3 { grid-template-columns: 1fr; }
+  .cs-meta.m3 div { border-right: none; border-bottom: 1px solid var(--line); }
+  .cs-meta.m3 div:last-child { border-bottom: none; }
+  .ba picture img { width: auto; max-width: 100%; max-height: 460px; margin: 0 auto; }
+  .zoom-hint { display: block; margin-top: 10px; font-size: 13px; color: var(--dim); font-weight: 600; }
   .retro p { font-size: 17px; }
   .next { margin-top: 90px; }
 }

@@ -95,6 +95,8 @@ PISTES.l = {
   ...PISTES.a,
   name: 'Piste A · allégée',
   light: true,
+  // Allègement du 17/12 (Gilbert) : plus de « flow » hors de la section danse, on garde les textes de src/i18n
+  messages: {},
   eyebrows: { ...PISTES.a.eyebrows },
 }
 

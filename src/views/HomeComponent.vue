@@ -45,7 +45,7 @@
 					<img class="dancer" :src="art.runningMan" alt="" aria-hidden="true">
 					<span v-for="chip in chips" :key="chip.key" class="chip" :class="chip.pos" aria-hidden="true"><em :class="chip.tone">{{ chip.icon }}</em>{{ $t(`hero.chips.${chip.key}`) }}</span>
 				</div>
-				<p class="lead">{{ $t('home.leadStart') }}<em class="flow">{{ $t('home.leadFlow') }}</em>{{ $t('home.leadEnd') }}</p>
+				<p class="lead">{{ $t('home.lead') }}</p>
 				<div class="ctas">
 					<a href="#projects" class="btn btn-big">{{ $t('hero.seeWork') }}</a>
 					<a href="#contact" class="btn btn-ghost">{{ $t('hero.contact') }}</a>
@@ -103,7 +103,7 @@
 					<ol class="sty-steps">
 						<li v-for="(key, i) in steps" :key="key" ref="steps" class="sty-step" :class="{ on: i === activeStep }" :data-i="i">
 							<img class="sty-inline" loading="lazy" :src="scenes[i]" :alt="$t(`home.sceneAlts.${i}`)">
-							<span class="k">{{ $t('skills.count') }} {{ i + 1 }} · {{ $t(`skills.${key}.step`) }}</span>
+							<span class="k">{{ $t('skills.count') }} {{ i + 1 }}</span>
 							<h3>{{ $t(`skills.${key}.name`) }}</h3>
 							<p>{{ $t(`skills.${key}.description`) }}</p>
 						</li>
@@ -149,21 +149,6 @@
 				<p class="spots">{{ $t('home.dance.spots') }}</p>
 			</section>
 
-			<!-- Six-step with resonance rings, as a transition -->
-			<div class="landing" aria-hidden="true">
-				<svg class="ripple" viewBox="0 0 600 140"><g fill="none" stroke="#fff">
-					<ellipse cx="309" cy="70" rx="95" ry="20" stroke-opacity=".38"/>
-					<ellipse cx="309" cy="70" rx="150" ry="32" stroke-opacity=".22"/>
-					<ellipse cx="309" cy="70" rx="210" ry="45" stroke-opacity=".13"/>
-					<ellipse cx="309" cy="70" rx="290" ry="62" stroke-opacity=".06"/>
-					<ellipse cx="241" cy="62" rx="22" ry="6" stroke="#C58CF2" stroke-opacity=".7"/>
-					<ellipse cx="241" cy="62" rx="40" ry="11" stroke="#C58CF2" stroke-opacity=".3"/>
-					<ellipse cx="360" cy="70" rx="24" ry="6" stroke="#8FB0FF" stroke-opacity=".7"/>
-					<ellipse cx="360" cy="70" rx="44" ry="11" stroke="#8FB0FF" stroke-opacity=".3"/>
-				</g><ellipse cx="309" cy="70" rx="85" ry="14" fill="#9535D7" opacity=".28"/></svg>
-				<img :src="art.sixStep" alt="">
-			</div>
-			<p class="reso" data-aos="zoom-in"><span>{{ $t('home.resonance.label') }}</span>{{ $t('home.resonance.text') }}</p>
 
 			<!-- ABOUT -->
 			<section id="about">
@@ -185,7 +170,7 @@
 <script>
 import projects from '../db/projects'
 
-const STEPS = ['ux', 'ui', 'proto', 'test', 'dev']
+const STEPS = ['ux', 'design', 'ship']
 
 export default {
 	name: 'HomeComponent',
@@ -197,10 +182,8 @@ export default {
 			observer: null,
 			scenes: [
 				require('@/assets/images/neon/scene-ecoute.webp'),
-				require('@/assets/images/neon/scene-imagine.webp'),
 				require('@/assets/images/neon/scene-cercle.webp'),
 				require('@/assets/images/neon/scene-repete.webp'),
-				require('@/assets/images/neon/scene-scene.webp'),
 			],
 			moves: [
 				{ name: 'Toprock', img: require('@/assets/images/neon/toprock.webp') },
@@ -216,13 +199,12 @@ export default {
 				demo: require('@/assets/images/neon/unfate-demo.webp'),
 				runningMan: require('@/assets/images/neon/running-man.webp'),
 				moonwalk: require('@/assets/images/neon/moonwalk.webp'),
-				sixStep: require('@/assets/images/neon/six-step.webp'),
 				photo: require('@/assets/images/danse/photo-apropos.webp'),
 			},
 			// Neon labels floating around the demo
 			chips: [
 				{ key: 'research', icon: '01', tone: 't-violet', pos: 'c1' },
-				{ key: 'claudeFigma', icon: '✦', tone: 't-blue', pos: 'c2' },
+				{ key: 'ui', icon: '✦', tone: 't-blue', pos: 'c2' },
 				{ key: 'prototyping', icon: '</>', tone: 't-sky', pos: 'c3' },
 				{ key: 'launch', icon: '✓', tone: 't-mint', pos: 'c4' },
 			],
@@ -356,7 +338,6 @@ h1 small { display: block; font-size: 22px; font-weight: 600; color: var(--muted
 .c3 { right: -140px; top: 262px; }
 .c4 { right: -100px; bottom: -20px; }
 .hero .lead { max-width: 690px; margin: 56px auto 0; }
-.flow { font-style: italic; font-weight: 800; color: #fff; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6'%3E%3Cpath d='M0 3 Q 5 0 10 3 T 20 3 T 30 3 T 40 3' stroke='%23B865F2' stroke-width='1.8' fill='none'/%3E%3C/svg%3E") repeat-x 0 100% / 20px 6px; padding-bottom: 6px; }
 
 /* sections */
 section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
@@ -434,13 +415,6 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 .move .d { margin-top: 12px; color: #8F7BFF; font-weight: 700; font-size: 14px; }
 .spots { margin-top: 50px; font-size: 15px; font-weight: 600; color: var(--dim); }
 
-/* six-step resonance */
-.landing { position: relative; width: 520px; height: 180px; margin: 110px auto 40px; }
-.landing img { position: absolute; left: 50%; bottom: 34px; height: 130px; transform: translateX(-50%); }
-.landing .ripple { position: absolute; width: 520px; height: 121px; left: 0; bottom: -20px; }
-.reso { max-width: 560px; margin: -10px auto 0; text-align: center; font-size: 18px; line-height: 1.55; font-weight: 500; color: var(--muted); }
-.reso span { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.reso + section { padding-top: 70px; }
 
 /* about */
 .about { display: grid; grid-template-columns: 420px 1fr; gap: 70px; align-items: center; }
@@ -503,8 +477,6 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 	.moves { grid-template-columns: 1fr; gap: 16px; }
 	.move .pose { height: 180px; }
 	.move .pose img { max-height: 170px; }
-	.landing { margin: 50px auto -20px; left: 50%; transform: translateX(-50%) scale(.68); transform-origin: center bottom; }
-	.reso { font-size: 16px; margin-top: 34px; }
 	.about { gap: 70px; }
 	.portrait { width: 260px; height: 340px; margin-top: 40px; }
 	.portrait .pring.r2 { display: none; }

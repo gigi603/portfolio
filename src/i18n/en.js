@@ -71,40 +71,22 @@ export default {
     "subtitle": "Two Paris coaches on how we designed their websites together."
   },
   "skills": {
-    "count": "Count",
+    "count": "Step",
     "title": "What I do",
     "ux": {
-      "step": "Listen",
       "name": "Understand and decide",
-      "description": "I start with users: who they are, what holds them back, what they need. Then I choose between options and build a journey that guides them step by step, so the next move is always obvious.",
-      "tags": "UX research | User journeys | Trade-offs"
-    },
-    "ui": {
-      "step": "Picture the choreo",
-      "name": "Design the system",
-      "description": "I drive Claude connected to Figma: it generates wireframes, mockups and prototypes directly in Figma, on an up-to-date design system so every screen finds the right rhythm.",
-      "tags": "Design system | Claude + Figma | Wireframes | Prototypes"
-    },
-    "proto": {
-      "step": "Step into the cypher",
-      "name": "User-test the prototypes",
-      "description": "I put my prototypes in front of real users, on a video call or through a simple link: the prototype opens right in the browser, with nothing to install. I watch where they hesitate and adjust before anything gets built. The circle's reaction tells me whether the journey holds up.",
-      "tags": "User testing | Figma prototypes | Zoom | Iterations"
-    },
-    "test": {
-      "step": "Rehearse",
-      "name": "Test and refine",
-      "description": "I define what needs checking, and my QA and accessibility agents check it: links, FR/EN translations, contrast, keyboard navigation. I review each point on mobile and desktop, then decide what must be fixed before launch.",
-      "tags": "QA | Accessibility | Claude agents | Mobile review"
-    },
-    "dev": {
-      "step": "Take the stage",
-      "name": "Automate the build",
-      "description": "Claude Code builds what I design. I set the direction, follow every change closely, and nothing goes live without my sign-off: good follow-through leads to good staging.",
-      "tags": "Claude Code | AI agents | Vue / Tailwind | Vercel"
+      "description": "I start with users: who they are, what holds them back, what they need. Then I choose between options and build a journey that guides them step by step, so the next move is always obvious."
     },
     "subtitle": "From the problem to a live product: I decide, AI speeds things up, I check everything.",
-    "tools": "My tools:"
+    "tools": "My tools:",
+    "design": {
+      "name": "Design and user-test",
+      "description": "I design the journeys and screens in Figma, on an up-to-date design system. Then I put the prototypes in front of real users, on a video call or through a simple link: I watch where they hesitate and adjust before anything gets built."
+    },
+    "ship": {
+      "name": "Ship with Claude Code, checking everything",
+      "description": "Claude Code builds what I design. I define what needs checking (links, FR/EN translations, contrast, keyboard navigation), I review every screen on mobile and desktop, and nothing goes live without my sign-off."
+    }
   },
   "about": {
     "title": "About",
@@ -112,7 +94,7 @@ export default {
     "cv": "Download my CV",
     "p1Start": "I'm Gilbert, a ",
     "p1Highlight": "product designer",
-    "p1End": " in Paris with a background in web development. I build my own workflow and Claude agents, a small product team: research, design, copy, code and testing. I take the lead: I set the direction, make the calls and check every deliverable before it goes live.",
+    "p1End": " in Paris with a background in web development. I build my own workflow and Claude agents, a small product team: research, design, copy, code and testing. I set the direction, make the calls and check every deliverable before it goes live.",
     "cta": "Get in touch",
     "chip1": "Design + copywriting",
     "chip2": "From problem to live product"
@@ -521,7 +503,7 @@ export default {
         "decisions": "1. A path that is always visible. Each course is split into numbered lessons, with a progress bar (\"3/6 completed\") and the next steps locked, so learners always know where they are and what comes next.\n2. Practise before being assessed. A practice page comes before the exam, which opens with clear instructions, shows one question at a time and ends with the results and a certificate.\n3. A catalogue built for several teachers. Course cards show the teacher, and learners find their ongoing, favourite and completed courses.\n4. Frictionless sign-up. Sign in with Google or by email, so learners reach their first course quickly.\n5. More ways to pay. One of the last steps of the project was to diversify payment methods, notably by including regulated cryptocurrencies such as euro or dollar stablecoins.",
         "evolution": "The product was discontinued. I later picked up the Figma file on my own initiative, to see how far I could go by directing Claude connected to Figma.\n1. Audit the V1. Claude listed the inconsistencies: 72 text style combinations, two fonts mixed (Inter and Roboto), a missing icon font.\n2. Build the design system. Under my direction, Claude created 34 base colours, 23 semantic tokens, 39 text styles, spacing, shadows and 20 components, then applied them to the 64 screens without changing how they look. I had every screen compared with the V1 and the prototype links checked, then signed off the result.\n3. Go further thanks to the system. On that base, we added 33 screens: redesigned sign-in and sign-up, mobile versions, and a full course split into chapters of two or three lessons, each with its own \"completed\" state. The same rules apply everywhere: the current lesson is blue, it turns green once completed, and the next one only becomes active when you reach it.",
         "outcome": "The V1 set out the platform's flows with the founder: catalogue, lessons, practice, exam and certificate. The V2 was not released, it is personal work. It shows what a design system changes: a new screen is built from existing components instead of starting from scratch, which makes it possible to add courses and teachers without losing consistency.",
-        "retro": "I would set up the design system from the start, before the screens: it would have avoided the 72 text variants and made the platform easier to open to subjects other than crypto."
+        "retro": "I would test the assumption before designing 64 screens: a few interviews and a sign-up page would have shown sooner whether people wanted to learn DeFi. And I would set up the design system from the start, to open the platform more easily to subjects other than crypto."
       },
       "evolution": {
         "lesson": {
@@ -580,22 +562,17 @@ export default {
           "approachable",
           ", one lesson at a time"
         ],
-        "intro": "An online learning platform that connects a teacher with their students, a company with its employees, or an expert with anyone who wants to learn. I designed the V1 with the founder, then rebuilt a V2 on a design system by directing Claude.",
+        "intro": "An online learning platform to learn DeFi step by step: I designed the V1 with the founder, then rebuilt a V2 on a design system by directing Claude.",
         "meta": {
-          "role": "Product design: moodboard, mockups, prototype",
-          "client": "Unfate's founder, who started the project",
-          "scope": "V1 with the founder · V2 on my own initiative",
-          "tools": "Figma, Claude connected to Figma",
-          "type": "Online learning platform",
-          "result": "64 screens on a design system, 33 screens added"
+          "role": "Product design in Figma: mockups, prototype, then the V2 design system",
+          "period": "V1 in 2023 [TO CONFIRM] · V2 in 2026",
+          "result": "Stopped before launch · V2: 64 screens reworked, 33 added"
         },
         "context": {
           "title": "An intimidating subject, a platform that has to stay open",
           "body": [
-            "Unfate started as its founder's idea: a place where teachers and companies publish their courses, with everything you need on a subject in one place. To begin, we put cryptocurrencies forward, with a first course on decentralised finance (DeFi) in six steps.",
-            "We worked in a shared Figma file, where the moodboard, mockups and prototype were discussed as we went."
+            "DeFi lets people grow their money without going through a bank, but in 2023 [TO CONFIRM] the general public didn't know it, let alone what returns it could offer. With the founder, we made a bet: if we educate people, they'll dare to try. Unfate was meant to guide them step by step, starting with crypto, then open up to other subjects."
           ],
-          "callout": "DeFi is intimidating. The product had to make it approachable, keep learners motivated from one lesson to the next, and check what they had retained.",
           "cards": [
             {
               "tag": "frein",
@@ -617,30 +594,26 @@ export default {
               "title": "Staying generic",
               "text": "Welcoming other subjects and other teachers later on."
             }
-          ]
+          ],
+          "cardsIntro": "Our starting assumptions, drawn from the founder's knowledge of the market, not yet tested with users:"
         },
         "decisions": {
-          "title": "Five decisions so learners always know where they are",
+          "title": "Three decisions so learners always know where they are",
           "items": [
             {
               "title": "A path that is always visible",
-              "why": "Numbered lessons, a progress bar and locked next steps: you know where you are and what comes next."
+              "why": "Numbered lessons, a progress bar and locked next steps: you know where you are and what comes next.",
+              "rejected": "[TO CONFIRM] option ruled out, because [TO CONFIRM] reason"
             },
             {
               "title": "Practise before being assessed",
-              "why": "A practice page comes before the exam, which shows one question at a time and ends with a certificate."
+              "why": "A practice page comes before the exam, which shows one question at a time and ends with a certificate.",
+              "rejected": "[TO CONFIRM] option ruled out, because [TO CONFIRM] reason"
             },
             {
               "title": "A catalogue built for several teachers",
-              "why": "Cards show the teacher, and learners find their ongoing, favourite and completed courses."
-            },
-            {
-              "title": "Frictionless sign-up",
-              "why": "Sign in with Google or by email, to reach the first course quickly."
-            },
-            {
-              "title": "More ways to pay",
-              "why": "One of the last steps: several ways to pay, including regulated euro or dollar stablecoins."
+              "why": "Cards show the teacher, and learners find their ongoing, favourite and completed courses.",
+              "rejected": "[TO CONFIRM] option ruled out, because [TO CONFIRM] reason"
             }
           ]
         },
@@ -648,87 +621,6 @@ export default {
           "label": "From V1 to V2",
           "title": "The product was discontinued. I picked up the file to test a design system driven by AI",
           "body": "On my own initiative, I wanted to see how far I could go by directing Claude connected to Figma. I set the direction, Claude carried it out, I checked every screen.",
-          "steps": [
-            {
-              "title": "Audit the V1",
-              "text": "Claude listed the file's inconsistencies.",
-              "figs": [
-                [
-                  "72",
-                  "text styles"
-                ],
-                [
-                  "2",
-                  "fonts mixed"
-                ],
-                [
-                  "1",
-                  "missing icon font"
-                ]
-              ]
-            },
-            {
-              "title": "Build the system",
-              "text": "Then apply it to the 64 screens without changing how they look, each screen compared with the V1.",
-              "figs": [
-                [
-                  "34",
-                  "colours"
-                ],
-                [
-                  "23",
-                  "tokens"
-                ],
-                [
-                  "39",
-                  "styles"
-                ],
-                [
-                  "20",
-                  "components"
-                ]
-              ]
-            },
-            {
-              "title": "Go further",
-              "text": "Redesigned sign-in, mobile versions, and a full course in chapters of two or three lessons.",
-              "figs": [
-                [
-                  "33",
-                  "screens added"
-                ]
-              ]
-            }
-          ]
-        },
-        "screens": {
-          "label": "The journey in screens",
-          "title": "From sign-in to certificate"
-        },
-        "how": {
-          "label": "How I worked",
-          "title": "I decide, AI speeds things up, I check everything",
-          "steps": [
-            {
-              "title": "Frame",
-              "text": "With the founder, in a shared Figma file: moodboard, flows, comments as we went."
-            },
-            {
-              "title": "Prototype",
-              "text": "Mockups and a clickable prototype, from the catalogue to the certificate."
-            },
-            {
-              "title": "Systematise",
-              "text": "Claude builds the design system under my direction and applies it to the screens."
-            },
-            {
-              "title": "Check",
-              "text": "Every screen compared with the V1, prototype links checked, then my sign-off."
-            }
-          ]
-        },
-        "result": {
-          "title": "A new screen is built from existing components, without starting from scratch",
           "metrics": [
             [
               "64",
@@ -743,7 +635,17 @@ export default {
               "reusable components to open the platform to other subjects"
             ]
           ],
-          "note": "The V1 set out the flows with the founder. The V2 was not released: it is personal work."
+          "verify": {
+            "title": "How I check",
+            "text": "I set the direction and Claude carries it out in Figma. I have every screen compared with the V1 and the prototype links checked, then I sign off myself before moving on."
+          }
+        },
+        "result": {
+          "title": "A product stopped before launch",
+          "body": [
+            "Unfate didn't find its first customers, and the crises in the crypto sector cooled public interest. The product stopped before it launched."
+          ],
+          "note": "The V2 was not released: it is personal work, done after the product stopped."
         }
       }
     }
@@ -809,19 +711,14 @@ export default {
   "home": {
     "demoLabel": "Interactive demo · Unfate",
     "demoAlt": "Interactive demo of Unfate, the online learning platform",
-    "leadStart": "I design web products with ",
-    "leadFlow": "flow",
-    "leadEnd": ": smooth journeys for your users, shipped with a team of Claude agents I direct. I check every deliverable.",
-    "workEyebrow": "Journeys that flow",
+    "workEyebrow": "Case studies",
     "caseStudy": "Case study",
-    "processEyebrow": "My workflow",
+    "processEyebrow": "My process",
     "testimonialsEyebrow": "Client feedback",
     "sceneAlts": [
       "Gilbert listens to two people explaining what they need, drawn in neon line",
-      "Gilbert imagines the choreography, drawn in a thought bubble above his head",
-      "Gilbert shows a prototype on his phone to a circle of dancers",
-      "Gilbert rehearses in front of a mirror, next to a checked list",
-      "Gilbert dances on stage in front of an audience"
+      "Gilbert shows a prototype on his phone to a group of people",
+      "Gilbert next to a checked list"
     ],
     "dance": {
       "eyebrow": "Rhythm, off screen",
@@ -848,14 +745,11 @@ export default {
       ],
       "spots": "My spots: quai Saint-Bernard, La Felicità, the BnF"
     },
-    "resonance": {
-      "label": "Resonance",
-      "text": "Land one step right and the whole move resonates. Design works the same way: one well-placed detail is felt across the whole journey."
-    },
     "photoAlt": "Gilbert Trinidad, smiling and pointing",
     "aboutTitleA": "I take",
     "aboutTitleB": "the lead",
-    "skillsLabel": "Skills used"
+    "skillsLabel": "Skills used",
+    "lead": "I design web products with clear journeys, from research to launch. I lead the design decisions and check every deliverable."
   },
   "cs": {
     "back": "All projects",
@@ -876,7 +770,8 @@ export default {
       "scope": "Scope",
       "tools": "Tools",
       "type": "Type",
-      "result": "Outcome"
+      "result": "Outcome",
+      "period": "Period"
     },
     "tags": {
       "frein": "Obstacle",
@@ -899,6 +794,8 @@ export default {
     "next": "Next slide",
     "keysA": "Navigate with",
     "keysB": "to exit",
-    "esc": "Esc"
+    "esc": "Esc",
+    "rejected": "Ruled out",
+    "zoomHint": "A close-up of the area that changed. Tap an image to see the full screen."
   }
 }
