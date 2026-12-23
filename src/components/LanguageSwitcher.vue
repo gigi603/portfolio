@@ -7,11 +7,10 @@
       class="lang"
       :class="{ active: $i18n.locale === lang.code }"
       :lang="lang.code"
-      :aria-label="lang.label"
       :aria-pressed="$i18n.locale === lang.code ? 'true' : 'false'"
       @click="select(lang.code)"
     >
-      {{ lang.code.toUpperCase() }}
+      {{ lang.code.toUpperCase() }}<span class="vh"> · {{ lang.label }}</span>
     </button>
   </div>
 </template>
@@ -42,6 +41,7 @@ export default {
 </script>
 
 <style scoped>
+  .vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .language-switcher {
     display: inline-flex;
     align-items: center;

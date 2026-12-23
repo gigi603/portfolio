@@ -10,7 +10,7 @@
       <div class="nl">
         <router-link v-for="link in sectionLinks.slice(0, 2)" :key="link.id" :to="{ path: '/', hash: `#${link.id}` }" custom v-slot="{ href, navigate }"><a :href="href" class="link" :class="{ active: activeSection === link.id }" :data-text="$t(`nav.${link.key}`)" :aria-current="activeSection === link.id ? 'location' : null" @click="navigate">{{ $t(`nav.${link.key}`) }}</a></router-link>
       </div>
-      <router-link to="/" class="lockup" :aria-label="$t('nav.homeLabel')">
+      <router-link to="/" class="lockup">
         <img src="@/assets/icons/logo-gilbert.svg" alt="" width="36" height="36">
         <span><b>Gilbert Trinidad</b><small>Product Designer</small></span>
       </router-link>

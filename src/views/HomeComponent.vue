@@ -37,7 +37,7 @@
 				<p class="badge"><i></i>{{ $t('hero.available') }}</p>
 				<h1><small>{{ $t('hero.h1a') }}</small>{{ titleStart }} <span class="grad nowrap">{{ titleEnd }}</span></h1>
 				<div class="demo">
-					<a :href="demoPath" class="browser" :aria-label="$t('home.demoLabel')">
+					<a :href="demoPath" class="browser">
 						<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>gilbert-trinidad.com/demo/unfate</span></div>
 						<img :src="art.demo" :alt="$t('home.demoAlt')" width="1600" height="1000">
 						<span class="play"><b aria-hidden="true">▶</b>{{ $t('home.demoLabel') }}</span>
@@ -372,7 +372,7 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 .sty-count { margin-top: 18px; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: .2em; color: var(--dim); }
 .sty-count b { color: #fff; }
 .sty-steps { list-style: none; margin: 0; position: relative; border-left: 1px solid rgba(255, 255, 255, .1); padding-left: 44px; }
-.sty-step { position: relative; min-height: 520px; display: flex; flex-direction: column; justify-content: center; opacity: .3; transition: opacity .4s ease; }
+.sty-step { position: relative; min-height: 520px; display: flex; flex-direction: column; justify-content: center; opacity: .7; transition: opacity .4s ease; }
 .sty-step:first-child { min-height: 360px; justify-content: flex-start; padding-top: 100px; }
 .sty-step:last-child { min-height: 420px; }
 .sty-step::before { content: ""; position: absolute; left: -50px; top: 50%; width: 11px; height: 11px; border-radius: 50%; background: #2A2142; border: 1px solid rgba(255, 255, 255, .2); }

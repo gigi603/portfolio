@@ -18,6 +18,8 @@ Gilbert ne code pas : il dirige Claude, qui écrit tout le code, et il valide ch
 - `npm run serve` : aperçu local sur http://localhost:8080
 - `npm run build` : build de production (à lancer avant toute publication)
 - `npm run lint` : vérification du code
+- `node scripts/verifier-textes.mjs` : textes FR/EN complets et règles de contenu
+- `npx playwright test` (après `npm run build`) : accessibilité, liens et erreurs JS, ordinateur + mobile, FR + EN
 
 ## Branches
 
@@ -31,7 +33,8 @@ Gilbert ne code pas : il dirige Claude, qui écrit tout le code, et il valide ch
 - N'invente jamais de chiffre, de client, de citation ni de témoignage. S'il manque une info, écris `[À CONFIRMER]` et demande à Gilbert.
 - Pas de durée de projet.
 - WordPress n'apparaît que sur la page du projet Mélodie.
-- Le site ne mentionne jamais une recherche de CDI ni « freelance » dans le titre de Gilbert.
+- Le site peut dire que Gilbert cherche un CDI de Product Designer (badge, contact, CV, depuis le 09/11/2026), mais jamais « freelance » dans son titre.
+- Jamais « vibe coding ».
 - Sur l'IA : « je dirige l'IA et je vérifie chaque livrable », jamais « l'IA fait tout ».
 - Tout texte visible existe en français ET en anglais.
 
@@ -40,6 +43,8 @@ Gilbert ne code pas : il dirige Claude, qui écrit tout le code, et il valide ch
 Depuis le 20/11/2026, l'accueil, la navigation et le contact sont en thème sombre néon (Urbanist, violet `#9535d7` + bleu `#6E8BFF`, cadre sombre et navigation en encoche). Les études de cas sont aussi en thème sombre néon depuis le 20/11/2026. Les autres pages gardent le style clair : violet `#9535d7` dominant, formes arrondies, titres en Montserrat, texte en Poppins, ombres douces teintées de violet. Détails dans `.claude/rules/style-visuel.md`.
 
 ## Façon de travailler
+
+- **Relecture après chaque changement visible** (texte, page, composant, style) : avant de pousser sur `dev`, lance les sous-agents `qa-site` et `accessibilite`, corrige leurs points bloquants, puis donne à Gilbert leur ligne de conclusion. Sur GitHub, le contrôle « Vérifier le site » (`.github/workflows/verifier-le-site.yml`) relance à chaque push : textes FR/EN, build, accessibilité axe, liens et erreurs JS, sur ordinateur et mobile. S'il est rouge, corrige avant toute autre chose.
 
 - Avant de produire un travail (design, texte, code, audit) : au moins 3 recherches web et 3 pages lues sur les bonnes pratiques actuelles, sources citées.
 - Montre le résultat à Gilbert (capture ou aperçu) avant de le considérer comme fini.

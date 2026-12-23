@@ -29,3 +29,7 @@ CLAUDE.local.md
 
 # Démo Unfate : générée au build depuis apps/unfate-demo
 /public/demo/unfate
+
+# Rapports des tests automatiques
+/playwright-report/
+/test-results/
