@@ -44,7 +44,7 @@ Depuis le 20/11/2026, l'accueil, la navigation et le contact sont en thème somb
 
 ## Façon de travailler
 
-- **Relecture après chaque changement visible** (texte, page, composant, style) : avant de pousser sur `dev`, lance les sous-agents `qa-site` et `accessibilite`, corrige leurs points bloquants, puis donne à Gilbert leur ligne de conclusion. Sur GitHub, le contrôle « Vérifier le site » (`.github/workflows/verifier-le-site.yml`) relance à chaque push : textes FR/EN, build, accessibilité axe, liens et erreurs JS, sur ordinateur et mobile. S'il est rouge, corrige avant toute autre chose.
+- **Relecture après chaque changement visible** (texte, page, composant, style) : avant de pousser sur `dev`, lance `/relire` (sous-agents `qa-site` et `accessibilite` + tests), corrige leurs points bloquants, puis donne à Gilbert leur ligne de conclusion. Sur GitHub, le contrôle « Vérifier le site » (`.github/workflows/verifier-le-site.yml`) relance à chaque push : textes FR/EN, build, accessibilité axe, liens et erreurs JS, sur ordinateur et mobile. S'il est rouge, corrige avant toute autre chose.
 
 - Avant de produire un travail (design, texte, code, audit) : au moins 3 recherches web et 3 pages lues sur les bonnes pratiques actuelles, sources citées.
 - Montre le résultat à Gilbert (capture ou aperçu) avant de le considérer comme fini.
@@ -56,6 +56,7 @@ Depuis le 20/11/2026, l'accueil, la navigation et le contact sont en thème somb
 - `/recherche-design` : recherche design ou UX sourcée, au moins 10 sites parcourus, chaque inspiration citée avec son lien, et une recommandation.
 - `/direction-visuelle` : 5 pistes visuelles ou palettes, contrastes WCAG calculés.
 - `/audit-ui` : audit d'un écran par rapport à la charte et aux bonnes pratiques.
+- `/relire` : relecture complète (agents `qa-site` + `accessibilite` en parallèle, tests automatiques) et résumé bloquant / à corriger / amélioration.
 - `/publier` : mise en ligne sur `main`, seulement sur demande de Gilbert.
 
 La charte visuelle reste une rule (`.claude/rules/style-visuel.md`) : elle s'applique à chaque modification, alors que les skills sont des méthodes qu'on lance au besoin.
