@@ -488,15 +488,15 @@ export default {
         "step2": "Lisez une leçon et marquez-la terminée",
         "step3": "Passez l'examen de 50 questions, ou laissez la démo répondre pour vous"
       },
-      "label": "Projet client · V2 personnelle",
+      "label": "Startup edtech · V1 avec le fondateur · V2 personnelle",
       "hook": "Une plateforme de cours en ligne qui relie un professeur à ses élèves, une entreprise à ses salariés ou un expert à tout particulier qui veut apprendre.",
       "tagline": "Des cours en ligne pour tous ceux qui veulent apprendre",
       "result": "V1 conçue avec le fondateur ; V2 : 64 écrans passés sur un design system, 33 écrans ajoutés",
       "client": "Le fondateur d'Unfate, porteur du projet",
-      "role": "Product design dans Figma : moodboard, maquettes et prototype ; V2 à mon initiative",
+      "role": "Product design dans Figma : quiz et fiche de cours de la V1 ; V2 à mon initiative",
       "tools": "Figma, Claude",
       "type": "Plateforme d'apprentissage en ligne",
-      "description": "Unfate est une plateforme d'enseignement où professeurs et entreprises mettent leurs cours à disposition. Nous avons commencé par la crypto. J'ai conçu la V1 avec le fondateur, puis reconstruit une V2 sur un design system avec Claude.",
+      "description": "Unfate est une plateforme d'enseignement où professeurs et entreprises mettent leurs cours à disposition. Nous avons commencé par la crypto. J'ai participé au design de la V1 avec le fondateur, puis reconstruit une V2 sur un design system avec Claude.",
       "sections": {
         "context": "Unfate est né de l'idée de son fondateur : une plateforme d'enseignement où des professeurs ou des entreprises mettent leurs cours à disposition, avec tout ce qu'il faut savoir sur un sujet au même endroit. Pour démarrer, nous avons mis en avant un sujet principal, les cryptomonnaies et leur fonctionnement, avec un premier cours sur la finance décentralisée (DeFi) en six étapes. La plateforme reste ouverte à tout autre type de cours. Nous travaillions ensemble dans un fichier Figma partagé : moodboard, maquettes et prototype y étaient commentés au fil de l'eau.",
         "challenge": "La DeFi intimide : vocabulaire technique, notions abstraites, peur de se tromper avec son argent. La plateforme devait rendre ce sujet abordable, garder l'apprenant motivé d'une leçon à l'autre et vérifier ce qu'il a retenu. Elle devait aussi rester assez générique pour accueillir plus tard d'autres sujets et d'autres formateurs.",
@@ -556,15 +556,15 @@ export default {
         "Démo codée"
       ],
       "cs": {
-        "label": "Projet client · V2 personnelle · Plateforme d'apprentissage",
+        "label": "Startup edtech · V1 avec le fondateur · V2 personnelle",
         "title": [
           "Unfate : rendre la DeFi ",
           "abordable",
           ", leçon après leçon"
         ],
-        "intro": "Une plateforme de cours en ligne pour apprendre la DeFi pas à pas : j'ai conçu la V1 avec le fondateur, puis reconstruit une V2 sur un design system en dirigeant Claude.",
+        "intro": "Une plateforme de cours en ligne pour apprendre la DeFi pas à pas : j'ai participé au design de la V1 avec le fondateur, puis reconstruit une V2 sur un design system en dirigeant Claude.",
         "meta": {
-          "role": "Product design dans Figma : maquettes, prototype, puis design system de la V2",
+          "role": "Product design dans Figma : quiz et fiche de cours de la V1, puis design system de la V2",
           "period": "V1 en janvier 2022 · V2 en 2026",
           "result": "Arrêté avant le lancement · V2 : 64 écrans repris, 33 ajoutés"
         },
@@ -575,7 +575,7 @@ export default {
           ],
           [
             "Mon rôle",
-            "Product design dans Figma : maquettes, prototype, puis design system de la V2."
+            "Product design dans Figma : quiz et fiche de cours de la V1, puis design system de la V2."
           ],
           [
             "Décision clé",
@@ -621,7 +621,7 @@ export default {
             {
               "label": "J'ai fait",
               "items": [
-                "Maquettes et prototype de la V1, avec le fondateur",
+                "Quiz et fiche de cours de la V1, avec le fondateur",
                 "Design system de la V2 : 20 composants",
                 "Démo codée en dirigeant Claude Code"
               ]
@@ -648,20 +648,18 @@ export default {
             {
               "observed": "On parle d'argent : l'apprenant doit toujours savoir où il en est pour rester en confiance.",
               "title": "Un parcours toujours visible",
-              "why": "Leçons numérotées, barre de progression et étapes suivantes verrouillées : on sait où on en est et ce qui nous attend.",
-              "rejected": "[À CONFIRMER] option écartée, parce que [À CONFIRMER] raison"
+              "why": "Leçons numérotées, barre de progression et étapes suivantes verrouillées : on sait où on en est et ce qui nous attend."
             },
             {
               "observed": "Il faut garder le rythme d'une leçon à l'autre, jusqu'à l'examen.",
               "title": "S'entraîner avant d'être évalué",
-              "why": "Une page d'entraînement précède l'examen, qui avance une question à la fois et se termine par un certificat.",
-              "rejected": "[À CONFIRMER] option écartée, parce que [À CONFIRMER] raison"
+              "why": "Une page d'entraînement précède l'examen, qui avance une question à la fois et se termine par un certificat."
             },
             {
               "observed": "La plateforme doit accueillir plus tard d'autres sujets et d'autres formateurs.",
               "title": "Un catalogue pensé pour plusieurs formateurs",
               "why": "Les cartes affichent le professeur, et l'apprenant retrouve ses cours en cours, favoris et terminés.",
-              "rejected": "[À CONFIRMER] option écartée, parce que [À CONFIRMER] raison"
+              "rejected": "Ouvrir d'autres sujets dès le lancement, comme je le proposais. Le fondateur voulait d'abord se différencier avec la crypto, trouver son audience, puis s'étendre."
             }
           ]
         },

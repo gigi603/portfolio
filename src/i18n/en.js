@@ -488,15 +488,15 @@ export default {
         "step2": "Read a lesson and mark it as completed",
         "step3": "Take the 50-question exam, or let the demo answer for you"
       },
-      "label": "Client project · personal V2",
+      "label": "Edtech startup · V1 with the founder · personal V2",
       "hook": "An online learning platform that connects a teacher with their students, a company with its employees, or an expert with anyone who wants to learn.",
       "tagline": "Online courses for anyone who wants to learn",
       "result": "V1 designed with the founder; V2: 64 screens moved onto a design system, 33 screens added",
       "client": "Unfate's founder, who started the project",
-      "role": "Product design in Figma: moodboard, mockups and prototype; V2 on my own initiative",
+      "role": "Product design in Figma: V1 quiz and course page; V2 on my own initiative",
       "tools": "Figma, Claude",
       "type": "Online learning platform",
-      "description": "Unfate is a learning platform where teachers and companies publish their courses. We started with crypto. I designed the V1 with the founder, then rebuilt a V2 on a design system with Claude.",
+      "description": "Unfate is a learning platform where teachers and companies publish their courses. We started with crypto. I helped design the V1 with the founder, then rebuilt a V2 on a design system with Claude.",
       "sections": {
         "context": "Unfate started as its founder's idea: a learning platform where teachers or companies publish their courses, with everything you need on a subject in one place. To begin, we put one main subject forward, cryptocurrencies and how they work, with a first course on decentralised finance (DeFi) in six steps. The platform remains open to any other kind of course. We worked together in a shared Figma file, where the moodboard, mockups and prototype were discussed as we went.",
         "challenge": "DeFi is intimidating: technical vocabulary, abstract concepts, fear of making a mistake with your money. The platform had to make the subject approachable, keep learners motivated from one lesson to the next and check what they had retained. It also had to stay generic enough to welcome other subjects and other teachers later on.",
@@ -556,15 +556,15 @@ export default {
         "Coded demo"
       ],
       "cs": {
-        "label": "Client project · personal V2 · Learning platform",
+        "label": "Edtech startup · V1 with the founder · personal V2",
         "title": [
           "Unfate: making DeFi ",
           "approachable",
           ", one lesson at a time"
         ],
-        "intro": "An online learning platform to learn DeFi step by step: I designed the V1 with the founder, then rebuilt a V2 on a design system by directing Claude.",
+        "intro": "An online learning platform to learn DeFi step by step: I helped design the V1 with the founder, then rebuilt a V2 on a design system by directing Claude.",
         "meta": {
-          "role": "Product design in Figma: mockups, prototype, then the V2 design system",
+          "role": "Product design in Figma: V1 quiz and course page, then the V2 design system",
           "period": "V1 in January 2022 · V2 in 2026",
           "result": "Stopped before launch · V2: 64 screens reworked, 33 added"
         },
@@ -575,7 +575,7 @@ export default {
           ],
           [
             "My role",
-            "Product design in Figma: mockups, prototype, then the V2 design system."
+            "Product design in Figma: V1 quiz and course page, then the V2 design system."
           ],
           [
             "Key decision",
@@ -621,7 +621,7 @@ export default {
             {
               "label": "I did",
               "items": [
-                "V1 mockups and prototype, with the founder",
+                "V1 quiz and course page, with the founder",
                 "V2 design system: 20 components",
                 "Coded demo, built by directing Claude Code"
               ]
@@ -648,20 +648,18 @@ export default {
             {
               "observed": "It's about money: learners must always know where they are to stay confident.",
               "title": "A path that is always visible",
-              "why": "Numbered lessons, a progress bar and locked next steps: you know where you are and what comes next.",
-              "rejected": "[TO CONFIRM] option ruled out, because [TO CONFIRM] reason"
+              "why": "Numbered lessons, a progress bar and locked next steps: you know where you are and what comes next."
             },
             {
               "observed": "Learners need to keep the pace from one lesson to the next, all the way to the exam.",
               "title": "Practise before being assessed",
-              "why": "A practice page comes before the exam, which shows one question at a time and ends with a certificate.",
-              "rejected": "[TO CONFIRM] option ruled out, because [TO CONFIRM] reason"
+              "why": "A practice page comes before the exam, which shows one question at a time and ends with a certificate."
             },
             {
               "observed": "The platform has to welcome other subjects and other teachers later on.",
               "title": "A catalogue built for several teachers",
               "why": "Cards show the teacher, and learners find their ongoing, favourite and completed courses.",
-              "rejected": "[TO CONFIRM] option ruled out, because [TO CONFIRM] reason"
+              "rejected": "Opening up to other subjects from launch, as I suggested. The founder wanted to stand out with crypto first, find his audience, then expand."
             }
           ]
         },
