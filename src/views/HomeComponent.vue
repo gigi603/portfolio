@@ -63,7 +63,7 @@
 							<a :href="demoPath" class="btn btn-ghost btn-sm">{{ $t('demo.cta') }}</a>
 						</div>
 					</div>
-					<router-link :to="{ name: 'ProjectDetailComponent', params: { id: featured.id } }" class="shot" tabindex="-1" aria-hidden="true"><img loading="lazy" :src="featured.img" alt=""></router-link>
+					<router-link :to="{ name: 'ProjectDetailComponent', params: { id: featured.id } }" class="shot" tabindex="-1" aria-hidden="true"><img loading="lazy" :src="($i18n.locale === 'en' && featured.imgEn) || featured.img" alt=""></router-link>
 				</article>
 				<div class="duo">
 					<router-link v-for="(project, i) in others" :key="project.id" :to="{ name: 'ProjectDetailComponent', params: { id: project.id } }" class="duo-item card" data-aos="zoom-in" :data-aos-delay="i * 120">

@@ -42,6 +42,7 @@ const projects = [
       ],
     },
     img:require("@/assets/images/projects/vignette-unfate.webp"),
+    imgEn:require("@/assets/images/projects/vignette-unfate-en.webp"),
     images: [
       // New in the V2: the chapter mini-quiz, captured from the coded demo in both languages.
       // zoom/zoomEn: crops shown instead of the full screen on phones.

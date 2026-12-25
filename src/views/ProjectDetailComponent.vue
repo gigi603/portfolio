@@ -204,7 +204,7 @@
               <span>{{ $t(`projects.${next.id}.hook`) }}</span>
               <em>{{ $t('cs.seeProject') }} →</em>
             </span>
-            <img :src="next.img" alt="" loading="lazy">
+            <img :src="($i18n.locale === 'en' && next.imgEn) || next.img" alt="" loading="lazy">
           </router-link>
           <div class="ct">
             <p class="ct-title">{{ $t('cs.contactA') }}<span class="grad">{{ $t('cs.contactB') }}</span></p>
