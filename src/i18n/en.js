@@ -565,7 +565,7 @@ export default {
         "intro": "An online learning platform to learn DeFi step by step: I designed the V1 with the founder, then rebuilt a V2 on a design system by directing Claude.",
         "meta": {
           "role": "Product design in Figma: mockups, prototype, then the V2 design system",
-          "period": "V1 in 2023 [TO CONFIRM] · V2 in 2026",
+          "period": "V1 in January 2022 · V2 in 2026",
           "result": "Stopped before launch · V2: 64 screens reworked, 33 added"
         },
         "tldr": [
@@ -589,7 +589,7 @@ export default {
         "context": {
           "title": "An intimidating subject, a platform that has to stay open",
           "body": [
-            "DeFi lets people grow their money without going through a bank, but in 2023 [TO CONFIRM] the general public didn't know it, let alone what returns it could offer. With the founder, we made a bet: if we educate people, they'll dare to try. Unfate was meant to guide them step by step, starting with crypto, then open up to other subjects."
+            "DeFi lets people grow their money without going through a bank, but in early 2022 the general public didn't know it, let alone what returns it could offer. With the founder, we made a bet: if we educate people, they'll dare to try. Unfate was meant to guide them step by step, starting with crypto, then open up to other subjects."
           ],
           "cards": [
             {

@@ -565,7 +565,7 @@ export default {
         "intro": "Une plateforme de cours en ligne pour apprendre la DeFi pas à pas : j'ai conçu la V1 avec le fondateur, puis reconstruit une V2 sur un design system en dirigeant Claude.",
         "meta": {
           "role": "Product design dans Figma : maquettes, prototype, puis design system de la V2",
-          "period": "V1 en 2023 [À CONFIRMER] · V2 en 2026",
+          "period": "V1 en janvier 2022 · V2 en 2026",
           "result": "Arrêté avant le lancement · V2 : 64 écrans repris, 33 ajoutés"
         },
         "tldr": [
@@ -589,7 +589,7 @@ export default {
         "context": {
           "title": "Un sujet qui intimide, une plateforme qui doit rester ouverte",
           "body": [
-            "La DeFi permet de faire fructifier son argent sans passer par une banque, mais en 2023 [À CONFIRMER] le grand public ne la connaissait pas, et encore moins ses possibilités de rendement. Avec le fondateur, nous avons fait un pari : si on éduque les gens, ils oseront. Unfate devait les accompagner pas à pas, en commençant par la crypto, puis s'ouvrir à d'autres sujets."
+            "La DeFi permet de faire fructifier son argent sans passer par une banque, mais début 2022 le grand public ne la connaissait pas, et encore moins ses possibilités de rendement. Avec le fondateur, nous avons fait un pari : si on éduque les gens, ils oseront. Unfate devait les accompagner pas à pas, en commençant par la crypto, puis s'ouvrir à d'autres sujets."
           ],
           "cards": [
             {
