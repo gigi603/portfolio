@@ -639,7 +639,8 @@ export default {
             {
               "observed": "On parle d'argent : l'apprenant doit toujours savoir où il en est pour rester en confiance.",
               "title": "Un parcours toujours visible",
-              "why": "Le fondateur avait posé les étapes numérotées et la barre de progression. En V2, j'ai ajouté des chapitres qui se déplient et des couleurs plus lisibles : leçon en cours en bleu, terminée en vert."
+              "why": "Le fondateur avait posé les étapes numérotées et la barre de progression. En V2, j'ai ajouté des chapitres qui se déplient et des couleurs plus lisibles : leçon en cours en bleu, terminée en vert.",
+              "rejected": "Garder le plan de la V1, avec une seule ligne par chapitre : l'apprenant aurait vu le chapitre en cours, mais pas les leçons déjà lues ni celles qui restaient."
             },
             {
               "observed": "Avec un seul examen à la fin, l'apprenant découvre trop tard ce qu'il n'a pas retenu, et rien ne marque ses progrès en chemin.",

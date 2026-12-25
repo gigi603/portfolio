@@ -639,7 +639,8 @@ export default {
             {
               "observed": "It's about money: learners must always know where they are to stay confident.",
               "title": "A path that is always visible",
-              "why": "The founder had set up the numbered steps and the progress bar. In the V2, I added chapters that open and clearer colours: current lesson in blue, completed in green."
+              "why": "The founder had set up the numbered steps and the progress bar. In the V2, I added chapters that open and clearer colours: current lesson in blue, completed in green.",
+              "rejected": "Keeping the V1 outline, with a single line per chapter: learners would have seen the current chapter, but not which lessons they had read or which ones were left."
             },
             {
               "observed": "With a single exam at the end, learners find out too late what they haven't retained, and nothing marks their progress along the way.",
