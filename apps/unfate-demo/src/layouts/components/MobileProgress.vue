@@ -14,7 +14,7 @@ const route = useRoute()
 const progress = useProgressStore()
 const { course } = useCourse()
 
-const learning = computed(() => ['lesson', 'exam'].includes(String(route.name)))
+const learning = computed(() => ['lesson', 'quiz', 'exam'].includes(String(route.name)))
 
 const sheet = ref<HTMLDialogElement | null>(null)
 

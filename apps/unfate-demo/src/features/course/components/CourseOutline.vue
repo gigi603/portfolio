@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import { lessons } from '../data/course'
 import { useCourse } from '../composables/useCourse'
 import { useProgressStore } from '../stores/progress'
-import { examRoute, lessonRoute } from '../routes'
+import { examRoute, lessonRoute, quizRoute } from '../routes'
 import { faCheck, faChevronDown, faCircle, faCircleCheck, faLock, faTrophy } from '@/shared/icons'
 import { useI18n } from 'vue-i18n'
 
@@ -17,7 +17,8 @@ const route = useRoute()
 const { course, chapters, lessonsOfChapter } = useCourse()
 
 const currentLesson = computed(() => (route.name === 'lesson' ? Number(route.params.lesson) - 1 : null))
-const currentChapter = computed(() => (currentLesson.value === null ? null : (lessons[currentLesson.value]?.chapter ?? null)))
+const currentQuiz = computed(() => (route.name === 'quiz' ? Number(route.params.chapter) - 1 : null))
+const currentChapter = computed(() => (currentLesson.value === null ? currentQuiz.value : (lessons[currentLesson.value]?.chapter ?? null)))
 
 const expanded = ref(new Set<number>())
 
@@ -77,18 +78,37 @@ function chapterLocked(chapterIndex: number): boolean {
               <span>{{ lesson.title }}<span class="sr-only">{{ t('course.lockedSr') }}</span></span>
             </span>
           </li>
+          <!-- Last step of the chapter: its mini-quiz opens the next chapter -->
+          <li>
+            <RouterLink
+              v-if="progress.canOpenQuiz(c)"
+              :to="quizRoute(c)"
+              class="lesson"
+              :class="{ 'is-current': currentQuiz === c, 'is-done': progress.isQuizDone(c) }"
+              :aria-current="currentQuiz === c ? 'page' : undefined"
+            >
+              <FontAwesomeIcon v-if="progress.isQuizDone(c)" :icon="faCircleCheck" />
+              <span v-else-if="currentQuiz === c" class="dot is-selected" aria-hidden="true"></span>
+              <FontAwesomeIcon v-else :icon="faCircle" />
+              <span>{{ t('quiz.name') }}<span v-if="progress.isQuizDone(c)" class="sr-only">{{ t('quiz.completedSr') }}</span></span>
+            </RouterLink>
+            <span v-else class="lesson is-locked">
+              <FontAwesomeIcon :icon="faLock" />
+              <span>{{ t('quiz.name') }}<span class="sr-only">{{ t('quiz.lockedSr') }}</span></span>
+            </span>
+          </li>
         </ul>
       </li>
       <li>
         <component
-          :is="progress.allLessonsDone ? 'RouterLink' : 'span'"
-          :to="progress.allLessonsDone ? examRoute() : undefined"
+          :is="progress.examOpen ? 'RouterLink' : 'span'"
+          :to="progress.examOpen ? examRoute() : undefined"
           class="chapter"
-          :class="{ 'is-done': progress.examPassed, 'is-current': route.name === 'exam', 'is-locked': !progress.allLessonsDone }"
+          :class="{ 'is-done': progress.examPassed, 'is-current': route.name === 'exam', 'is-locked': !progress.examOpen }"
         >
           <span class="num">{{ chapters.length + 1 }}</span><span class="label">{{ t('common.exam') }}</span>
           <FontAwesomeIcon v-if="progress.examPassed" :icon="faCheck" class="text-green" />
-          <FontAwesomeIcon v-else-if="!progress.allLessonsDone" :icon="faLock" class="text-soft" />
+          <FontAwesomeIcon v-else-if="!progress.examOpen" :icon="faLock" class="text-soft" />
         </component>
       </li>
     </ol>

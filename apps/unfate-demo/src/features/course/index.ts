@@ -2,7 +2,7 @@
 export { chapterCount, lessons, lessonsOfChapter } from './data/course'
 export { useCourse } from './composables/useCourse'
 export { useProgressStore } from './stores/progress'
-export { courseRoute, lessonRoute, examRoute } from './routes'
+export { courseRoute, lessonRoute, quizRoute, examRoute } from './routes'
 export type { Course, Chapter, Lesson, LessonBlock, CourseContent } from './types'
 export { default as ChapterList } from './components/ChapterList.vue'
 export { default as CourseOutline } from './components/CourseOutline.vue'

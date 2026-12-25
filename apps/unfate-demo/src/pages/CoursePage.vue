@@ -3,7 +3,7 @@ import { useRouter } from 'vue-router'
 import BaseButton from '@/shared/ui/BaseButton.vue'
 import DemoShortcut from '@/shared/ui/DemoShortcut.vue'
 import { ChapterList, LessonBanner, useCourse, useProgressStore } from '@/features/course'
-import { PASS_MARK, questions } from '@/features/exam'
+import { PASS_MARK, QUIZ_LENGTH, questions } from '@/features/exam'
 import { useToast } from '@/shared/composables/useToast'
 import { useContinueCourse } from '@/shared/composables/useContinueCourse'
 import { useCourseStatus } from '@/shared/composables/useCourseStatus'
@@ -31,13 +31,13 @@ function completeAll(): void {
     <LessonBanner :title="course.title" :subtitle="t('course.subtitle', { lessons: lessons.length, chapters: chapters.length, duration: course.duration })" :image="course.image" top :progress="banner" />
     <div class="card">
       <p class="lead">{{ course.description }}</p>
-      <ChapterList :exam-pass-mark="PASS_MARK" :exam-questions="questions.length" />
+      <ChapterList :exam-pass-mark="PASS_MARK" :exam-questions="questions.length" :quiz-questions="QUIZ_LENGTH" />
       <div class="actions">
         <BaseButton @click="continueCourse">{{ actionLabel }} <FontAwesomeIcon :icon="faCircleArrowRight" /></BaseButton>
       </div>
     </div>
     <!-- Demo-only shortcut, clearly labelled, so a recruiter can reach the exam quickly -->
-    <DemoShortcut v-if="!progress.allLessonsDone" :title="t('course.shortcutTitle')" :text="t('course.shortcutText')" :action="t('course.shortcutButton')" @run="completeAll" />
+    <DemoShortcut v-if="!progress.examOpen" :title="t('course.shortcutTitle')" :text="t('course.shortcutText')" :action="t('course.shortcutButton')" @run="completeAll" />
   </section>
 </template>
 

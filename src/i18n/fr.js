@@ -500,7 +500,7 @@ export default {
       "sections": {
         "context": "Unfate est né de l'idée de son fondateur : une plateforme d'enseignement où des professeurs ou des entreprises mettent leurs cours à disposition, avec tout ce qu'il faut savoir sur un sujet au même endroit. Pour démarrer, nous avons mis en avant un sujet principal, les cryptomonnaies et leur fonctionnement, avec un premier cours sur la finance décentralisée (DeFi) en six étapes. La plateforme reste ouverte à tout autre type de cours. Nous travaillions ensemble dans un fichier Figma partagé : moodboard, maquettes et prototype y étaient commentés au fil de l'eau.",
         "challenge": "La DeFi intimide : vocabulaire technique, notions abstraites, peur de se tromper avec son argent. La plateforme devait rendre ce sujet abordable, garder l'apprenant motivé d'une leçon à l'autre et vérifier ce qu'il a retenu. Elle devait aussi rester assez générique pour accueillir plus tard d'autres sujets et d'autres formateurs.",
-        "decisions": "1. Un parcours toujours visible. Chaque cours se découpe en leçons numérotées, avec une barre de progression (« 3/6 completed ») et les étapes suivantes verrouillées : l'apprenant sait toujours où il en est et ce qui l'attend.\n2. S'entraîner avant d'être évalué. Une page d'entraînement précède l'examen, qui commence par des consignes claires, présente une question à la fois et se termine par les résultats et un certificat.\n3. Un catalogue pensé pour plusieurs formateurs. Les cartes de cours affichent le professeur, et l'apprenant retrouve ses cours en cours, favoris et terminés.\n4. Une inscription sans friction. Connexion avec Google ou par email, pour que l'apprenant arrive vite à son premier cours.\n5. Diversifier les moyens de paiement. C'était l'une des dernières étapes du projet : proposer plusieurs façons de payer, notamment des cryptomonnaies régulées comme les stablecoins en euro ou en dollar.",
+        "decisions": "1. Un parcours toujours visible. Chaque cours se découpe en leçons numérotées, avec une barre de progression (« 3/6 completed ») et les étapes suivantes verrouillées : l'apprenant sait toujours où il en est et ce qui l'attend.\n2. Un mini-quiz à la fin de chaque chapitre. En V2, 5 questions expliquées ouvrent le chapitre suivant, avant l'examen final, qui commence par des consignes claires, présente une question à la fois et se termine par les résultats et un certificat.\n3. Un catalogue pensé pour plusieurs formateurs. Les cartes de cours affichent le professeur, et l'apprenant retrouve ses cours en cours, favoris et terminés.\n4. Une inscription sans friction. Connexion avec Google ou par email, pour que l'apprenant arrive vite à son premier cours.\n5. Diversifier les moyens de paiement. C'était l'une des dernières étapes du projet : proposer plusieurs façons de payer, notamment des cryptomonnaies régulées comme les stablecoins en euro ou en dollar.",
         "evolution": "Le produit a été arrêté. J'ai ensuite repris le fichier Figma de moi-même, pour voir jusqu'où je pouvais aller en dirigeant Claude connecté à Figma.\n1. Auditer la V1. Claude a relevé les incohérences : 72 combinaisons de styles de texte, deux polices mélangées (Inter et Roboto), une police d'icônes manquante.\n2. Construire le design system. Sous ma direction, Claude a créé 34 couleurs de base, 23 tokens sémantiques, 39 styles de texte, les espacements, les ombres et 20 composants, puis les a appliqués aux 64 écrans sans changer leur apparence. J'ai fait comparer chaque écran à la V1 et vérifier les liens du prototype, puis j'ai validé le résultat.\n3. Aller plus loin grâce au système. Sur cette base, nous avons ajouté 33 écrans : connexion et inscription repensées, des versions mobiles, et un cours complet découpé en chapitres de deux ou trois leçons, chacune avec son état « terminé ». Les mêmes règles valent partout : la leçon en cours est en bleu, elle passe au vert une fois terminée, et la suivante ne s'active que lorsqu'on y arrive.",
         "outcome": "La V1 a posé les parcours de la plateforme avec le fondateur : catalogue, leçons, entraînement, examen et certificat. La V2 n'a pas été mise en ligne, c'est un travail personnel. Elle montre ce qu'un design system change : un nouvel écran se construit avec des composants existants au lieu de repartir de zéro, ce qui rend possible d'ajouter des cours et des formateurs sans perdre la cohérence.",
         "retro": "Je testerais l'hypothèse avant de dessiner 64 écrans : quelques entretiens et une page d'inscription auraient montré plus tôt si les gens voulaient apprendre la DeFi. Et je poserais le design system dès le départ, pour ouvrir plus facilement la plateforme à d'autres sujets que la crypto."
@@ -623,6 +623,7 @@ export default {
               "items": [
                 "V1 : quiz et fiche de cours, à partir de l'identité visuelle du fondateur",
                 "V2 : suivi de progression repensé, cours en chapitres, choix de la langue",
+                "Cours des chapitres 2 à 5 : rédigés avec l'aide de Claude, à partir de mes connaissances en crypto",
                 "Design system de la V2 : 20 composants",
                 "Démo codée en dirigeant Claude Code"
               ]
@@ -653,14 +654,15 @@ export default {
               "why": "Le fondateur avait posé les étapes numérotées et la barre de progression. En V2, j'ai ajouté des chapitres qui se déplient et des couleurs plus lisibles : leçon en cours en bleu, terminée en vert."
             },
             {
-              "observed": "Il faut garder le rythme d'une leçon à l'autre, jusqu'à l'examen.",
-              "title": "S'entraîner avant d'être évalué",
-              "why": "Une page d'entraînement précède l'examen, qui avance une question à la fois et se termine par un certificat."
+              "observed": "Avec un seul examen à la fin, l'apprenant découvre trop tard ce qu'il n'a pas retenu, et rien ne marque ses progrès en chemin.",
+              "title": "Un mini-quiz à la fin de chaque chapitre",
+              "why": "En V2, j'ai ajouté 5 questions par chapitre. Chaque réponse est expliquée, puis le chapitre passe au vert et le suivant s'ouvre : une petite réussite à chaque étape, pour donner envie de continuer. Cet effet reste à tester auprès d'utilisateurs.",
+              "rejected": "Exiger une note minimale pour continuer : un débutant bloqué dès le premier chapitre risquait d'abandonner. L'examen final garde ce rôle."
             },
             {
               "observed": "La plateforme doit accueillir plus tard d'autres sujets et d'autres formateurs.",
               "title": "Un catalogue pensé pour plusieurs formateurs",
-              "why": "Les cartes affichent le professeur, et l'apprenant retrouve ses cours en cours, favoris et terminés.",
+              "why": "Le fondateur avait prévu les sections en cours, favoris et terminés. Je les ai gardées en V2, avec des composants réutilisables pour ajouter d'autres sujets et formateurs.",
               "rejected": "Ouvrir d'autres sujets dès le lancement, comme je le proposais. Le fondateur voulait d'abord se différencier avec la crypto, trouver son audience, puis s'étendre."
             }
           ]

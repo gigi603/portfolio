@@ -18,7 +18,7 @@ const items = [
 ] as const
 
 // Course, lesson and exam pages belong to "All courses"
-const activeName = computed(() => (['course', 'lesson', 'exam'].includes(String(route.name)) ? 'catalog' : route.name))
+const activeName = computed(() => (['course', 'lesson', 'quiz', 'exam'].includes(String(route.name)) ? 'catalog' : route.name))
 </script>
 
 <template>

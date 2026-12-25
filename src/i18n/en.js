@@ -500,7 +500,7 @@ export default {
       "sections": {
         "context": "Unfate started as its founder's idea: a learning platform where teachers or companies publish their courses, with everything you need on a subject in one place. To begin, we put one main subject forward, cryptocurrencies and how they work, with a first course on decentralised finance (DeFi) in six steps. The platform remains open to any other kind of course. We worked together in a shared Figma file, where the moodboard, mockups and prototype were discussed as we went.",
         "challenge": "DeFi is intimidating: technical vocabulary, abstract concepts, fear of making a mistake with your money. The platform had to make the subject approachable, keep learners motivated from one lesson to the next and check what they had retained. It also had to stay generic enough to welcome other subjects and other teachers later on.",
-        "decisions": "1. A path that is always visible. Each course is split into numbered lessons, with a progress bar (\"3/6 completed\") and the next steps locked, so learners always know where they are and what comes next.\n2. Practise before being assessed. A practice page comes before the exam, which opens with clear instructions, shows one question at a time and ends with the results and a certificate.\n3. A catalogue built for several teachers. Course cards show the teacher, and learners find their ongoing, favourite and completed courses.\n4. Frictionless sign-up. Sign in with Google or by email, so learners reach their first course quickly.\n5. More ways to pay. One of the last steps of the project was to diversify payment methods, notably by including regulated cryptocurrencies such as euro or dollar stablecoins.",
+        "decisions": "1. A path that is always visible. Each course is split into numbered lessons, with a progress bar (\"3/6 completed\") and the next steps locked, so learners always know where they are and what comes next.\n2. A mini-quiz at the end of each chapter. In the V2, 5 explained questions open the next chapter, before the final exam, which opens with clear instructions, shows one question at a time and ends with the results and a certificate.\n3. A catalogue built for several teachers. Course cards show the teacher, and learners find their ongoing, favourite and completed courses.\n4. Frictionless sign-up. Sign in with Google or by email, so learners reach their first course quickly.\n5. More ways to pay. One of the last steps of the project was to diversify payment methods, notably by including regulated cryptocurrencies such as euro or dollar stablecoins.",
         "evolution": "The product was discontinued. I later picked up the Figma file on my own initiative, to see how far I could go by directing Claude connected to Figma.\n1. Audit the V1. Claude listed the inconsistencies: 72 text style combinations, two fonts mixed (Inter and Roboto), a missing icon font.\n2. Build the design system. Under my direction, Claude created 34 base colours, 23 semantic tokens, 39 text styles, spacing, shadows and 20 components, then applied them to the 64 screens without changing how they look. I had every screen compared with the V1 and the prototype links checked, then signed off the result.\n3. Go further thanks to the system. On that base, we added 33 screens: redesigned sign-in and sign-up, mobile versions, and a full course split into chapters of two or three lessons, each with its own \"completed\" state. The same rules apply everywhere: the current lesson is blue, it turns green once completed, and the next one only becomes active when you reach it.",
         "outcome": "The V1 set out the platform's flows with the founder: catalogue, lessons, practice, exam and certificate. The V2 was not released, it is personal work. It shows what a design system changes: a new screen is built from existing components instead of starting from scratch, which makes it possible to add courses and teachers without losing consistency.",
         "retro": "I would test the assumption before designing 64 screens: a few interviews and a sign-up page would have shown sooner whether people wanted to learn DeFi. And I would set up the design system from the start, to open the platform more easily to subjects other than crypto."
@@ -623,6 +623,7 @@ export default {
               "items": [
                 "V1: quiz and course page, building on the founder's visual identity",
                 "V2: redesigned progress tracker, course split into chapters, language choice",
+                "Lessons for chapters 2 to 5: written with Claude's help, drawing on my knowledge of crypto",
                 "V2 design system: 20 components",
                 "Coded demo, built by directing Claude Code"
               ]
@@ -653,14 +654,15 @@ export default {
               "why": "The founder had set up the numbered steps and the progress bar. In the V2, I added chapters that open and clearer colours: current lesson in blue, completed in green."
             },
             {
-              "observed": "Learners need to keep the pace from one lesson to the next, all the way to the exam.",
-              "title": "Practise before being assessed",
-              "why": "A practice page comes before the exam, which shows one question at a time and ends with a certificate."
+              "observed": "With a single exam at the end, learners find out too late what they haven't retained, and nothing marks their progress along the way.",
+              "title": "A mini-quiz at the end of each chapter",
+              "why": "In the V2, I added 5 questions per chapter. Every answer is explained, then the chapter turns green and the next one opens: a small win at each step, to make learners want to go on. This effect still has to be tested with users.",
+              "rejected": "Requiring a pass mark to continue: a beginner stuck in the very first chapter might give up. The final exam keeps that role."
             },
             {
               "observed": "The platform has to welcome other subjects and other teachers later on.",
               "title": "A catalogue built for several teachers",
-              "why": "Cards show the teacher, and learners find their ongoing, favourite and completed courses.",
+              "why": "The founder had planned the ongoing, favourites and completed sections. I kept them in the V2, with reusable components to add other subjects and teachers.",
               "rejected": "Opening up to other subjects from launch, as I suggested. The founder wanted to stand out with crypto first, find his audience, then expand."
             }
           ]

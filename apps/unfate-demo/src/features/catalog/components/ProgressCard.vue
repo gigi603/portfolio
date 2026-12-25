@@ -8,9 +8,9 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
-const props = defineProps<{ title: string; image: string; lessonsDone: number; total: number; actionLabel?: string; exam?: { done: number; total: number } | null }>()
-// Every lesson done: the exam step appears at the end of the bar. The course moves to "Completed" only once the exam is passed.
-const examStep = computed(() => props.total > 0 && props.lessonsDone >= props.total)
+const props = defineProps<{ title: string; image: string; lessonsDone: number; total: number; examOpen: boolean; actionLabel?: string; exam?: { done: number; total: number } | null }>()
+// Every lesson and mini-quiz done: the exam step appears at the end of the bar. The course moves to "Completed" only once the exam is passed.
+const examStep = computed(() => props.examOpen)
 const emit = defineEmits<{ continue: [] }>()
 
 const preferences = usePreferencesStore()

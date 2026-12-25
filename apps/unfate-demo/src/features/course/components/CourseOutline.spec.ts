@@ -21,6 +21,7 @@ async function mountOutline(path: string) {
     routes: [
       { path: '/course/defi', name: 'course', component: Empty },
       { path: '/course/defi/lesson/:lesson', name: 'lesson', component: Empty },
+      { path: '/course/defi/quiz/:chapter', name: 'quiz', component: Empty },
       { path: '/course/defi/exam', name: 'exam', component: Empty },
     ],
   })

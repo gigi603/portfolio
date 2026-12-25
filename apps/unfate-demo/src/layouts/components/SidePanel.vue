@@ -19,7 +19,7 @@ const continueCourse = useContinueCourse(router)
 const { course, lessons } = useCourse()
 const { examProgress } = useCourseStatus()
 
-const learning = computed(() => ['course', 'lesson', 'exam'].includes(String(route.name)))
+const learning = computed(() => ['course', 'lesson', 'quiz', 'exam'].includes(String(route.name)))
 </script>
 
 <template>
@@ -34,6 +34,7 @@ const learning = computed(() => ['course', 'lesson', 'exam'].includes(String(rou
           :title="course.title"
           :image="course.image"
           :lessons-done="progress.lessonsDone"
+          :exam-open="progress.examOpen"
           :total="lessons.length"
           :exam="examProgress"
           :action-label="examProgress ? t('exam.resume') : undefined"

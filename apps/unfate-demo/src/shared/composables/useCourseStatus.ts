@@ -19,7 +19,7 @@ export function useCourseStatus() {
   const actionLabel = computed(() => {
     if (progress.examPassed) return t('catalog.review')
     if (exam.ongoing) return t('exam.resume')
-    if (progress.allLessonsDone) return t('exam.start')
+    if (progress.examOpen) return t('exam.start')
     return progress.started ? t('course.continue') : t('course.start')
   })
 

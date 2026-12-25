@@ -2,14 +2,14 @@
 import { ref } from 'vue'
 import { useCourse } from '../composables/useCourse'
 import { useProgressStore } from '../stores/progress'
-import { examRoute, lessonRoute } from '../routes'
+import { examRoute, lessonRoute, quizRoute } from '../routes'
 import { faCheck, faChevronDown, faLock } from '@/shared/icons'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
 // Overview of the course on the course page: every chapter, lesson state and the exam
-defineProps<{ examPassMark: number; examQuestions: number }>()
+defineProps<{ examPassMark: number; examQuestions: number; quizQuestions: number }>()
 const progress = useProgressStore()
 const { chapters, lessonsOfChapter } = useCourse()
 
@@ -56,11 +56,23 @@ function chapterState(chapterIndex: number): 'done' | 'current' | 'locked' {
             <span class="min">{{ t('common.minutes', { n: lesson.minutes }) }}</span>
           </p>
         </li>
+        <li>
+          <RouterLink v-if="progress.canOpenQuiz(c)" :to="quizRoute(c)" class="row" :class="{ 'is-done': progress.isQuizDone(c) }">
+            <span class="state" :class="progress.isQuizDone(c) ? 'is-done' : 'is-open'"><FontAwesomeIcon v-if="progress.isQuizDone(c)" :icon="faCheck" /></span>
+            <span class="name">{{ t('quiz.name') }}<span class="sr-only">{{ progress.isQuizDone(c) ? t('quiz.completedSr') : '' }}</span></span>
+            <span class="min">{{ t('quiz.questions', { n: quizQuestions }) }}</span>
+          </RouterLink>
+          <p v-else class="row is-locked">
+            <span class="state is-locked"><FontAwesomeIcon :icon="faLock" /></span>
+            <span class="name">{{ t('quiz.name') }}<span class="sr-only">{{ t('quiz.lockedSr') }}</span></span>
+            <span class="min">{{ t('quiz.questions', { n: quizQuestions }) }}</span>
+          </p>
+        </li>
       </ul>
     </li>
     <li>
-      <h2 class="chapter-title"><span class="num" :class="progress.examPassed ? 'is-done' : progress.allLessonsDone ? 'is-current' : 'is-locked'">{{ chapters.length + 1 }}</span>{{ t('common.exam') }}<span v-if="progress.examPassed" class="badge"><FontAwesomeIcon :icon="faCheck" /> {{ t('common.completed') }}</span></h2>
-      <RouterLink v-if="progress.allLessonsDone" :to="examRoute()" class="row" :class="{ 'is-done': progress.examPassed }">
+      <h2 class="chapter-title"><span class="num" :class="progress.examPassed ? 'is-done' : progress.examOpen ? 'is-current' : 'is-locked'">{{ chapters.length + 1 }}</span>{{ t('common.exam') }}<span v-if="progress.examPassed" class="badge"><FontAwesomeIcon :icon="faCheck" /> {{ t('common.completed') }}</span></h2>
+      <RouterLink v-if="progress.examOpen" :to="examRoute()" class="row" :class="{ 'is-done': progress.examPassed }">
         <span class="state" :class="progress.examPassed ? 'is-done' : 'is-open'"><FontAwesomeIcon v-if="progress.examPassed" :icon="faCheck" /></span>
         <span class="name">{{ t('course.examRow', { n: examQuestions, mark: examPassMark }) }}</span>
       </RouterLink>

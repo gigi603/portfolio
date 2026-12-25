@@ -14,6 +14,7 @@ const props = defineProps<{
   actionLabel: string
   lessonsDone?: number
   total?: number
+  examOpen?: boolean
 }>()
 const emit = defineEmits<{ open: []; favorite: [] }>()
 const { t } = useI18n()
@@ -43,7 +44,7 @@ const icon = computed(() => ({ ongoing: faFolderOpen, favorites: faStar, complet
       <div class="next">
         <p class="eyebrow">{{ t('catalog.emptyState.yourCourse') }}</p>
         <p class="next-title">{{ course.title }}</p>
-        <p class="next-meta">{{ lessonsDone && total && lessonsDone >= total ? t('catalog.examToPass') : t('catalog.lessonsCompleted', { done: lessonsDone ?? 0, total: total ?? 0 }) }}</p>
+        <p class="next-meta">{{ examOpen ? t('catalog.examToPass') : t('catalog.lessonsCompleted', { done: lessonsDone ?? 0, total: total ?? 0 }) }}</p>
         <SegmentedBar class="next-bar" :value="lessonsDone ?? 0" :total="total ?? 0" :label="t('common.courseProgress')" />
         <button type="button" class="pick-go" @click="emit('open')">{{ actionLabel }} <FontAwesomeIcon :icon="faCircleArrowRight" /></button>
       </div>

@@ -39,10 +39,18 @@ export const router = createRouter({
           },
         },
         {
+          path: 'course/defi/quiz/:chapter(\\d+)',
+          name: 'quiz',
+          component: () => import('@/pages/QuizPage.vue'),
+          props: true,
+          // The mini-quiz opens once every lesson of its chapter is completed
+          beforeEnter: (to): RouteLocationRaw | true => (useProgressStore().canOpenQuiz(Number(to.params.chapter) - 1) ? true : { name: 'course' }),
+        },
+        {
           path: 'course/defi/exam',
           name: 'exam',
           component: () => import('@/pages/ExamPage.vue'),
-          beforeEnter: (): RouteLocationRaw | true => (useProgressStore().allLessonsDone ? true : { name: 'course' }),
+          beforeEnter: (): RouteLocationRaw | true => (useProgressStore().examOpen ? true : { name: 'course' }),
         },
         { path: 'settings', name: 'settings', component: () => import('@/pages/SettingsPage.vue') },
       ],

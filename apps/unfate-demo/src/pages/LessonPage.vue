@@ -3,7 +3,8 @@ import { computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import BaseButton from '@/shared/ui/BaseButton.vue'
 import DemoShortcut from '@/shared/ui/DemoShortcut.vue'
-import { LessonBanner, LessonBody, examRoute, lessonRoute, useCourse, useProgressStore } from '@/features/course'
+import { LessonBanner, LessonBody, examRoute, lessonRoute, quizRoute, useCourse, useProgressStore } from '@/features/course'
+import { useSkipToExam } from '@/shared/composables/useSkipToExam'
 import { useToast } from '@/shared/composables/useToast'
 import { faChevronLeft, faCircleArrowRight, faCircleCheck } from '@/shared/icons'
 import { useI18n } from 'vue-i18n'
@@ -14,7 +15,7 @@ const { t } = useI18n()
 const props = defineProps<{ lesson: string }>()
 
 const router = useRouter()
-const { course, chapters, lessons, lessonsOfChapter } = useCourse()
+const { course, chapters, lessons } = useCourse()
 const progress = useProgressStore()
 const toast = useToast()
 
@@ -23,29 +24,24 @@ const current = computed(() => lessons.value[index.value]!)
 const chapter = computed(() => chapters.value[current.value.chapter]!)
 const isLast = computed(() => index.value === lessons.value.length - 1)
 const done = computed(() => progress.isDone(index.value))
-// Last lesson of its chapter (but not of the course): the next step is a new chapter
-const endsChapter = computed(() => !isLast.value && lessons.value[index.value + 1]?.chapter !== current.value.chapter)
-const nextLabel = computed(() => t(isLast.value ? 'lesson.toExam' : endsChapter.value ? 'lesson.nextChapter' : 'lesson.next'))
+// Last lesson of its chapter: the next step is the mini-quiz, then (once it is done) a new chapter or the exam
+const endsChapter = computed(() => isLast.value || lessons.value[index.value + 1]?.chapter !== current.value.chapter)
+const toQuiz = computed(() => endsChapter.value && !progress.isQuizDone(current.value.chapter))
+const nextLabel = computed(() => t(toQuiz.value ? 'lesson.toQuiz' : isLast.value ? 'lesson.toExam' : endsChapter.value ? 'lesson.nextChapter' : 'lesson.next'))
 
 // Opening any lesson starts the course: it shows in "Ongoing" right away, not only after a first completion
 onMounted(() => progress.start())
 
 function complete(): void {
   progress.completeLesson(index.value)
-  const chapterLessons = lessonsOfChapter(current.value.chapter)
-  const endsChapter = chapterLessons[chapterLessons.length - 1]?.index === index.value && progress.isChapterDone(current.value.chapter)
-  toast.show(endsChapter ? t('lesson.toastChapter', { n: current.value.chapter + 1 }) : t('lesson.toastLesson'))
+  toast.show(t('lesson.toastLesson'))
 }
 
 async function goNext(): Promise<void> {
-  await router.push(isLast.value ? examRoute() : lessonRoute(index.value + 1))
+  await router.push(toQuiz.value ? quizRoute(current.value.chapter) : isLast.value ? examRoute() : lessonRoute(index.value + 1))
 }
 
-async function skipToExam(): Promise<void> {
-  progress.completeAll()
-  await router.push(examRoute())
-  toast.show(t('course.shortcutToast'))
-}
+const skipToExam = useSkipToExam()
 </script>
 
 <template>
@@ -59,7 +55,7 @@ async function skipToExam(): Promise<void> {
       <BaseButton :disabled="!done" @click="goNext">{{ nextLabel }} <FontAwesomeIcon :icon="faCircleArrowRight" /></BaseButton>
     </div>
     <!-- Same demo-only shortcut as on the course page, but it opens the exam right away -->
-    <DemoShortcut v-if="!progress.allLessonsDone" :title="t('course.shortcutTitle')" :text="t('course.shortcutText')" :action="t('course.shortcutButton')" @run="skipToExam" />
+    <DemoShortcut v-if="!progress.examOpen" :title="t('course.shortcutTitle')" :text="t('course.shortcutText')" :action="t('course.shortcutButton')" @run="skipToExam" />
   </section>
 </template>
 
