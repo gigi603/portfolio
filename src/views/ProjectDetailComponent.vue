@@ -127,7 +127,7 @@
             <li v-for="(q, i) in c('third.questions')" :key="i"><b>{{ pad(i + 1) }}</b><span>{{ q }}</span></li>
           </ol>
           <figure v-if="thirdImage" class="big" data-aos="zoom-in">
-            <button type="button" class="browser zoomable" :aria-label="$t('gallery.open', { title: screenTitle(thirdImage) })" @click="showImg(project.images.indexOf(thirdImage))">
+            <button type="button" class="browser zoomable" :aria-label="`${$t('gallery.open', { title: screenTitle(thirdImage) })}, ${domain(project.url_website)}`" @click="showImg(project.images.indexOf(thirdImage))">
               <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ domain(project.url_website) }}</span></span>
               <img :src="thirdImage.src" :alt="screenTitle(thirdImage)" loading="lazy">
             </button>

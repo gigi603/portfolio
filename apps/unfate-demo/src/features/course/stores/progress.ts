@@ -7,6 +7,8 @@ export const useProgressStore = defineStore('progress', () => {
   const done = ref<boolean[]>(lessons.map(() => false))
   /** Mini-quiz finished, one per chapter (no pass mark: finishing it is enough) */
   const quizDone = ref<boolean[]>(Array.from({ length: chapterCount }, () => false))
+  /** Mini-quiz left halfway, by chapter: the answers given so far, so rereading a lesson does not lose them */
+  const quizDrafts = ref<Record<number, number[]>>({})
   const started = ref(false)
   const examPassed = ref(false)
 
@@ -82,12 +84,13 @@ export const useProgressStore = defineStore('progress', () => {
   function reset(): void {
     done.value = lessons.map(() => false)
     quizDone.value = quizDone.value.map(() => false)
+    quizDrafts.value = {}
     started.value = false
     examPassed.value = false
   }
 
   return {
-    done, quizDone, started, examPassed,
+    done, quizDone, quizDrafts, started, examPassed,
     lessonsDone, allLessonsDone, examOpen, nextLessonIndex, pendingQuiz, chaptersDone, stepsDone, totalSteps,
     isDone, canOpen, isQuizDone, canOpenQuiz, isChapterDone, start, completeLesson, completeQuiz, completeAll, passExam, reset,
   }

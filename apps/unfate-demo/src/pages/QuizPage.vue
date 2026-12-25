@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { AnswerOptions, quizOfChapter } from '@/features/exam'
 import { examRoute, lessonRoute, useCourse, useProgressStore } from '@/features/course'
@@ -42,23 +42,43 @@ const toReview = computed(() => {
 })
 
 function start(): void {
+  delete progress.quizDrafts[index.value]
   current.value = 0
   selected.value = null
   checked.value = false
   answers.value = []
   finished.value = false
 }
-watch(index, start)
 
-function check(): void {
+/** Back from a lesson: go on with the question that was open, already corrected if it was answered */
+function resume(): void {
+  const draft = progress.quizDrafts[index.value]
+  if (!draft?.length) return start()
+  answers.value = [...draft]
+  current.value = draft.length - 1
+  selected.value = draft[current.value] ?? null
+  checked.value = true
+  finished.value = false
+}
+resume()
+watch(index, resume)
+
+const actions = ref<HTMLElement | null>(null)
+
+async function check(): Promise<void> {
   if (selected.value === null) return
   answers.value[current.value] = selected.value
   checked.value = true
+  progress.quizDrafts[index.value] = [...answers.value]
+  // "Validate" is replaced by "Next": keep the keyboard focus on the button that takes its place
+  await nextTick()
+  actions.value?.querySelector<HTMLElement>('.btn:last-child')?.focus()
 }
 
 function next(): void {
   if (isLast.value) {
     progress.completeQuiz(index.value)
+    delete progress.quizDrafts[index.value]
     finished.value = true
     return
   }
@@ -68,7 +88,7 @@ function next(): void {
 }
 
 async function backToLesson(): Promise<void> {
-  await router.push(lessonRoute(lessonsOfChapter(index.value).at(-1)?.index ?? 0))
+  await router.push(lessonRoute(question.value.lesson))
 }
 
 async function goOn(): Promise<void> {
@@ -81,7 +101,7 @@ watch([current, finished], () => {
   requestAnimationFrame(() => {
     const heading = document.querySelector<HTMLElement>('[data-page-heading]')
     heading?.focus({ preventScroll: true })
-    heading?.closest('.card')?.scrollIntoView({ block: 'nearest' })
+    heading?.closest('.card')?.scrollIntoView({ block: 'start' })
   })
 })
 </script>
@@ -100,7 +120,7 @@ watch([current, finished], () => {
         </div>
         <p v-if="!checked" class="hint">{{ t('quiz.hint') }}</p>
       </div>
-      <div class="actions actions-split">
+      <div ref="actions" class="actions actions-split">
         <BaseButton variant="secondary" @click="backToLesson"><FontAwesomeIcon :icon="faCircleArrowLeft" /> {{ t('quiz.back') }}</BaseButton>
         <BaseButton v-if="!checked" variant="success" :disabled="selected === null" @click="check">{{ t('exam.validate') }} <FontAwesomeIcon :icon="faCircleCheck" /></BaseButton>
         <BaseButton v-else @click="next">{{ t(isLast ? 'quiz.finish' : 'exam.next') }} <FontAwesomeIcon :icon="faCircleArrowRight" /></BaseButton>

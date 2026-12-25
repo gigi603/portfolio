@@ -8,13 +8,20 @@ import { useI18n } from 'vue-i18n'
 // One question and its answers, shared by the exam and the chapter mini-quiz
 const props = defineProps<{ question: Question; selected: number | null; checked: boolean }>()
 const emit = defineEmits<{ select: [index: number] }>()
-const { locale } = useI18n()
+const { t, locale } = useI18n()
 const lang = computed(() => locale.value as Locale)
 
 function answerState(index: number): string {
   if (!props.checked) return props.selected === index ? 'is-selected' : ''
   if (index === props.question.correct) return 'is-right'
   return index === props.selected ? 'is-wrong' : ''
+}
+
+/** Right or wrong in words, for screen readers (the icons and colours are only visual) */
+function answerNote(index: number): string {
+  if (!props.checked) return ''
+  if (index === props.question.correct) return t('exam.answerRightSr')
+  return index === props.selected ? t('exam.answerWrongSr') : ''
 }
 </script>
 
@@ -24,7 +31,7 @@ function answerState(index: number): string {
     <label v-for="(answer, index) in question.answers[lang]" :key="answer" class="answer" :class="answerState(index)">
       <input type="radio" name="answer" :value="index" :checked="selected === index" :disabled="checked" @change="emit('select', index)" />
       <span class="radio" aria-hidden="true"></span>
-      <span>{{ answer }}</span>
+      <span>{{ answer }}<span v-if="answerNote(index)" class="sr-only">{{ answerNote(index) }}</span></span>
       <FontAwesomeIcon v-if="checked && index === question.correct" :icon="faCircleCheck" class="answer-icon" />
       <FontAwesomeIcon v-else-if="checked && index === selected" :icon="faCircleXmark" class="answer-icon" />
     </label>

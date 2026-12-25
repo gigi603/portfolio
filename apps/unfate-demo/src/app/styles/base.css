@@ -41,7 +41,7 @@ a { color: inherit; }
 [tabindex='-1']:focus { outline: none; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.card { background: #fff; border-radius: var(--uf-radius); padding: clamp(20px, 3.4vw, 34px); box-shadow: var(--uf-shadow); }
+.card { scroll-margin-top: 16px; background: #fff; border-radius: var(--uf-radius); padding: clamp(20px, 3.4vw, 34px); box-shadow: var(--uf-shadow); }
 .page { width: 100%; }
 .page-title { font-size: 18px; font-weight: 700; margin-bottom: 22px; }
 .actions { display: flex; justify-content: center; gap: 16px; margin-top: 24px; flex-wrap: wrap; }

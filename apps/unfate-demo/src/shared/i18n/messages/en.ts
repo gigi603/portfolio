@@ -68,7 +68,6 @@ export default {
     donateToast: 'Donations',
     showOutline: 'Show outline',
     closeOutline: 'Close the outline',
-    openOutline: 'Open the course outline',
     empty: 'Your progress will show here from your first lesson.',
   },
   catalog: {
@@ -158,6 +157,8 @@ export default {
     retry: 'Retake the mini-quiz',
   },
   exam: {
+    answerRightSr: ', right answer',
+    answerWrongSr: ', your answer, wrong',
     back: 'Exam',
     title: 'Exam',
     finalTitle: 'Final exam',

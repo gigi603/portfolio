@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import BaseButton from '@/shared/ui/BaseButton.vue'
 import { faCircleArrowLeft, faCircleArrowRight, faCircleCheck } from '@/shared/icons'
 import { useCourse } from '@/features/course'
@@ -17,6 +17,14 @@ const feedback = computed(() => {
   if (!exam.checked) return ''
   return exam.isRight ? t('exam.right') : t('exam.wrong')
 })
+
+// "Validate" is replaced by "Next": keep the keyboard focus on the button that takes its place
+const actions = ref<HTMLElement | null>(null)
+async function check(): Promise<void> {
+  exam.check()
+  await nextTick()
+  actions.value?.querySelector<HTMLElement>('.btn:last-child')?.focus()
+}
 </script>
 
 <template>
@@ -26,9 +34,9 @@ const feedback = computed(() => {
     <AnswerOptions :question="exam.question" :selected="exam.selected" :checked="exam.checked" @select="exam.select" />
     <p class="feedback" role="status">{{ feedback }}</p>
   </div>
-  <div class="actions actions-split">
+  <div ref="actions" class="actions actions-split">
     <BaseButton variant="secondary" @click="emit('leave')"><FontAwesomeIcon :icon="faCircleArrowLeft" /> {{ t('exam.leave') }}</BaseButton>
-    <BaseButton v-if="!exam.checked" variant="success" :disabled="exam.selected === null" @click="exam.check()">
+    <BaseButton v-if="!exam.checked" variant="success" :disabled="exam.selected === null" @click="check">
       {{ t('exam.validate') }} <FontAwesomeIcon :icon="faCircleCheck" />
     </BaseButton>
     <BaseButton v-else @click="exam.next()">

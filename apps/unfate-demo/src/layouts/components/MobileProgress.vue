@@ -34,7 +34,7 @@ watch(() => route.fullPath, close)
 
 <template>
   <div v-if="learning" class="mobile-progress">
-    <button type="button" class="strip" aria-haspopup="dialog" :aria-label="t('side.openOutline')" @click="open">
+    <button type="button" class="strip" aria-haspopup="dialog" @click="open">
       <FontAwesomeIcon :icon="faListCheck" class="strip-icon" />
       <span class="strip-text">
         <span class="strip-title">{{ course.title }}</span>

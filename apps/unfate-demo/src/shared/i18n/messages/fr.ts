@@ -69,7 +69,6 @@ const fr: typeof en = {
     donateToast: 'Les dons',
     showOutline: 'Voir le plan',
     closeOutline: 'Fermer le plan',
-    openOutline: 'Ouvrir le plan du cours',
     empty: 'Votre avancement s’affichera ici dès votre première leçon.',
   },
   catalog: {
@@ -145,7 +144,7 @@ const fr: typeof en = {
     completedSr: ', terminé',
     lockedSr: ', verrouillé',
     count: 'Mini-quiz · Question {n}/{total}',
-    hint: 'Sans note : une erreur ne vous bloque pas.',
+    hint: 'Sans note minimale : une erreur ne vous bloque pas.',
     right: 'Bonne réponse.',
     wrong: 'Pas tout à fait.',
     back: 'Revoir la leçon',
@@ -159,6 +158,8 @@ const fr: typeof en = {
     retry: 'Refaire le mini-quiz',
   },
   exam: {
+    answerRightSr: ', bonne réponse',
+    answerWrongSr: ', votre réponse, incorrecte',
     back: 'Examen',
     title: 'Examen',
     finalTitle: 'Examen final',
