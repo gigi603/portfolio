@@ -713,7 +713,7 @@ export default {
         "result": {
           "title": "A product that went live but didn't find its audience",
           "body": [
-            "The V1 went live, but hardly anyone visited it. The crises in the crypto sector had cooled public interest, and Unfate didn't find its first customers: the founder stopped the project."
+            "The V1 went live. The founder tracked visits with Google Analytics: hardly anyone came. The crises in the crypto sector had cooled public interest, and Unfate didn't find its first customers: the founder stopped the project."
           ],
           "note": "The V2 was not released: it is personal work, done after the product stopped."
         }

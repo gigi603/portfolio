@@ -713,7 +713,7 @@ export default {
         "result": {
           "title": "Un produit mis en ligne, qui n'a pas trouvé son public",
           "body": [
-            "La V1 a été mise en ligne, mais presque personne ne la visitait. Les crises du secteur crypto avaient fait retomber l'intérêt du public, et Unfate n'a pas trouvé ses premiers clients : le fondateur a arrêté le projet."
+            "La V1 a été mise en ligne. Le fondateur suivait les visites avec Google Analytics : presque personne ne venait. Les crises du secteur crypto avaient fait retomber l'intérêt du public, et Unfate n'a pas trouvé ses premiers clients : le fondateur a arrêté le projet."
           ],
           "note": "La V2 n'a pas été mise en ligne : c'est un travail personnel, mené après l'arrêt du produit."
         }
