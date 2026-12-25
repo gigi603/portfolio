@@ -626,7 +626,7 @@ export default {
             {
               "label": "Contraintes",
               "items": [
-                "Un sujet technique, pour le grand public",
+                "Un sujet technique pour le grand public",
                 "Une plateforme qui doit s'ouvrir à d'autres sujets",
                 "Des hypothèses jamais testées auprès d'utilisateurs"
               ]

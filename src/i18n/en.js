@@ -626,7 +626,7 @@ export default {
             {
               "label": "Constraints",
               "items": [
-                "A technical subject, for the general public",
+                "A technical subject for the general public",
                 "A platform that has to open up to other subjects",
                 "Assumptions never tested with users"
               ]
