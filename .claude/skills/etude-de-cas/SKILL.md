@@ -12,7 +12,7 @@ Public visé : un recruteur pressé qui embauche un Product Designer. Il doit co
 
 1. **Lis l'existant** : l'entrée du projet dans `src/db/projects.js` et ses textes `projects.<id>` dans `src/i18n/fr.js` et `en.js`.
 2. **Liste les faits connus** et ce qui manque. Ne complète jamais un manque par une supposition : pose la question à Gilbert ou laisse `[À CONFIRMER]`.
-3. **Recherche** : au moins 3 recherches web et 3 pages lues sur les bonnes pratiques actuelles d'études de cas de Product Designer. Cite les sources.
+3. **Recherche** : au moins 5 recherches web et 5 pages lues sur les bonnes pratiques actuelles (2026), d'études de cas de Product Designer. Cite les sources.
 4. **Rédige** selon les sections du projet (`context`, `challenge`, `decisions`, `outcome`, `retro`) :
    - en haut, le résultat et le rôle de Gilbert ;
    - contexte et problème ;
