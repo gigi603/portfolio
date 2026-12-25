@@ -28,7 +28,7 @@
 
               <!-- context -->
               <template v-if="slide.type === 'context'">
-                <p class="callout">{{ slide.callout }}</p>
+                <p v-if="slide.callout" class="callout">{{ slide.callout }}</p>
                 <ul class="grid g4">
                   <li v-for="(card, k) in slide.cards" :key="k" class="d"><span class="ctag" :class="`ctag-${card.tag}`">{{ $t(`cs.tags.${card.tag}`) }}</span><h3>{{ card.title }}</h3><p>{{ card.text }}</p></li>
                 </ul>
@@ -218,9 +218,12 @@ figure { margin: 0; }
 .ba { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .ba b { display: inline-block; margin-bottom: 12px; font-size: 12px; font-weight: 800; letter-spacing: .16em; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .08); }
 .ba .v2 b { background: linear-gradient(90deg, rgba(149, 53, 215, .55), rgba(110, 139, 255, .55)); }
-.ba img { display: block; width: 100%; max-height: 46vh; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .1); }
+/* Leaves room for the title and the caption, so the slide fits without scrolling on a laptop */
+.ba img { display: block; width: 100%; max-height: max(160px, min(46vh, calc(100vh - 490px))); object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .1); }
 .ba .v2 img { box-shadow: 0 0 60px rgba(149, 53, 215, .35); }
 .cap { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--dim); font-style: italic; max-width: 900px; }
+
+.ba + .cap { max-width: none; }
 
 .qwrap { margin-top: 28px; display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: start; }
 .qflow { display: grid; gap: 10px; }
@@ -258,6 +261,13 @@ kbd { font-family: inherit; font-weight: 800; padding: 3px 8px; border-radius: 6
 @media (max-width: 1100px) {
   .g5 { grid-template-columns: repeat(3, 1fr); }
   .g4 { grid-template-columns: repeat(2, 1fr); }
+}
+/* Short laptop screens: tighter cover, so its text is not cut at the bottom */
+@media (min-width: 761px) and (max-height: 780px) {
+  .cover h1 { font-size: clamp(32px, 3.5vw, 46px); }
+  .cover .lead { margin-top: 16px; font-size: 17px; }
+  .cover .chips { margin-top: 18px; gap: 8px; }
+  .cover .chips li { font-size: 13px; padding: 7px 13px; }
 }
 @media (max-width: 760px) {
   .top { padding: 14px 18px; }

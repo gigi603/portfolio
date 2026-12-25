@@ -275,15 +275,15 @@ export default {
       const label = key => this.$t(key)
       const list = [{
         type: 'cover', num: '00', label: label('cs.overview'), title: this.c('title'), intro: this.c('intro'),
-        chips: [['role', 'cs.meta.role'], ['tools', 'cs.meta.tools'], ['result', 'cs.meta.result']].map(([k, l]) => [this.$t(l), this.c(`meta.${k}`)]),
+        chips: [['role', 'cs.meta.role'], ['tools', 'cs.meta.tools'], ['result', 'cs.meta.result']].filter(([k]) => this.c(`meta.${k}`)).map(([k, l]) => [this.$t(l), this.c(`meta.${k}`)]),
         img: p.demo ? this.demoShot : p.images[0].src,
         alt: p.demo ? this.$t('home.demoAlt') : this.screenTitle(p.images[0]),
       }, {
-        type: 'context', num: '01', label: label('cs.context'), title: this.c('context.title'), callout: this.c('context.callout'), cards: this.c('context.cards'),
+        type: 'context', num: this.num('cs-context'), label: label('cs.context'), title: this.c('context.title'), callout: this.c('context.callout'), cards: this.c('context.cards'),
       }, {
-        type: 'decisions', num: '02', label: label('cs.decisions'), title: this.c('decisions.title'), items: this.c('decisions.items'),
+        type: 'decisions', num: this.num('cs-decisions'), label: label('cs.decisions'), title: this.c('decisions.title'), items: this.c('decisions.items'),
       }]
-      const third = { num: '03', label: this.c('third.label'), title: this.c('third.title') }
+      const third = { num: this.num('cs-third'), label: this.c('third.label'), title: this.c('third.title') }
       if (p.evolution) {
         p.evolution.pairs.forEach(pair => list.push(Object.assign({}, third, {
           type: 'pair', before: pair.before, after: pair.after,
