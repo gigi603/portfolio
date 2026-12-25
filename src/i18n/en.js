@@ -566,7 +566,7 @@ export default {
         "meta": {
           "role": "Product design in Figma: V1 quiz and course page, then the V2 design system",
           "period": "V1 in January 2022 · V2 in 2026",
-          "result": "Stopped before launch · V2: 64 screens reworked, 33 added"
+          "result": "V1 went live, stopped for lack of visitors · V2: 64 screens reworked, 33 added"
         },
         "tldr": [
           [
@@ -583,7 +583,7 @@ export default {
           ],
           [
             "Result",
-            "Stopped before launch · V2: 64 screens reworked, 33 added, 20 components."
+            "V1 went live, stopped for lack of visitors · V2: 64 screens reworked, 33 added, 20 components."
           ]
         ],
         "context": {
@@ -711,9 +711,9 @@ export default {
           ]
         },
         "result": {
-          "title": "A product stopped before launch",
+          "title": "A product that went live but didn't find its audience",
           "body": [
-            "Unfate didn't find its first customers, and the crises in the crypto sector cooled public interest. The product stopped before it launched."
+            "The V1 went live, but hardly anyone visited it. The crises in the crypto sector had cooled public interest, and Unfate didn't find its first customers: the founder stopped the project."
           ],
           "note": "The V2 was not released: it is personal work, done after the product stopped."
         }

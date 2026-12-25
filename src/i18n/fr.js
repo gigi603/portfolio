@@ -566,7 +566,7 @@ export default {
         "meta": {
           "role": "Product design dans Figma : quiz et fiche de cours de la V1, puis design system de la V2",
           "period": "V1 en janvier 2022 · V2 en 2026",
-          "result": "Arrêté avant le lancement · V2 : 64 écrans repris, 33 ajoutés"
+          "result": "V1 mise en ligne, arrêtée faute de visiteurs · V2 : 64 écrans repris, 33 ajoutés"
         },
         "tldr": [
           [
@@ -583,7 +583,7 @@ export default {
           ],
           [
             "Résultat",
-            "Arrêté avant le lancement · V2 : 64 écrans repris, 33 ajoutés, 20 composants."
+            "V1 mise en ligne, arrêtée faute de visiteurs · V2 : 64 écrans repris, 33 ajoutés, 20 composants."
           ]
         ],
         "context": {
@@ -711,9 +711,9 @@ export default {
           ]
         },
         "result": {
-          "title": "Un produit arrêté avant son lancement",
+          "title": "Un produit mis en ligne, qui n'a pas trouvé son public",
           "body": [
-            "Unfate n'a pas trouvé ses premiers clients, et les crises du secteur crypto ont fait retomber l'intérêt du public. Le produit s'est arrêté avant d'être lancé."
+            "La V1 a été mise en ligne, mais presque personne ne la visitait. Les crises du secteur crypto avaient fait retomber l'intérêt du public, et Unfate n'a pas trouvé ses premiers clients : le fondateur a arrêté le projet."
           ],
           "note": "La V2 n'a pas été mise en ligne : c'est un travail personnel, mené après l'arrêt du produit."
         }
