@@ -150,6 +150,7 @@
         <section v-if="c('screens')" id="cs-screens" class="cs-sec">
           <p class="num"><em>{{ num('cs-screens') }}</em>{{ c('screens.label') }}</p>
           <h2>{{ c('screens.title') }}</h2>
+          <p v-if="c('screens.body')" class="body">{{ c('screens.body') }}</p>
           <p class="hint">{{ $t('gallery.hint') }}</p>
           <div class="gal">
             <figure v-for="(img, i) in project.images" :key="img.key" data-aos="zoom-in" :data-aos-delay="(i % 3) * 100">

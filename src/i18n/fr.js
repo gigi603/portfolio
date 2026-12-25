@@ -701,7 +701,8 @@ export default {
         "screens": {
           "label": "Nouveau en V2",
           "nav": "Mini-quiz",
-          "title": "Un mini-quiz pour finir chaque chapitre"
+          "title": "Un mini-quiz pour finir chaque chapitre",
+          "body": "En DeFi, chaque notion s'appuie sur la précédente : difficile de comprendre les pools de liquidité sans avoir compris les plateformes d'échange. J'ai donc ajouté un mini-quiz après chaque chapitre. Se tester juste après la lecture aide à mieux retenir, une erreur est expliquée avant d'aller plus loin, et l'apprenant sait quelle leçon revoir. Il arrive à l'examen final mieux préparé, avec cinq étapes déjà franchies."
         },
         "result": {
           "title": "Un produit mis en ligne, qui n'a pas trouvé son public",

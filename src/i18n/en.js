@@ -701,7 +701,8 @@ export default {
         "screens": {
           "label": "New in the V2",
           "nav": "Mini-quiz",
-          "title": "A mini-quiz to finish each chapter"
+          "title": "A mini-quiz to finish each chapter",
+          "body": "In DeFi, each concept builds on the one before: liquidity pools are hard to grasp without understanding exchanges first. So I added a mini-quiz after each chapter. Testing yourself right after reading helps you remember more, a mistake is explained before you move on, and learners know which lesson to review. They reach the final exam better prepared, with five steps already behind them."
         },
         "result": {
           "title": "A product that went live but didn't find its audience",
