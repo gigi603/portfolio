@@ -621,7 +621,8 @@ export default {
             {
               "label": "J'ai fait",
               "items": [
-                "Quiz et fiche de cours de la V1, avec le fondateur",
+                "V1 : quiz et fiche de cours, à partir de l'identité visuelle du fondateur",
+                "V2 : suivi de progression repensé, cours en chapitres, choix de la langue",
                 "Design system de la V2 : 20 composants",
                 "Démo codée en dirigeant Claude Code"
               ]
@@ -629,7 +630,8 @@ export default {
             {
               "label": "Avec qui",
               "items": [
-                "Le fondateur d'Unfate"
+                "Le fondateur d'Unfate, qui a posé les bases de la V1",
+                "Son travail : identité visuelle, première fiche de cours, structure de l'accueil, menu, paramètres du compte et premier suivi de progression"
               ]
             },
             {
@@ -648,7 +650,7 @@ export default {
             {
               "observed": "On parle d'argent : l'apprenant doit toujours savoir où il en est pour rester en confiance.",
               "title": "Un parcours toujours visible",
-              "why": "Leçons numérotées, barre de progression et étapes suivantes verrouillées : on sait où on en est et ce qui nous attend."
+              "why": "Le fondateur avait posé les étapes numérotées et la barre de progression. En V2, j'ai ajouté des chapitres qui se déplient et des couleurs plus lisibles : leçon en cours en bleu, terminée en vert."
             },
             {
               "observed": "Il faut garder le rythme d'une leçon à l'autre, jusqu'à l'examen.",
@@ -670,7 +672,7 @@ export default {
           "metrics": [
             [
               "64",
-              "écrans de la V1 repris sur le design system, sans changer leur apparence"
+              "écrans de la V1 repris sur le design system, avant d'améliorer les parcours"
             ],
             [
               "+33",

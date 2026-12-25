@@ -621,7 +621,8 @@ export default {
             {
               "label": "I did",
               "items": [
-                "V1 quiz and course page, with the founder",
+                "V1: quiz and course page, building on the founder's visual identity",
+                "V2: redesigned progress tracker, course split into chapters, language choice",
                 "V2 design system: 20 components",
                 "Coded demo, built by directing Claude Code"
               ]
@@ -629,7 +630,8 @@ export default {
             {
               "label": "With whom",
               "items": [
-                "Unfate's founder"
+                "Unfate's founder, who laid the groundwork for the V1",
+                "His work: visual identity, first course page, home page structure, menu, account settings and the first progress tracker"
               ]
             },
             {
@@ -648,7 +650,7 @@ export default {
             {
               "observed": "It's about money: learners must always know where they are to stay confident.",
               "title": "A path that is always visible",
-              "why": "Numbered lessons, a progress bar and locked next steps: you know where you are and what comes next."
+              "why": "The founder had set up the numbered steps and the progress bar. In the V2, I added chapters that open and clearer colours: current lesson in blue, completed in green."
             },
             {
               "observed": "Learners need to keep the pace from one lesson to the next, all the way to the exam.",
@@ -670,7 +672,7 @@ export default {
           "metrics": [
             [
               "64",
-              "V1 screens moved onto the design system without changing how they look"
+              "V1 screens moved onto the design system, before improving the flows"
             ],
             [
               "+33",
