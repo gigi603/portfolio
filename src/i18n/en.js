@@ -489,7 +489,7 @@ export default {
         "step3": "Take the 50-question exam, or let the demo answer for you"
       },
       "label": "Edtech startup · V1 with the founder · personal V2",
-      "hook": "An online learning platform that connects a teacher with their students, a company with its employees, or an expert with anyone who wants to learn.",
+      "hook": "An online learning platform to learn DeFi (decentralised finance) step by step: short lessons, a mini-quiz per chapter and a certificate at the end.",
       "tagline": "Online courses for anyone who wants to learn",
       "result": "V1 designed with the founder; V2: 64 screens moved onto a design system, 33 screens added",
       "client": "Unfate's founder, who started the project",
