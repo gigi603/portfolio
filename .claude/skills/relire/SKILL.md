@@ -1,6 +1,6 @@
 ---
 name: relire
-description: Lance la relecture complète du site (agents qa-site et accessibilite en parallèle + tests automatiques) et rend un résumé simple. À utiliser quand Gilbert tape /relire, demande de relire, vérifier ou tester le site, ou avant de pousser un changement visible.
+description: Lance la relecture complète du site (agents qa-site et accessibilite en parallèle + tests automatiques) et rend un résumé simple. À utiliser quand Gilbert tape /relire, demande de relire, vérifier ou tester le site, ou pendant « publie sur dev ». Jamais de soi-même après un simple changement sur local ou cloud-work.
 argument-hint: "[page ou changement à cibler, facultatif]"
 ---
 

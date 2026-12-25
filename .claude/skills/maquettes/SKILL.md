@@ -40,7 +40,7 @@ But : Gilbert choisit sur des images, avant que le site change. Tant qu'il n'a p
 - Classement or / argent / bronze et ta recommandation en une ligne.
 - Termine par la question : quelle version coder, ou quel mélange (« la A avec le menu de la B ») ?
 
-Après son choix : code la version retenue en FR et EN, compare le rendu réel à la maquette, puis `/relire`.
+Après son choix : code la version retenue en FR et EN, compare le rendu réel à la maquette. Les tests et `/relire` attendent « publie sur dev ».
 
 ## Pourquoi cette méthode
 

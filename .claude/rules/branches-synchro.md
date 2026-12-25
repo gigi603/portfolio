@@ -19,7 +19,7 @@ Dans le cloud, si l'environnement t'a mis sur une autre branche (ex. `claude/...
 
 ## À la fin de chaque changement
 
-1. Pour un changement visible : `/relire` d'abord (règle de CLAUDE.md).
+1. Pas de tests ni de `/relire` à ce stade : ils se font à « publie sur dev » (règle de CLAUDE.md).
 2. Commit, puis `git push origin <ta branche>` (`local` sur le Mac, `cloud-work` dans le cloud). Pas de push sur `dev` ni `main` hors des skills `/publier-dev` et `/publier`.
 3. Mac allumé : il récupère `cloud-work` tout seul dans `local` toutes les 5 minutes (tâche `com.gilbert.portfolio-synchro`, journal `~/Library/Logs/portfolio-synchro.log`), si le dossier est sur `local`. L'aperçu `npm run serve` se recharge alors tout seul.
 
