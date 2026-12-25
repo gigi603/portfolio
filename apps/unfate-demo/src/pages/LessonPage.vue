@@ -2,6 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import BaseButton from '@/shared/ui/BaseButton.vue'
+import DemoShortcut from '@/shared/ui/DemoShortcut.vue'
 import { LessonBanner, LessonBody, examRoute, lessonRoute, useCourse, useProgressStore } from '@/features/course'
 import { useToast } from '@/shared/composables/useToast'
 import { faChevronLeft, faCircleArrowRight, faCircleCheck } from '@/shared/icons'
@@ -39,6 +40,12 @@ function complete(): void {
 async function goNext(): Promise<void> {
   await router.push(isLast.value ? examRoute() : lessonRoute(index.value + 1))
 }
+
+async function skipToExam(): Promise<void> {
+  progress.completeAll()
+  await router.push(examRoute())
+  toast.show(t('course.shortcutToast'))
+}
 </script>
 
 <template>
@@ -51,6 +58,8 @@ async function goNext(): Promise<void> {
       <p v-else class="done"><FontAwesomeIcon :icon="faCircleCheck" /> {{ t('lesson.done') }}</p>
       <BaseButton :disabled="!done" @click="goNext">{{ nextLabel }} <FontAwesomeIcon :icon="faCircleArrowRight" /></BaseButton>
     </div>
+    <!-- Same demo-only shortcut as on the course page, but it opens the exam right away -->
+    <DemoShortcut v-if="!progress.allLessonsDone" :title="t('course.shortcutTitle')" :text="t('course.shortcutText')" :action="t('course.shortcutButton')" @run="skipToExam" />
   </section>
 </template>
 
