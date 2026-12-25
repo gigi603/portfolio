@@ -239,7 +239,7 @@ export default {
       index: 0,
       activeSection: 'cs-overview',
       scrollFrame: null,
-      demoShot: require('@/assets/images/neon/unfate-demo.webp'),
+      demoShots: { fr: require('@/assets/images/neon/unfate-demo.webp'), en: require('@/assets/images/neon/unfate-demo-en.webp') },
     }
   },
   computed: {
@@ -256,6 +256,9 @@ export default {
     },
     cvUrl() {
       return this.$i18n.locale === 'en' ? '/files/Gilbert-Trinidad-Resume.pdf' : '/files/Gilbert-Trinidad-CV.pdf'
+    },
+    demoShot() {
+      return this.demoShots[this.$i18n.locale] || this.demoShots.fr
     },
     heroUrl() {
       return this.project.demo ? `gilbert-trinidad.com${this.project.demo.path.replace(/\/$/, '')}` : this.domain(this.project.url_website)

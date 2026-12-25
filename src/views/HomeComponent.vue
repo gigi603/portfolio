@@ -25,7 +25,7 @@
 						<!-- Mouse shortcut only: the button below is the accessible link -->
 						<a :href="demoPath" class="browser" tabindex="-1" aria-hidden="true">
 							<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>gilbert-trinidad.com/demo/unfate</span></div>
-							<img :src="art.demo" alt="" width="1600" height="1000">
+							<img :src="demoShot" alt="" width="1600" height="1000">
 						</a>
 						<img class="dancer" :src="art.runningMan" alt="" aria-hidden="true">
 						<div class="demo-ctas">
@@ -190,7 +190,7 @@ export default {
 					casque: require('@/assets/images/neon/casque.webp'),
 					baskets: require('@/assets/images/neon/baskets.webp'),
 				},
-				demo: require('@/assets/images/neon/unfate-demo.webp'),
+				demo: { fr: require('@/assets/images/neon/unfate-demo.webp'), en: require('@/assets/images/neon/unfate-demo-en.webp') },
 				runningMan: require('@/assets/images/neon/running-man.webp'),
 				moonwalk: require('@/assets/images/neon/moonwalk.webp'),
 				photo: require('@/assets/images/danse/photo-apropos.webp'),
@@ -212,6 +212,9 @@ export default {
 		},
 		others() {
 			return this.projects.filter(p => p !== this.featured)
+		},
+		demoShot() {
+			return this.art.demo[this.$i18n.locale] || this.art.demo.fr
 		},
 		demoPath() {
 			return (this.featured.demo && this.featured.demo.path) || '/demo/unfate/'

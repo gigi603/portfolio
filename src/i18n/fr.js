@@ -562,7 +562,7 @@ export default {
           "abordable",
           ", leçon après leçon"
         ],
-        "intro": "Une plateforme de cours en ligne pour apprendre la DeFi pas à pas : j'ai participé au design de la V1 avec le fondateur, puis reconstruit une V2 sur un design system en dirigeant Claude.",
+        "intro": "Une plateforme de cours en ligne pour apprendre la DeFi (finance décentralisée) pas à pas : j'ai participé au design de la V1 avec le fondateur, puis reconstruit une V2 sur un design system en dirigeant Claude.",
         "meta": {
           "role": "Product design dans Figma : quiz et fiche de cours de la V1, puis design system de la V2",
           "period": "V1 en janvier 2022 · V2 en 2026",
