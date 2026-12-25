@@ -629,8 +629,7 @@ export default {
             {
               "label": "With whom",
               "items": [
-                "Unfate's founder",
-                "[TO CONFIRM] other contributors"
+                "Unfate's founder"
               ]
             },
             {

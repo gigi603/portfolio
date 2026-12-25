@@ -629,8 +629,7 @@ export default {
             {
               "label": "Avec qui",
               "items": [
-                "Le fondateur d'Unfate",
-                "[À CONFIRMER] autres intervenants"
+                "Le fondateur d'Unfate"
               ]
             },
             {
