@@ -22,6 +22,13 @@
           <p class="cs-lbl"><i aria-hidden="true"></i>{{ c('label') }}</p>
           <h1>{{ c('title')[0] }}<span class="grad">{{ c('title')[1] }}</span>{{ c('title')[2] }}</h1>
           <p class="cs-intro">{{ c('intro') }}</p>
+          <template v-if="c('tldr')">
+            <p class="readbar"><a href="#cs-result" class="chip-link" @click.prevent="scrollToSection('cs-result')">{{ $t('cs.jumpResult') }}<span aria-hidden="true">&nbsp;↓</span></a><a v-if="project.demo" :href="project.demo.path" class="chip-link">{{ $t('demo.cta') }}<span aria-hidden="true">&nbsp;▸</span></a></p>
+            <p class="tldr-t">{{ $t('cs.tldr') }}</p>
+            <dl class="tldr">
+              <div v-for="(cell, i) in c('tldr')" :key="i" :class="{ res: i === c('tldr').length - 1 }"><dt>{{ cell[0] }}</dt><dd>{{ cell[1] }}</dd></div>
+            </dl>
+          </template>
 
           <div class="cs-hero">
             <div class="browser">
@@ -39,7 +46,7 @@
             </div>
             <p v-if="project.demo" class="cs-disclaimer">{{ $t('demo.disclaimer') }}</p>
           </div>
-          <dl class="cs-meta" :class="{ m3: metaKeys.length === 3 }">
+          <dl v-if="!c('tldr')" class="cs-meta" :class="{ m3: metaKeys.length === 3 }">
             <div v-for="key in metaKeys" :key="key" :class="{ res: key === 'result' }"><dt>{{ $t(`cs.meta.${key}`) }}</dt><dd>{{ c(`meta.${key}`) }}</dd></div>
           </dl>
         </header>
@@ -60,6 +67,18 @@
           </div>
         </section>
 
+        <!-- SCOPE: what I did, with whom, constraints (optional) -->
+        <section v-if="c('scope')" id="cs-scope" class="cs-sec">
+          <p class="num"><em>{{ num('cs-scope') }}</em>{{ $t('cs.scope') }}</p>
+          <h2>{{ c('scope.title') }}</h2>
+          <div class="scope">
+            <div v-for="(col, i) in c('scope.cols')" :key="i" class="cs-card" data-aos="zoom-in" :data-aos-delay="i * 100">
+              <p class="scope-l">{{ col.label }}</p>
+              <ul><li v-for="(item, j) in col.items" :key="j">{{ item }}</li></ul>
+            </div>
+          </div>
+        </section>
+
         <!-- 02 DECISIONS -->
         <section id="cs-decisions" class="cs-sec">
           <p class="num"><em>{{ num('cs-decisions') }}</em>{{ $t('cs.decisions') }}</p>
@@ -68,8 +87,9 @@
             <li v-for="(item, i) in c('decisions.items')" :key="i" class="d" data-aos="zoom-in">
               <span class="n" aria-hidden="true">{{ pad(i + 1) }}</span>
               <h3>{{ item.title }}</h3>
-              <div class="d-txt">
-                <p class="why"><b>{{ $t('cs.why') }}</b>{{ item.why }}</p>
+              <div class="d-txt" :class="{ cols3: item.observed }">
+                <p v-if="item.observed" class="why"><b>{{ $t('cs.observed') }}</b>{{ item.observed }}</p>
+                <p class="why"><b>{{ item.observed ? $t('cs.decision') : $t('cs.why') }}</b>{{ item.why }}</p>
                 <p v-if="item.rejected" class="why rej"><b>{{ $t('cs.rejected') }}</b>{{ item.rejected }}</p>
               </div>
             </li>
@@ -84,7 +104,14 @@
           <div v-if="c('third.metrics')" class="impact">
             <div v-for="(m, i) in c('third.metrics')" :key="i" class="m" data-aos="zoom-in" :data-aos-delay="i * 100"><strong>{{ m[0] }}</strong><span>{{ m[1] }}</span></div>
           </div>
-          <div v-if="c('third.verify')" class="verify" data-aos="zoom-in"><b>{{ c('third.verify.title') }}</b><p>{{ c('third.verify.text') }}</p></div>
+          <div v-if="c('third.roles')" class="roles">
+            <div v-for="(r, i) in c('third.roles')" :key="i" class="cs-card" data-aos="zoom-in" :data-aos-delay="i * 100">
+              <span class="ctag" :class="`ctag-${r.tag}`">{{ r.label }}</span>
+              <h3><span class="vh">{{ r.label }} : </span>{{ r.title }}</h3>
+              <p>{{ r.text }}</p>
+            </div>
+          </div>
+          <div v-else-if="c('third.verify')" class="verify" data-aos="zoom-in"><b>{{ c('third.verify.title') }}</b><p>{{ c('third.verify.text') }}</p></div>
           <ol v-if="c('third.steps')" class="steps3">
             <li v-for="(step, i) in c('third.steps')" :key="i" class="st" data-aos="zoom-in" :data-aos-delay="i * 100">
               <p class="k">{{ $t('cs.step', { n: i + 1 }) }}</p>
@@ -280,7 +307,7 @@ export default {
     },
     tocItems() {
       return [
-        ['cs-overview', 'cs.overview'], ['cs-context', 'cs.context'], ['cs-decisions', 'cs.decisions'],
+        ['cs-overview', 'cs.overview'], ['cs-context', 'cs.context'], ['cs-scope', 'cs.scope', 'scope'], ['cs-decisions', 'cs.decisions'],
         ['cs-third', null], ['cs-screens', 'cs.screens', 'screens'], ['cs-method', 'cs.method', 'how'], ['cs-result', 'cs.result'],
       ].filter(([, , needs]) => !needs || this.c(needs))
         .map(([id, key]) => ({ id, label: key ? this.$t(key) : this.c('third.label') }))
@@ -338,7 +365,12 @@ export default {
     },
     scrollToSection(id) {
       const el = document.getElementById(id)
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      if (!el) return
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+      // Move keyboard and screen reader focus to the section too
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
+      el.focus({ preventScroll: true })
     },
     onScroll() {
       cancelAnimationFrame(this.scrollFrame)
@@ -487,12 +519,34 @@ h2 { font-size: 42px; line-height: 1.12; font-weight: 800; margin-top: 18px; max
 .cs-card h3 { font-size: 20px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
 .cs-card p { font-size: 15px; line-height: 1.55; color: var(--muted); font-weight: 500; }
 
+.vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.cs-sec:focus, .cs-top:focus { outline: none; }
+.readbar { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.chip-link { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .16); font-size: 14px; font-weight: 700; color: #E2C2FA; text-decoration: none; background: rgba(255, 255, 255, .03); }
+.chip-link:hover { border-color: rgba(226, 194, 250, .7); }
+.tldr { position: relative; margin: 12px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 22px; background: rgba(27, 21, 45, .7); }
+.tldr-t { position: relative; margin-top: 34px; font-size: 12px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; color: var(--sky); }
+.tldr div { padding: 20px 24px 22px; border-right: 1px solid var(--line); }
+.tldr div:last-child { border-right: 0; }
+.tldr dt { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); font-weight: 800; margin-bottom: 8px; }
+.tldr dd { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.45; color: #EEEAF7; }
+.tldr .res dd { color: #C9D7FF; font-weight: 800; }
+.scope, .roles { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.scope-l { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); font-weight: 800; }
+.scope ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.scope li { font-size: 15px; line-height: 1.5; color: #E8E3F5; font-weight: 500; }
+.roles { margin-top: 28px; }
+.ctag-decide { background: rgba(181, 110, 240, .18); color: #E2C2FA; }
+.ctag-execute { background: rgba(143, 176, 255, .16); color: #C9D7FF; }
+.ctag-check { background: rgba(144, 255, 188, .13); color: #AFFFD0; }
 .dec { margin-top: 44px; display: grid; gap: 16px; }
 .d { display: grid; grid-template-columns: 70px 1fr 1.1fr; gap: 28px; align-items: start; padding: 28px 30px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); }
 .d .n { font-size: 34px; font-weight: 900; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .d h3 { font-size: 21px; font-weight: 800; line-height: 1.3; }
 .d .why { font-size: 15px; line-height: 1.6; color: var(--muted); font-weight: 500; }
 .d .rej { margin-top: 14px; }
+.d .d-txt.cols3 { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.d .d-txt.cols3 .rej { margin-top: 0; }
 .d .why b { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
 
 .steps3 { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -578,6 +632,11 @@ figcaption strong { color: var(--muted); }
 .ct .row { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 1000px) {
+  .tldr { grid-template-columns: 1fr 1fr; }
+  .tldr div:nth-child(2) { border-right: 0; }
+  .tldr div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .scope, .roles { grid-template-columns: 1fr; }
+  .d .d-txt.cols3 { grid-column: auto; grid-template-columns: 1fr; gap: 14px; }
   .c4 { grid-template-columns: 1fr 1fr; }
   .qflow { grid-template-columns: repeat(3, 1fr); }
   .how { grid-template-columns: 1fr 1fr; }
@@ -586,6 +645,9 @@ figcaption strong { color: var(--muted); }
   .next { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
+  .tldr { grid-template-columns: 1fr; }
+  .tldr div { border-right: 0; border-top: 1px solid var(--line); padding: 14px 18px 16px; }
+  .tldr div:first-child { border-top: 0; }
   .cs { padding: 0 20px; }
   .cs-top { padding-top: 24px; }
   h1 { font-size: 38px; }

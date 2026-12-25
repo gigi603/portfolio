@@ -20,7 +20,7 @@ export default {
     "menu": "Menu",
     "downloadCv": "Download my CV",
     "bookCall": "Book a free call",
-    "process": "What I do",
+    "process": "Method",
     "mainLabel": "Main navigation",
     "contactShort": "Contact"
   },
@@ -49,7 +49,7 @@ export default {
   },
   "work": {
     "title": "Selected work",
-    "intro": "A learning platform for a client, and two coaching websites I designed."
+    "intro": "Each project says what I did, what I decided and what came of it."
   },
   "testimonials": {
     "title": "What clients say",
@@ -72,12 +72,12 @@ export default {
   },
   "skills": {
     "count": "Step",
-    "title": "What I do",
+    "title": "How I work with AI",
     "ux": {
       "name": "Understand and decide",
       "description": "I start with users: who they are, what holds them back, what they need. Then I choose between options and build a journey that guides them step by step, so the next move is always obvious."
     },
-    "subtitle": "From the problem to a live product: I decide, AI speeds things up, I check everything.",
+    "subtitle": "I decide, Claude speeds things up, I check. Here is who does what, and what I verify at each step.",
     "tools": "My tools:",
     "design": {
       "name": "Design and user-test",
@@ -568,6 +568,24 @@ export default {
           "period": "V1 in 2023 [TO CONFIRM] · V2 in 2026",
           "result": "Stopped before launch · V2: 64 screens reworked, 33 added"
         },
+        "tldr": [
+          [
+            "The problem",
+            "DeFi intimidates the general public: technical vocabulary and fear of losing money."
+          ],
+          [
+            "My role",
+            "Product design in Figma: mockups, prototype, then the V2 design system."
+          ],
+          [
+            "Key decision",
+            "A path that is always visible, from the first lesson to the exam and the certificate."
+          ],
+          [
+            "Result",
+            "Stopped before launch · V2: 64 screens reworked, 33 added, 20 components."
+          ]
+        ],
         "context": {
           "title": "An intimidating subject, a platform that has to stay open",
           "body": [
@@ -597,20 +615,51 @@ export default {
           ],
           "cardsIntro": "Our starting assumptions, drawn from the founder's knowledge of the market, not yet tested with users:"
         },
+        "scope": {
+          "title": "What I did, with whom, and within which limits",
+          "cols": [
+            {
+              "label": "I did",
+              "items": [
+                "V1 mockups and prototype, with the founder",
+                "V2 design system: 20 components",
+                "Coded demo, built by directing Claude Code"
+              ]
+            },
+            {
+              "label": "With whom",
+              "items": [
+                "Unfate's founder",
+                "[TO CONFIRM] other contributors"
+              ]
+            },
+            {
+              "label": "Constraints",
+              "items": [
+                "A technical subject, for the general public",
+                "A platform that has to open up to other subjects",
+                "Assumptions never tested with users"
+              ]
+            }
+          ]
+        },
         "decisions": {
           "title": "Three decisions so learners always know where they are",
           "items": [
             {
+              "observed": "It's about money: learners must always know where they are to stay confident.",
               "title": "A path that is always visible",
               "why": "Numbered lessons, a progress bar and locked next steps: you know where you are and what comes next.",
               "rejected": "[TO CONFIRM] option ruled out, because [TO CONFIRM] reason"
             },
             {
+              "observed": "Learners need to keep the pace from one lesson to the next, all the way to the exam.",
               "title": "Practise before being assessed",
               "why": "A practice page comes before the exam, which shows one question at a time and ends with a certificate.",
               "rejected": "[TO CONFIRM] option ruled out, because [TO CONFIRM] reason"
             },
             {
+              "observed": "The platform has to welcome other subjects and other teachers later on.",
               "title": "A catalogue built for several teachers",
               "why": "Cards show the teacher, and learners find their ongoing, favourite and completed courses.",
               "rejected": "[TO CONFIRM] option ruled out, because [TO CONFIRM] reason"
@@ -638,7 +687,27 @@ export default {
           "verify": {
             "title": "How I check",
             "text": "I set the direction and Claude carries it out in Figma. I have every screen compared with the V1 and the prototype links checked, then I sign off myself before moving on."
-          }
+          },
+          "roles": [
+            {
+              "tag": "decide",
+              "label": "I decide",
+              "title": "The direction",
+              "text": "I set what we build, the order of the screens and the design system rules."
+            },
+            {
+              "tag": "execute",
+              "label": "Claude executes",
+              "title": "The production",
+              "text": "Claude, connected to Figma, rebuilds the V1 screens on the system and creates the new ones."
+            },
+            {
+              "tag": "check",
+              "label": "I check",
+              "title": "Every deliverable",
+              "text": "I have each screen compared with the V1 and the prototype links checked, then I sign off myself before moving on."
+            }
+          ]
         },
         "result": {
           "title": "A product stopped before launch",
@@ -709,6 +778,7 @@ export default {
     "home": "Back to home"
   },
   "home": {
+    "newTab": "new tab",
     "demoLabel": "Interactive demo · Unfate",
     "demoAlt": "Interactive demo of Unfate, the online learning platform",
     "workEyebrow": "Case studies",
@@ -749,7 +819,83 @@ export default {
     "aboutTitleA": "I take",
     "aboutTitleB": "the lead",
     "skillsLabel": "Skills used",
-    "lead": "I design web products with clear journeys, from research to launch. I lead the design decisions and check every deliverable."
+    "heroTop": "Gilbert Trinidad · Product Designer / Builder",
+    "h1Start": "I design web products, ",
+    "h1End": "from research to launch.",
+    "proofLabel": "At a glance",
+    "proof": [
+      {
+        "t": "3 case studies",
+        "d": "A learning platform and two coaching websites"
+      },
+      {
+        "t": "1 coded demo to try",
+        "d": "Unfate, in French and English"
+      },
+      {
+        "t": "This site, built by directing my Claude agents",
+        "d": "Claude Code builds and tests it (QA, accessibility), I approve every version"
+      }
+    ],
+    "meta": {
+      "role": "Role",
+      "deliverable": "Deliverable",
+      "result": "Outcome"
+    },
+    "readCase": "Read the case study",
+    "cards": {
+      "4": {
+        "title": "Unfate: making DeFi approachable, one lesson at a time",
+        "role": "Product design, design system",
+        "deliverable": "Coded demo, built by directing Claude Code",
+        "result": "V2: 20 components, 64 screens reworked, 33 added"
+      },
+      "1": {
+        "title": "SPCoach: from first visit to booked session",
+        "role": "UX/UI design and copy",
+        "result": "The site presents her services and takes her bookings"
+      },
+      "2": {
+        "title": "Mélodie Yeremian: one clear path to a discovery call",
+        "role": "Design, website and Claude agents",
+        "result": "The site brings her clients, and she updates it herself with her own Claude agents"
+      }
+    },
+    "checks": [
+      [
+        "Interviews and research",
+        "Rejected options written down"
+      ],
+      [
+        "Prototype tested before code",
+        "Adjustments based on the tests"
+      ],
+      [
+        "Links, FR/EN, contrast, keyboard",
+        "Every screen reviewed on mobile and desktop"
+      ]
+    ],
+    "agentsTitle": "My team of Claude agents",
+    "agents": [
+      "Research",
+      "Design",
+      "Copy",
+      "Code",
+      "Tests"
+    ],
+    "agentsMe": "I approve",
+    "danceEyebrow": "Off screen",
+    "lookLabel": "What I'm looking for",
+    "lookText": "A permanent Product Designer / Builder role in Paris, in a product team that designs and ships fast.",
+    "toolsLabel": "My tools",
+    "tools": [
+      "Figma",
+      "Claude Code",
+      "Claude + Figma",
+      "Design system",
+      "User testing"
+    ],
+    "lead": "I lead the research and the design decisions, direct the AI to ship, and check every deliverable."
   },
   "cs": {
     "back": "All projects",
@@ -796,6 +942,11 @@ export default {
     "keysB": "to exit",
     "esc": "Esc",
     "rejected": "Ruled out",
-    "zoomHint": "A close-up of the area that changed. Tap an image to see the full screen."
+    "zoomHint": "A close-up of the area that changed. Tap an image to see the full screen.",
+    "tldr": "In 30 seconds",
+    "jumpResult": "Jump to the result",
+    "scope": "My scope",
+    "observed": "Observation",
+    "decision": "Decision"
   }
 }

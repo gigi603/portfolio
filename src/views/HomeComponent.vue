@@ -35,7 +35,12 @@
 			</svg>
 			<div class="hero-c wrap">
 				<p class="badge"><i></i>{{ $t('hero.available') }}</p>
-				<h1><small>{{ $t('hero.h1a') }}</small>{{ titleStart }} <span class="grad nowrap">{{ titleEnd }}</span></h1>
+				<h1><small>{{ $t('home.heroTop') }}</small>{{ $t('home.h1Start') }}<span class="grad">{{ $t('home.h1End') }}</span></h1>
+				<p class="lead">{{ $t('home.lead') }}</p>
+				<div class="ctas">
+					<a href="#projects" class="btn btn-big">{{ $t('hero.seeWork') }}</a>
+					<a :href="cvUrl" download class="btn btn-ghost">{{ $t('about.cv') }}</a>
+				</div>
 				<div class="demo">
 					<a :href="demoPath" class="browser">
 						<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>gilbert-trinidad.com/demo/unfate</span></div>
@@ -45,13 +50,8 @@
 					<img class="dancer" :src="art.runningMan" alt="" aria-hidden="true">
 					<span v-for="chip in chips" :key="chip.key" class="chip" :class="chip.pos" aria-hidden="true"><em :class="chip.tone">{{ chip.icon }}</em>{{ $t(`hero.chips.${chip.key}`) }}</span>
 				</div>
-				<p class="lead">{{ $t('home.lead') }}</p>
-				<div class="ctas">
-					<a href="#projects" class="btn btn-big">{{ $t('hero.seeWork') }}</a>
-					<a href="#contact" class="btn btn-ghost">{{ $t('hero.contact') }}</a>
-				</div>
-				<ul class="hero-names" :aria-label="$t('work.title')">
-					<li v-for="project in heroProjects" :key="project.id"><router-link :to="{ name: 'ProjectDetailComponent', params: { id: project.id } }"><i aria-hidden="true"></i>{{ displayName(project) }}</router-link></li>
+				<ul class="proof" :aria-label="$t('home.proofLabel')">
+					<li v-for="(item, i) in $t('home.proof')" :key="i"><b>{{ item.t }}</b><span>{{ item.d }}</span></li>
 				</ul>
 			</div>
 		</header>
@@ -66,13 +66,16 @@
 				<article class="card feat" data-aos="zoom-in">
 					<div class="feat-text">
 						<span class="label">{{ $t(`projects.${featured.id}.label`) }}</span>
-						<h3>{{ featured.name }}</h3>
+						<h3>{{ $t(`home.cards.${featured.id}.title`) }}</h3>
 						<p>{{ $t(`projects.${featured.id}.hook`) }}</p>
-						<ul class="tags" :aria-label="$t('home.skillsLabel')"><li v-for="(skill, i) in skills(featured.id)" :key="skill" class="tag" :class="`t${i % 4 + 1}`">{{ skill }}</li></ul>
-						<p class="result"><b>{{ $t('case.resultLabel') }}</b>{{ $t(`projects.${featured.id}.result`) }}</p>
+						<dl class="pmeta">
+							<div><dt>{{ $t('home.meta.role') }}</dt><dd>{{ $t(`home.cards.${featured.id}.role`) }}</dd></div>
+							<div><dt>{{ $t('home.meta.deliverable') }}</dt><dd>{{ $t(`home.cards.${featured.id}.deliverable`) }}</dd></div>
+							<div><dt>{{ $t('home.meta.result') }}</dt><dd>{{ $t(`home.cards.${featured.id}.result`) }}</dd></div>
+						</dl>
 						<div class="ctas ctas-left">
-							<a :href="demoPath" class="btn btn-big btn-md">{{ $t('demo.cta') }}</a>
-							<router-link :to="{ name: 'ProjectDetailComponent', params: { id: featured.id } }" class="btn btn-ghost btn-sm">{{ $t('home.caseStudy') }}</router-link>
+							<router-link :to="{ name: 'ProjectDetailComponent', params: { id: featured.id } }" class="btn btn-big btn-md">{{ $t('home.readCase') }}</router-link>
+							<a :href="demoPath" class="btn btn-ghost btn-sm">{{ $t('demo.cta') }}</a>
 						</div>
 					</div>
 					<router-link :to="{ name: 'ProjectDetailComponent', params: { id: featured.id } }" class="shot" tabindex="-1" aria-hidden="true"><img loading="lazy" :src="featured.img" alt=""></router-link>
@@ -81,10 +84,10 @@
 					<router-link v-for="(project, i) in others" :key="project.id" :to="{ name: 'ProjectDetailComponent', params: { id: project.id } }" class="duo-item card" data-aos="zoom-in" :data-aos-delay="i * 120">
 						<div class="shot"><img loading="lazy" :src="project.img" alt=""></div>
 						<span class="label">{{ $t(`projects.${project.id}.label`) }} · {{ $t(`projects.${project.id}.type`) }}</span>
-						<h3>{{ displayName(project) }}</h3>
-						<p>{{ $t(`projects.${project.id}.hook`) }}</p>
-						<ul class="tags" :aria-label="$t('home.skillsLabel')"><li v-for="(skill, i) in skills(project.id)" :key="skill" class="tag" :class="`t${i % 4 + 1}`">{{ skill }}</li></ul>
-						<span class="more">{{ $t('testimonials.seeProject') }}</span>
+						<h3>{{ $t(`home.cards.${project.id}.title`) }}</h3>
+						<p class="role"><b>{{ $t('home.meta.role') }} :</b> {{ $t(`home.cards.${project.id}.role`) }}</p>
+						<p class="res"><b>{{ $t('home.meta.result') }} :</b> {{ $t(`home.cards.${project.id}.result`) }}</p>
+						<span class="btn btn-ghost btn-sm more">{{ $t('home.readCase') }} <span aria-hidden="true">→</span></span>
 					</router-link>
 				</div>
 			</section>
@@ -106,7 +109,15 @@
 							<span class="k">{{ $t('skills.count') }} {{ i + 1 }}</span>
 							<h3>{{ $t(`skills.${key}.name`) }}</h3>
 							<p>{{ $t(`skills.${key}.description`) }}</p>
+							<ul class="checks"><li v-for="c in $t(`home.checks.${i}`)" :key="c">{{ c }}</li></ul>
 						</li>
+					</ol>
+				</div>
+				<div class="agents card" data-aos="zoom-in">
+					<b class="agents-t">{{ $t('home.agentsTitle') }}</b>
+					<ol>
+						<li v-for="a in $t('home.agents')" :key="a" class="agent">{{ a }}</li>
+						<li class="agent me">{{ $t('home.agentsMe') }}</li>
 					</ol>
 				</div>
 			</section>
@@ -134,19 +145,16 @@
 
 			<!-- OFF SCREEN: dance -->
 			<section class="dance">
-				<p class="eyb"><img :src="art.icons.baskets" alt="" aria-hidden="true" width="28" height="28">{{ $t('home.dance.eyebrow') }}</p>
-				<h2 data-aos="zoom-in">{{ $t('home.dance.titleStart') }}<span class="grad">{{ $t('home.dance.titleFlow') }}</span>{{ $t('home.dance.titleEnd') }}</h2>
-				<p class="lead">{{ $t('home.dance.text') }}</p>
-				<div class="moves">
-					<article v-for="(move, i) in moves" :key="move.name" class="move card" data-aos="zoom-in" :data-aos-delay="i * 120">
-						<span class="mn" aria-hidden="true">0{{ i + 1 }}</span>
-						<div class="pose"><img loading="lazy" :src="move.img" :alt="$t(`home.dance.moves.${i}.alt`)"></div>
-						<h3>{{ move.name }}</h3>
-						<p>{{ $t(`home.dance.moves.${i}.text`) }}</p>
-						<p class="d">{{ $t(`home.dance.moves.${i}.design`) }}</p>
-					</article>
+				<div class="dance-band card" data-aos="zoom-in">
+					<div>
+						<p class="eyb"><img :src="art.icons.baskets" alt="" aria-hidden="true" width="28" height="28">{{ $t('home.danceEyebrow') }}</p>
+						<h2>{{ $t('home.dance.titleStart') }}<span class="grad">{{ $t('home.dance.titleFlow') }}</span>{{ $t('home.dance.titleEnd') }}</h2>
+						<p>{{ $t('home.dance.text') }}</p>
+					</div>
+					<ul class="moves">
+						<li v-for="move in moves" :key="move.name" class="move"><img loading="lazy" :src="move.img" alt=""><span>{{ move.name }}</span></li>
+					</ul>
 				</div>
-				<p class="spots">{{ $t('home.dance.spots') }}</p>
 			</section>
 
 
@@ -158,8 +166,9 @@
 						<p class="eyb"><img :src="art.icons.casque" alt="" aria-hidden="true" width="28" height="28">{{ $t('about.title') }}</p>
 						<h2 class="kicker">{{ $t('home.aboutTitleA') }}<br><span class="accent">{{ $t('home.aboutTitleB') }}</span></h2>
 						<p>{{ $t('about.p1Start') }}<b>{{ $t('about.p1Highlight') }}</b>{{ $t('about.p1End') }}</p>
-						<p>{{ $t('about.p2') }}</p>
-						<div class="ctas ctas-left"><a :href="cvUrl" download class="btn btn-big btn-md">{{ $t('about.cv') }}</a></div>
+						<div class="look"><b>{{ $t('home.lookLabel') }}</b><p>{{ $t('home.lookText') }}</p></div>
+						<ul class="tools" :aria-label="$t('home.toolsLabel')"><li v-for="tool in $t('home.tools')" :key="tool">{{ tool }}</li></ul>
+						<div class="ctas ctas-left"><a :href="cvUrl" download class="btn btn-big btn-md">{{ $t('about.cv') }}</a><a :href="linkedinUrl" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">LinkedIn<span class="vh"> ({{ $t('home.newTab') }})</span></a></div>
 					</div>
 				</div>
 			</section>
@@ -218,22 +227,14 @@ export default {
 		featured() {
 			return this.projects.find(p => p.featured) || this.projects[0]
 		},
-		heroProjects() {
-			return [this.featured].concat(this.others)
-		},
 		others() {
 			return this.projects.filter(p => p !== this.featured)
 		},
 		demoPath() {
 			return (this.featured.demo && this.featured.demo.path) || '/demo/unfate/'
 		},
-		// "Product Designer / Builder": the part after the slash gets the gradient
-		titleStart() {
-			return this.$t('hero.h1b').split(' / ')[0]
-		},
-		titleEnd() {
-			const parts = this.$t('hero.h1b').split(' / ')
-			return parts[1] ? '/ ' + parts[1] : ''
+		linkedinUrl() {
+			return 'https://www.linkedin.com/in/gilbert-trinidad-755417102/'
 		},
 		cvUrl() {
 			return this.$i18n.locale === 'en' ? '/files/Gilbert-Trinidad-Resume.pdf' : '/files/Gilbert-Trinidad-CV.pdf'
@@ -255,12 +256,6 @@ export default {
 		if (this.observer) this.observer.disconnect()
 	},
 	methods: {
-		// Skill badges of a project, in the current language (falls back to English)
-		skills(id) {
-			const pick = locale => ((this.$i18n.messages[locale] || {}).projects || {})[id]
-			const project = pick(this.$i18n.locale) || pick('en') || {}
-			return project.skills || []
-		},
 		displayName(project) {
 			return project.name === 'Melodie Yeremian' ? 'Mélodie Yeremian' : project.name
 		},
@@ -302,10 +297,6 @@ export default {
 .hero { position: relative; min-height: 1180px; padding-bottom: 60px; }
 /* The glow runs past the hero and fades out, so the transition into the projects has no edge */
 .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% + 320px); pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
-.hero-names { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 48px; margin: 64px 0 0; padding: 0; }
-.hero-names a { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); text-decoration: none; transition: color .2s ease; }
-.hero-names a:hover, .hero-names a:focus-visible { color: #fff; }
-.hero-names i { width: 7px; height: 7px; border-radius: 2px; background: #8FB0FF; box-shadow: 0 0 10px #8FB0FF; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
 .tag { font-size: 14px; font-weight: 700; padding: 6px 13px; border-radius: 999px; }
 .tag.t1 { background: rgba(181, 110, 240, .16); color: #E2C2FA; }
@@ -315,7 +306,7 @@ export default {
 .hero-c { position: relative; z-index: 2; text-align: center; padding-top: 150px; }
 .badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; background: rgba(144, 255, 188, .12); border: 1px solid rgba(144, 255, 188, .3); color: #B9FFD6; font-size: 14px; font-weight: 600; }
 .badge i { width: 8px; height: 8px; border-radius: 50%; background: #7CF5B0; box-shadow: 0 0 12px #7CF5B0; }
-h1 { margin-top: 26px; font-size: 64px; line-height: 1.08; font-weight: 800; letter-spacing: -.01em; }
+h1 { margin: 26px auto 0; max-width: 940px; font-size: 60px; line-height: 1.08; font-weight: 800; letter-spacing: -.01em; }
 h1 small { display: block; font-size: 22px; font-weight: 600; color: var(--muted); letter-spacing: .02em; margin-bottom: 14px; }
 .demo { position: relative; width: 760px; max-width: 100%; margin: 44px auto 0; }
 .browser { display: block; position: relative; border-radius: 18px; overflow: hidden; background: #1A1430; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 40px 90px rgba(0, 0, 0, .55), 0 0 120px rgba(166, 75, 235, .35); }
@@ -337,7 +328,14 @@ h1 small { display: block; font-size: 22px; font-weight: 600; color: var(--muted
 .c2 { right: -160px; top: 120px; }
 .c3 { right: -140px; top: 262px; }
 .c4 { right: -100px; bottom: -20px; }
-.hero .lead { max-width: 690px; margin: 56px auto 0; }
+.hero .lead { max-width: 690px; margin: 26px auto 0; }
+.hero .ctas { margin-top: 34px; }
+.hero .demo { margin-top: 90px; }
+.proof { list-style: none; padding: 0; margin: 90px auto 0; max-width: 1040px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255, 255, 255, .1); border-radius: 22px; background: rgba(28, 22, 48, .6); text-align: left; }
+.proof li { padding: 22px 26px; border-right: 1px solid rgba(255, 255, 255, .1); }
+.proof li:last-child { border-right: 0; }
+.proof b { display: block; font-size: 19px; font-weight: 800; }
+.proof span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--muted); font-weight: 500; }
 
 /* sections */
 section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
@@ -352,16 +350,25 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 .feat-text { position: relative; }
 .feat h3 { font-size: 40px; font-weight: 800; line-height: 1.1; margin: 16px 0; }
 .feat p { color: var(--muted); font-size: 18px; line-height: 1.55; font-weight: 500; }
-.feat .result { margin-top: 24px; padding: 18px 20px; border-radius: 16px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); font-size: 16px; color: #E8E3F5; font-weight: 600; }
+.pmeta { display: grid; grid-template-columns: repeat(3, 1fr); margin: 24px 0 0; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, .03); }
+.pmeta div { padding: 14px 16px; border-right: 1px solid var(--line); }
+.pmeta div:last-child { border-right: 0; }
+.pmeta dt { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.pmeta dd { margin: 6px 0 0; font-size: 15px; line-height: 1.4; font-weight: 600; color: #E8E3F5; }
 .feat .result b { display: block; color: var(--sky); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; margin-bottom: 6px; }
 .eyb img { width: 28px; height: 28px; object-fit: contain; flex: none; }
-.duo-item.card { display: block; padding: 30px 30px 34px; }
+.duo-item.card { display: flex; flex-direction: column; align-items: flex-start; padding: 30px 30px 34px; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
 .duo .shot { margin-bottom: 26px; transition: transform .3s ease; }
 .duo-item:hover .shot { transform: translateY(-4px); }
 .duo h3 { font-size: 28px; font-weight: 800; line-height: 1.15; margin: 16px 0 10px; }
 .duo p { color: var(--muted); font-size: 16px; line-height: 1.55; font-weight: 500; }
-.more { display: inline-block; margin-top: 14px; font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--lilac); }
+.duo .role { margin-top: 2px; font-size: 15px; color: var(--dim); }
+.duo .role b, .duo .res b { font-weight: 700; color: var(--sky); }
+.duo .res { margin-top: 10px; }
+.more { margin-top: auto; }
+.duo .res { margin-bottom: 24px; }
+.duo-item:hover .more { border-color: #fff; }
 
 /* scrollytelling */
 .sty { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
@@ -372,15 +379,26 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 .sty-count { margin-top: 18px; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: .2em; color: var(--dim); }
 .sty-count b { color: #fff; }
 .sty-steps { list-style: none; margin: 0; position: relative; border-left: 1px solid rgba(255, 255, 255, .1); padding-left: 44px; }
-.sty-step { position: relative; min-height: 520px; display: flex; flex-direction: column; justify-content: center; opacity: .7; transition: opacity .4s ease; }
-.sty-step:first-child { min-height: 360px; justify-content: flex-start; padding-top: 100px; }
-.sty-step:last-child { min-height: 420px; }
+.sty-step { position: relative; min-height: 380px; display: flex; flex-direction: column; justify-content: center; }
+.sty-step:first-child { min-height: 300px; justify-content: flex-start; padding-top: 60px; }
+.sty-step:last-child { min-height: 340px; }
 .sty-step::before { content: ""; position: absolute; left: -50px; top: 50%; width: 11px; height: 11px; border-radius: 50%; background: #2A2142; border: 1px solid rgba(255, 255, 255, .2); }
-.sty-step:first-child::before { top: 118px; }
-.sty-step.on { opacity: 1; }
+.sty-step:first-child::before { top: 78px; }
+.sty-step.on h3 { color: #fff; }
+.vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.checks { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+.checks li { font-size: 15px; font-weight: 600; color: #E8E3F5; }
+.checks li::before { content: "✓" / ""; color: #7CF5B0; font-weight: 800; margin-right: 10px; }
+.agents { margin-top: 40px; padding: 26px 32px; display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; }
+.agents-t { font-size: 17px; font-weight: 800; margin-right: 8px; }
+.agents ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.agent { padding: 8px 14px; border-radius: 12px; font-size: 14px; font-weight: 700; color: #C9D7FF; background: rgba(110, 139, 255, .1); border: 1px solid rgba(110, 139, 255, .35); }
+.agent + .agent::before { content: "→" / ""; color: var(--dim); margin: 0 12px 0 -26px; position: relative; left: -2px; }
+.agent + .agent { margin-left: 22px; }
+.agent.me { color: #fff; background: linear-gradient(90deg, #8A2FCB, #4F5FD9); border-color: transparent; }
 .sty-step.on::before { background: var(--violet); border-color: #E2C2FA; box-shadow: 0 0 0 6px rgba(166, 75, 235, .18), 0 0 18px rgba(166, 75, 235, .9); }
 .sty-step .k { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--sky); margin-bottom: 12px; }
-.sty-step h3 { font-size: 34px; font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+.sty-step h3 { color: #EEEAF7; font-size: 34px; font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
 .sty-step p { font-size: 18px; line-height: 1.6; color: var(--muted); font-weight: 500; max-width: 460px; }
 .sty-inline { display: none; }
 
@@ -402,18 +420,12 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 .wave + section { padding-top: 30px; }
 
 /* dance */
-.dance { text-align: center; }
-.dance h2 { font-size: 44px; font-weight: 800; line-height: 1.1; margin: 0 auto; max-width: 760px; }
-.dance .lead { max-width: 680px; margin: 20px auto 0; }
-.moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; text-align: left; }
-.move.card { padding: 26px 26px 28px; }
-.move .mn { position: absolute; top: 22px; right: 24px; z-index: 1; font-weight: 900; font-size: 13px; letter-spacing: .14em; color: var(--dim); }
-.move .pose { height: 240px; display: grid; place-items: end center; border-radius: 20px; background: radial-gradient(60% 55% at 50% 75%, rgba(149, 53, 215, .22), transparent 75%); margin-bottom: 20px; }
-.move .pose img { max-height: 210px; max-width: 85%; }
-.move h3 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
-.move p { color: var(--muted); font-size: 15px; line-height: 1.5; font-weight: 500; }
-.move .d { margin-top: 12px; color: #8F7BFF; font-weight: 700; font-size: 14px; }
-.spots { margin-top: 50px; font-size: 15px; font-weight: 600; color: var(--dim); }
+.dance-band { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 40px 48px; }
+.dance-band h2 { font-size: 34px; font-weight: 800; line-height: 1.15; }
+.dance-band p:not(.eyb) { margin-top: 14px; font-size: 17px; line-height: 1.6; color: var(--muted); font-weight: 500; }
+.dance .moves { list-style: none; padding: 0; margin: 0; display: flex; justify-content: flex-end; gap: 22px; }
+.dance .move { text-align: center; font-size: 14px; font-weight: 700; color: var(--muted); }
+.dance .move img { display: block; height: 140px; width: auto; margin: 0 auto 10px; filter: drop-shadow(0 0 12px rgba(149, 53, 215, .5)); }
 
 
 /* about */
@@ -426,6 +438,12 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 .about h2 { margin-bottom: 26px; }
 .about p { font-size: 19px; line-height: 1.65; color: var(--muted); font-weight: 500; margin-bottom: 18px; }
 .about p b { color: #fff; }
+.look { margin: 6px 0 0; padding: 20px 22px; border-radius: 18px; border: 1px solid rgba(124, 245, 176, .35); background: rgba(124, 245, 176, .06); }
+.look b { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #7CF5B0; }
+.about .look p { margin: 6px 0 0; font-size: 17px; color: #fff; }
+.tools { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tools li { font-size: 14px; font-weight: 600; color: var(--muted); padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .14); }
+.about .ctas { gap: 12px; flex-wrap: wrap; }
 
 @media (prefers-reduced-motion: reduce) {
 	.sty-frame img, .sty-step, .duo .shot { transition: none; }
@@ -435,13 +453,28 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 @media (max-width: 860px) {
 	.wrap { padding: 0 20px; }
 	.hero { min-height: 0; padding-bottom: 40px; }
-	.hero-names { gap: 12px 26px; margin-top: 40px; }
-	.hero-names a { font-size: 12px; }
-	.hero-c { padding-top: 110px; }
+		.hero-c { padding-top: 110px; }
 	h1 { font-size: 38px; }
 	h1 small { font-size: 18px; }
 	.badge { font-size: 12px; }
-	.demo { margin-top: 140px; }
+	.hero .demo { margin-top: 170px; }
+	.proof { grid-template-columns: 1fr; margin-top: 60px; }
+	.proof li { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, .1); padding: 16px 20px; }
+	.proof li:last-child { border-bottom: 0; }
+	.pmeta { grid-template-columns: 1fr; }
+	.pmeta div { border-right: 0; border-bottom: 1px solid var(--line); }
+	.pmeta div:last-child { border-bottom: 0; }
+	.dance-band { grid-template-columns: 1fr; padding: 26px 22px; }
+	.dance-band h2 { font-size: 26px; }
+	.dance .moves { justify-content: center; gap: 14px; }
+	.dance .move img { height: 96px; }
+	.agents { padding: 22px; }
+	.agents ol { flex-direction: column; align-items: flex-start; }
+	.agent + .agent { margin-left: 0; }
+	.agent + .agent::before { content: "↓" / ""; position: absolute; left: 18px; top: -4px; margin: 0; transform: translateY(-100%); font-size: 12px; }
+	.agents ol { gap: 22px; }
+	.agent { position: relative; }
+	.more { width: 100%; }
 	.dancer { left: auto; right: -6px; bottom: auto; top: -150px; width: 130px; }
 	.browser .bar span { display: none; }
 	.play { font-size: 12px; right: 10px; bottom: 10px; }
@@ -473,10 +506,6 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 	.quote blockquote { font-size: 19px; }
 	.wave { margin-top: 100px; height: 120px; }
 	.wave .mw img { height: 80px; margin-left: -16px; }
-	.dance h2 { font-size: 30px; }
-	.moves { grid-template-columns: 1fr; gap: 16px; }
-	.move .pose { height: 180px; }
-	.move .pose img { max-height: 170px; }
 	.about { gap: 70px; }
 	.portrait { width: 260px; height: 340px; margin-top: 40px; }
 	.portrait .pring.r2 { display: none; }
