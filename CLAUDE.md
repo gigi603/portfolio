@@ -45,6 +45,7 @@ Depuis le 20/11/2026, l'accueil, la navigation et le contact sont en thème somb
 
 ## Façon de travailler
 
+- **Maquettes d'abord, automatiquement** : quand Gilbert demande un changement de design (page, section, composant, mise en page), de charte graphique ou de parcours utilisateur, lance `/maquettes` sans attendre qu'il le demande, montre-lui le résultat et attends son choix avant de toucher au site. Exceptions : bug, faute de texte, réglage dont il donne la valeur exacte, ou s'il dit « sans maquette ».
 - **Relecture après chaque changement visible** (texte, page, composant, style) : avant de pousser (sur `local` ou `cloud-work`), lance `/relire` (sous-agents `qa-site` et `accessibilite` + tests), corrige leurs points bloquants, puis donne à Gilbert leur ligne de conclusion. Sur GitHub, le contrôle « Vérifier le site » (`.github/workflows/verifier-le-site.yml`) relance à chaque push : textes FR/EN, build, accessibilité axe, liens et erreurs JS, sur ordinateur et mobile. S'il est rouge, corrige avant toute autre chose.
 
 - Avant de produire un travail (design, texte, code, audit) : au moins 3 recherches web et 3 pages lues sur les bonnes pratiques actuelles, sources citées.
@@ -56,6 +57,7 @@ Depuis le 20/11/2026, l'accueil, la navigation et le contact sont en thème somb
 - `/etude-de-cas` : écrire ou revoir l'étude de cas d'un projet.
 - `/recherche-design` : recherche design ou UX sourcée, au moins 10 sites parcourus, chaque inspiration citée avec son lien, et une recommandation.
 - `/direction-visuelle` : 5 pistes visuelles ou palettes, contrastes WCAG calculés.
+- `/maquettes` : maquettes avant de coder (3 versions, ou avant / après), lancé automatiquement pour tout changement de design, de charte ou de parcours.
 - `/audit-ui` : audit d'un écran par rapport à la charte et aux bonnes pratiques.
 - `/relire` : relecture complète (agents `qa-site` + `accessibilite` en parallèle, tests automatiques) et résumé bloquant / à corriger / amélioration.
 - `/publier-dev` : « publie sur dev », réunit `local` et `cloud-work` dans `dev`.

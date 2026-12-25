@@ -33,3 +33,6 @@ CLAUDE.local.md
 # Rapports des tests automatiques
 /playwright-report/
 /test-results/
+
+# Maquettes de travail, montrées à Gilbert avant de coder
+/maquettes/
