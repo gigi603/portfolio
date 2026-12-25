@@ -154,7 +154,7 @@
           <div class="gal">
             <figure v-for="(img, i) in project.images" :key="img.key" data-aos="zoom-in" :data-aos-delay="(i % 3) * 100">
               <button type="button" class="gal-shot" :aria-label="$t('gallery.open', { title: screenTitle(img) })" @click="showImg(i)">
-                <img :src="img.src" :alt="screenTitle(img)" loading="lazy">
+                <picture><source v-if="img.zoom" media="(max-width: 700px)" :srcset="imgFile(img, 'zoom')"><img :src="imgFile(img)" :alt="screenTitle(img)" :class="{ zoomed: img.zoom }" loading="lazy"></picture>
               </button>
               <figcaption><strong>{{ screenTitle(img) }}</strong><template v-if="$te(`projects.${project.id}.screens.${img.key}.caption`, 'en')"> · {{ $t(`projects.${project.id}.screens.${img.key}.caption`) }}</template></figcaption>
             </figure>
@@ -295,8 +295,8 @@ export default {
         list.push(Object.assign({}, third, { type: 'steps', steps: this.c('third.steps') }))
       }
       if (this.c('screens')) list.push({
-        type: 'screens', num: this.num('cs-screens'), label: label('cs.screens'), title: this.c('screens.title'),
-        images: p.images.slice(0, 3).map(img => ({ src: img.src, title: this.screenTitle(img) })),
+        type: 'screens', num: this.num('cs-screens'), label: this.c('screens.nav') || label('cs.screens'), title: this.c('screens.title'),
+        images: p.images.slice(0, 3).map(img => ({ src: this.imgFile(img), title: this.screenTitle(img) })),
       })
       if (this.c('how')) list.push({
         type: 'how', num: this.num('cs-method'), label: label('cs.method'), title: this.c('how.title'), steps: this.c('how.steps'),
@@ -313,12 +313,12 @@ export default {
         ['cs-overview', 'cs.overview'], ['cs-context', 'cs.context'], ['cs-scope', 'cs.scope', 'scope'], ['cs-decisions', 'cs.decisions'],
         ['cs-third', null], ['cs-screens', 'cs.screens', 'screens'], ['cs-method', 'cs.method', 'how'], ['cs-result', 'cs.result'],
       ].filter(([, , needs]) => !needs || this.c(needs))
-        .map(([id, key]) => ({ id, label: key ? this.$t(key) : this.c('third.label') }))
+        .map(([id, key]) => ({ id, label: id === 'cs-screens' && this.c('screens.nav') ? this.c('screens.nav') : key ? this.$t(key) : this.c('third.label') }))
     },
     viewerScreens() {
       if (!this.project) return []
       const screens = this.project.images.map(img => ({
-        src: img.src,
+        src: this.imgFile(img),
         title: this.screenTitle(img),
         caption: this.$te(`projects.${this.project.id}.screens.${img.key}.caption`, 'en') ? this.$t(`projects.${this.project.id}.screens.${img.key}.caption`) : '',
         device: img.device || 'desktop',
@@ -359,6 +359,10 @@ export default {
     },
     displayName(project) {
       return project.name === 'Melodie Yeremian' ? 'Mélodie Yeremian' : project.name
+    },
+    // Image file in the current language, when the screen exists in English too
+    imgFile(img, kind = 'src') {
+      return (this.$i18n.locale === 'en' && img[`${kind}En`]) || img[kind]
     },
     screenTitle(img) {
       return this.$t(`projects.${this.project.id}.screens.${img.key}.title`)
@@ -685,6 +689,7 @@ figcaption strong { color: var(--muted); }
   .cs-meta.m3 { grid-template-columns: 1fr; }
   .cs-meta.m3 div { border-right: none; border-bottom: 1px solid var(--line); }
   .cs-meta.m3 div:last-child { border-bottom: none; }
+  .gal-shot img.zoomed { aspect-ratio: auto; }
   .ba picture img { width: auto; max-width: 100%; max-height: 460px; margin: 0 auto; }
   .zoom-hint { display: block; margin-top: 10px; font-size: 13px; color: var(--dim); font-weight: 600; }
   .retro p { font-size: 17px; }

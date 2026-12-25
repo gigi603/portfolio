@@ -511,7 +511,7 @@ export default {
           "caption": "In the V1, each lesson was one long page and the outline on the right only showed six steps. In the V2, the course is split into chapters of two or three lessons: the outline opens chapter by chapter, the current lesson is blue and turns green once completed."
         },
         "quiz": {
-          "title": "Quiz",
+          "title": "Exam",
           "caption": "In the V1, the exam had 10 questions and the chosen answer turned green before it was even validated. In the V2, there are 50 questions in random order, the related chapter is shown, and the correction appears as soon as you validate: the wrong answer in red, the right one in green."
         },
         "certificate": {
@@ -524,29 +524,17 @@ export default {
         }
       },
       "screens": {
-        "login": {
-          "title": "Sign-in"
-        },
-        "catalog": {
-          "title": "All courses"
-        },
-        "course": {
-          "title": "Course page"
-        },
         "lesson": {
-          "title": "Completed lesson"
+          "title": "The lesson",
+          "caption": "read and marked as completed"
         },
-        "examIntro": {
-          "title": "Exam introduction"
+        "miniQuiz": {
+          "title": "The mini-quiz",
+          "caption": "5 questions, every answer is explained"
         },
-        "question": {
-          "title": "Corrected question"
-        },
-        "score": {
-          "title": "Exam score"
-        },
-        "certificate": {
-          "title": "Certificate"
+        "chapterDone": {
+          "title": "The completed chapter",
+          "caption": "the next one opens, even with a mistake"
         }
       },
       "skills": [
@@ -709,6 +697,11 @@ export default {
               "text": "I have each screen compared with the V1 and the prototype links checked, then I sign off myself before moving on."
             }
           ]
+        },
+        "screens": {
+          "label": "New in the V2",
+          "nav": "Mini-quiz",
+          "title": "A mini-quiz to finish each chapter"
         },
         "result": {
           "title": "A product that went live but didn't find its audience",

@@ -43,15 +43,29 @@ const projects = [
     },
     img:require("@/assets/images/projects/vignette-unfate.webp"),
     images: [
-      // V2 screens, captured from the coded demo
-      { key: 'login', src:require("@/assets/images/projects/unfate/gallery/connexion.webp") },
-      { key: 'catalog', src:require("@/assets/images/projects/unfate/gallery/catalogue.webp") },
-      { key: 'course', src:require("@/assets/images/projects/unfate/gallery/cours.webp") },
-      { key: 'lesson', src:require("@/assets/images/projects/unfate/gallery/lecon.webp") },
-      { key: 'examIntro', src:require("@/assets/images/projects/unfate/gallery/intro-examen.webp") },
-      { key: 'question', src:require("@/assets/images/projects/unfate/gallery/question.webp") },
-      { key: 'score', src:require("@/assets/images/projects/unfate/gallery/score.webp") },
-      { key: 'certificate', src:require("@/assets/images/projects/unfate/gallery/certificat.webp") },
+      // New in the V2: the chapter mini-quiz, captured from the coded demo in both languages.
+      // zoom/zoomEn: crops shown instead of the full screen on phones.
+      {
+        key: 'lesson',
+        src: require("@/assets/images/projects/unfate/gallery/lecon.webp"),
+        srcEn: require("@/assets/images/projects/unfate/gallery/lecon-en.webp"),
+        zoom: require("@/assets/images/projects/unfate/gallery/zoom-lecon.webp"),
+        zoomEn: require("@/assets/images/projects/unfate/gallery/zoom-lecon-en.webp"),
+      },
+      {
+        key: 'miniQuiz',
+        src: require("@/assets/images/projects/unfate/gallery/mini-quiz.webp"),
+        srcEn: require("@/assets/images/projects/unfate/gallery/mini-quiz-en.webp"),
+        zoom: require("@/assets/images/projects/unfate/gallery/zoom-mini-quiz.webp"),
+        zoomEn: require("@/assets/images/projects/unfate/gallery/zoom-mini-quiz-en.webp"),
+      },
+      {
+        key: 'chapterDone',
+        src: require("@/assets/images/projects/unfate/gallery/chapitre-termine.webp"),
+        srcEn: require("@/assets/images/projects/unfate/gallery/chapitre-termine-en.webp"),
+        zoom: require("@/assets/images/projects/unfate/gallery/zoom-chapitre-termine.webp"),
+        zoomEn: require("@/assets/images/projects/unfate/gallery/zoom-chapitre-termine-en.webp"),
+      },
     ],
   },
   { 

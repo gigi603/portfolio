@@ -511,7 +511,7 @@ export default {
           "caption": "En V1, chaque leçon était une longue page et le plan à droite ne montrait que six étapes. En V2, le cours est découpé en chapitres de deux ou trois leçons : le plan s'ouvre chapitre par chapitre, la leçon en cours est en bleu et passe au vert une fois terminée."
         },
         "quiz": {
-          "title": "Quiz",
+          "title": "Examen",
           "caption": "En V1, l'examen comptait 10 questions et la réponse choisie se colorait en vert avant même d'être validée. En V2, il y a 50 questions dans un ordre aléatoire, le chapitre concerné est indiqué, et la correction s'affiche dès qu'on valide : la mauvaise réponse en rouge, la bonne en vert."
         },
         "certificate": {
@@ -524,29 +524,17 @@ export default {
         }
       },
       "screens": {
-        "login": {
-          "title": "Connexion"
-        },
-        "catalog": {
-          "title": "Tous les cours"
-        },
-        "course": {
-          "title": "Page du cours"
-        },
         "lesson": {
-          "title": "Leçon terminée"
+          "title": "La leçon",
+          "caption": "lue et marquée comme terminée"
         },
-        "examIntro": {
-          "title": "Introduction de l'examen"
+        "miniQuiz": {
+          "title": "Le mini-quiz",
+          "caption": "5 questions, chaque réponse est expliquée"
         },
-        "question": {
-          "title": "Question corrigée"
-        },
-        "score": {
-          "title": "Score de l'examen"
-        },
-        "certificate": {
-          "title": "Certificat"
+        "chapterDone": {
+          "title": "Le chapitre terminé",
+          "caption": "le suivant s'ouvre, même avec une erreur"
         }
       },
       "skills": [
@@ -709,6 +697,11 @@ export default {
               "text": "Je fais comparer chaque écran à la V1 et contrôler les liens du prototype, puis je valide moi-même avant de passer à la suite."
             }
           ]
+        },
+        "screens": {
+          "label": "Nouveau en V2",
+          "nav": "Mini-quiz",
+          "title": "Un mini-quiz pour finir chaque chapitre"
         },
         "result": {
           "title": "Un produit mis en ligne, qui n'a pas trouvé son public",
