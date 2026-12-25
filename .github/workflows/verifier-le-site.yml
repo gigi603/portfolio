@@ -1,4 +1,4 @@
-# Relecture automatique à chaque mise à jour de dev (et de chaque PR) :
+# Relecture automatique à chaque mise à jour de dev, local, cloud-work (et de chaque PR) :
 # build, textes FR/EN et règles de contenu, accessibilité (axe, WCAG 2.2 AA),
 # liens internes et erreurs JavaScript, sur ordinateur et mobile.
 # Le rapport détaillé est joint au run (artefact « rapport-playwright »).
@@ -6,7 +6,7 @@ name: Vérifier le site
 
 on:
   push:
-    branches: [dev, cdi, main]
+    branches: [dev, local, cloud-work, cdi, main]
   pull_request:
   workflow_dispatch:
 
