@@ -779,7 +779,6 @@ export default {
   },
   "home": {
     "newTab": "new tab",
-    "demoLabel": "Interactive demo · Unfate",
     "demoAlt": "Interactive demo of Unfate, the online learning platform",
     "workEyebrow": "Case studies",
     "caseStudy": "Case study",

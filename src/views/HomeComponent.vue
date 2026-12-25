@@ -5,50 +5,35 @@
 			<svg class="hero-bg" viewBox="0 0 1440 1180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 				<defs>
 					<radialGradient id="hglow" cx="50%" cy="58%" r="40%"><stop offset="0" stop-color="#9535D7" stop-opacity=".55"/><stop offset=".55" stop-color="#9535D7" stop-opacity=".12"/><stop offset="1" stop-color="#0D0B17" stop-opacity="0"/></radialGradient>
-					<linearGradient id="hln" x1="0" x2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
-					<linearGradient id="hlnr" x1="1" x2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
 					<radialGradient id="hwarm" cx="42%" cy="72%" r="22%"><stop offset="0" stop-color="#6E8BFF" stop-opacity=".35"/><stop offset="1" stop-color="#6E8BFF" stop-opacity="0"/></radialGradient>
 				</defs>
 				<rect width="1440" height="1180" fill="url(#hglow)"/>
 				<rect width="1440" height="1180" fill="url(#hwarm)"/>
-				<!-- Lines converging on the demo, with small neon points -->
-				<g fill="none" stroke="url(#hln)" stroke-width="1">
-					<path d="M0 300 C 300 330, 480 470, 640 500"/>
-					<path d="M0 380 C 280 400, 470 480, 640 506"/>
-					<path d="M0 460 C 260 470, 460 500, 640 512"/>
-					<path d="M0 560 C 280 560, 470 530, 640 518"/>
-					<path d="M0 650 C 300 620, 480 550, 640 524"/>
-					<path d="M0 740 C 320 690, 490 570, 640 530"/>
-				</g>
-				<g fill="none" stroke="url(#hlnr)" stroke-width="1">
-					<path d="M1440 512 L 800 512"/>
-					<path d="M1440 420 C 1150 440, 960 495, 800 506"/>
-					<path d="M1440 620 C 1150 600, 960 530, 800 518"/>
-				</g>
-				<g class="neon-dots">
-					<circle cx="260" cy="420" r="5" fill="#8FB0FF"/><circle cx="260" cy="420" r="14" fill="#8FB0FF" opacity=".18"/>
-					<circle cx="170" cy="350" r="5" fill="#8FB0FF"/><circle cx="170" cy="350" r="14" fill="#8FB0FF" opacity=".18"/>
-					<circle cx="330" cy="604" r="5" fill="#8FB0FF"/><circle cx="330" cy="604" r="14" fill="#8FB0FF" opacity=".18"/>
-					<circle cx="1150" cy="512" r="5" fill="#C58CF2"/><circle cx="1150" cy="512" r="14" fill="#C58CF2" opacity=".2"/>
-					<circle cx="1020" cy="472" r="4" fill="#8F7BFF"/>
-				</g>
 			</svg>
 			<div class="hero-c wrap">
-				<p class="badge"><i></i>{{ $t('hero.available') }}</p>
-				<h1><small>{{ $t('home.heroTop') }}</small>{{ $t('home.h1Start') }}<span class="grad">{{ $t('home.h1End') }}</span></h1>
-				<p class="lead">{{ $t('home.lead') }}</p>
-				<div class="ctas">
-					<a href="#projects" class="btn btn-big">{{ $t('hero.seeWork') }}</a>
-					<a :href="cvUrl" download class="btn btn-ghost">{{ $t('about.cv') }}</a>
-				</div>
-				<div class="demo">
-					<a :href="demoPath" class="browser">
-						<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>gilbert-trinidad.com/demo/unfate</span></div>
-						<img :src="art.demo" :alt="$t('home.demoAlt')" width="1600" height="1000">
-						<span class="play"><b aria-hidden="true">▶</b>{{ $t('home.demoLabel') }}</span>
-					</a>
-					<img class="dancer" :src="art.runningMan" alt="" aria-hidden="true">
-					<span v-for="chip in chips" :key="chip.key" class="chip" :class="chip.pos" aria-hidden="true"><em :class="chip.tone">{{ chip.icon }}</em>{{ $t(`hero.chips.${chip.key}`) }}</span>
+				<div class="split">
+					<div>
+						<p class="badge"><i></i>{{ $t('hero.available') }}</p>
+						<h1><small>{{ $t('home.heroTop') }}</small>{{ $t('home.h1Start') }}<span class="grad">{{ $t('home.h1End') }}</span></h1>
+						<p class="lead">{{ $t('home.lead') }}</p>
+						<div class="ctas">
+							<a href="#projects" class="btn btn-big">{{ $t('hero.seeWork') }}</a>
+							<a :href="cvUrl" download class="btn btn-ghost">{{ $t('about.cv') }}</a>
+						</div>
+					</div>
+					<div class="demo">
+						<!-- Mouse shortcut only: the button below is the accessible link -->
+						<a :href="demoPath" class="browser" tabindex="-1" aria-hidden="true">
+							<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>gilbert-trinidad.com/demo/unfate</span></div>
+							<img :src="art.demo" alt="" width="1600" height="1000">
+						</a>
+						<img class="dancer" :src="art.runningMan" alt="" aria-hidden="true">
+						<div class="demo-ctas">
+							<a :href="demoPath" class="btn btn-sm btn-try"><span aria-hidden="true">▶</span><span>{{ $t('demo.cta') }}<span class="vh"> {{ featured.name }}</span></span></a>
+							<router-link :to="{ name: 'ProjectDetailComponent', params: { id: featured.id } }" class="btn btn-ghost btn-sm"><span>{{ $t('home.readCase') }}<span class="vh"> {{ featured.name }}</span></span></router-link>
+						</div>
+						<span v-for="chip in chips" :key="chip.key" class="chip" :class="chip.pos" aria-hidden="true"><em :class="chip.tone">{{ chip.icon }}</em>{{ $t(`hero.chips.${chip.key}`) }}</span>
+					</div>
 				</div>
 				<ul class="proof" :aria-label="$t('home.proofLabel')">
 					<li v-for="(item, i) in $t('home.proof')" :key="i"><b>{{ item.t }}</b><span>{{ item.d }}</span></li>
@@ -212,10 +197,8 @@ export default {
 			},
 			// Neon labels floating around the demo
 			chips: [
-				{ key: 'research', icon: '01', tone: 't-violet', pos: 'c1' },
-				{ key: 'ui', icon: '✦', tone: 't-blue', pos: 'c2' },
-				{ key: 'prototyping', icon: '</>', tone: 't-sky', pos: 'c3' },
-				{ key: 'launch', icon: '✓', tone: 't-mint', pos: 'c4' },
+				{ key: 'ui', icon: '✦', tone: 't-blue', pos: 'c1' },
+				{ key: 'prototyping', icon: '</>', tone: 't-sky', pos: 'c2' },
 			],
 			testimonials: [
 				{ key: 'sophie', name: 'Sophie Pratt', initials: 'S' },
@@ -289,12 +272,12 @@ export default {
 .btn-md { font-size: 15px; padding: 16px 28px; }
 .btn-sm { font-size: 13px; padding: 16px 22px; }
 .btn:hover { filter: brightness(1.08); }
-.btn:focus-visible, .browser:focus-visible, .duo-item:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.btn:focus-visible, .duo-item:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .ctas { display: flex; gap: 16px; justify-content: center; margin-top: 40px; }
 .ctas-left { justify-content: flex-start; margin-top: 28px; }
 
 /* hero */
-.hero { position: relative; min-height: 1180px; padding-bottom: 60px; }
+.hero { position: relative; padding-bottom: 60px; }
 /* The glow runs past the hero and fades out, so the transition into the projects has no edge */
 .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% + 320px); pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
@@ -303,35 +286,35 @@ export default {
 .tag.t2 { background: rgba(144, 215, 255, .16); color: #A9E2FF; }
 .tag.t3 { background: rgba(255, 230, 144, .15); color: #FFE6A0; }
 .tag.t4 { background: rgba(144, 255, 188, .14); color: #AFFFD0; }
-.hero-c { position: relative; z-index: 2; text-align: center; padding-top: 150px; }
+.hero-c { position: relative; z-index: 2; padding-top: 136px; }
+/* Text on the left, Unfate on the right */
+.split { display: grid; grid-template-columns: 1fr 1.08fr; gap: 60px; align-items: center; }
 .badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; background: rgba(144, 255, 188, .12); border: 1px solid rgba(144, 255, 188, .3); color: #B9FFD6; font-size: 14px; font-weight: 600; }
 .badge i { width: 8px; height: 8px; border-radius: 50%; background: #7CF5B0; box-shadow: 0 0 12px #7CF5B0; }
-h1 { margin: 26px auto 0; max-width: 940px; font-size: 60px; line-height: 1.08; font-weight: 800; letter-spacing: -.01em; }
-h1 small { display: block; font-size: 22px; font-weight: 600; color: var(--muted); letter-spacing: .02em; margin-bottom: 14px; }
-.demo { position: relative; width: 760px; max-width: 100%; margin: 44px auto 0; }
+h1 { margin: 22px 0 0; font-size: 50px; text-wrap: balance; line-height: 1.08; font-weight: 800; letter-spacing: -.01em; }
+h1 small { display: block; font-size: 19px; font-weight: 600; color: var(--muted); letter-spacing: .02em; margin-bottom: 14px; }
+.demo { position: relative; min-width: 0; }
 .browser { display: block; position: relative; border-radius: 18px; overflow: hidden; background: #1A1430; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 40px 90px rgba(0, 0, 0, .55), 0 0 120px rgba(166, 75, 235, .35); }
 .browser .bar { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: rgba(255, 255, 255, .04); border-bottom: 1px solid rgba(255, 255, 255, .08); }
 .browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
 .browser .bar span { margin-left: 14px; font-size: 12px; font-weight: 600; color: var(--dim); background: rgba(0, 0, 0, .25); padding: 4px 14px; border-radius: 8px; }
 .browser > img { display: block; width: 100%; height: auto; }
-.play { position: absolute; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 10px; padding: 10px 18px 10px 10px; border-radius: 999px; font-size: 14px; font-weight: 800; background: rgba(13, 11, 23, .85); border: 1px solid rgba(181, 110, 240, .5); box-shadow: 0 0 30px rgba(166, 75, 235, .45); }
-.play b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: radial-gradient(circle at 30% 70%, #6E8BFF, #8F7BFF 40%, #A64BEB); }
-.browser:hover .play { border-color: #fff; }
-.dancer { position: absolute; left: -200px; bottom: -60px; width: 250px; pointer-events: none; }
+/* Above the window's shadow, which would grey out the labels */
+.demo-ctas { position: relative; z-index: 1; display: flex; gap: 12px; margin-top: 22px; }
+.demo-ctas .btn { white-space: nowrap; padding: 14px 22px; }
+.demo-ctas .btn-ghost { border-color: rgba(255, 255, 255, .45); }
+.btn-try { background: rgba(149, 53, 215, .38); border-color: #C58CF2; }
+.dancer { position: absolute; z-index: 4; right: -10px; bottom: -66px; width: 112px; pointer-events: none; filter: drop-shadow(0 0 14px #0D0B17); }
 .chip { position: absolute; z-index: 3; display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; padding: 8px 14px 8px 9px; border-radius: 12px; white-space: nowrap; color: #F3E8FF; background: rgba(20, 14, 36, .78); border: 1px solid rgba(197, 140, 242, .65); box-shadow: 0 0 0 1px rgba(197, 140, 242, .15), 0 0 18px rgba(166, 75, 235, .55), inset 0 0 12px rgba(166, 75, 235, .25); text-shadow: 0 0 10px rgba(226, 194, 250, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .chip em { font-style: normal; width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; font-size: 11px; font-weight: 800; text-shadow: none; }
-.chip .t-violet { background: rgba(181, 110, 240, .25); color: #E2C2FA; box-shadow: 0 0 10px rgba(181, 110, 240, .6); }
 .chip .t-blue { background: rgba(143, 176, 255, .22); color: #C9D7FF; box-shadow: 0 0 10px rgba(110, 139, 255, .6); }
 .chip .t-sky { background: rgba(144, 215, 255, .2); color: #BDE9FF; box-shadow: 0 0 10px rgba(144, 215, 255, .55); }
-.chip .t-mint { background: rgba(144, 255, 188, .18); color: #B9FFD6; box-shadow: 0 0 10px rgba(124, 245, 176, .55); }
-.c1 { right: -130px; top: -22px; }
-.c2 { right: -160px; top: 120px; }
-.c3 { right: -140px; top: 262px; }
-.c4 { right: -100px; bottom: -20px; }
-.hero .lead { max-width: 690px; margin: 26px auto 0; }
-.hero .ctas { margin-top: 34px; }
-.hero .demo { margin-top: 90px; }
-.proof { list-style: none; padding: 0; margin: 90px auto 0; max-width: 1040px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255, 255, 255, .1); border-radius: 22px; background: rgba(28, 22, 48, .6); text-align: left; }
+.chip.c1 { right: 20px; top: -22px; }
+.chip.c2 { left: -52px; top: 58%; }
+.hero .lead { margin-top: 20px; font-size: 19px; }
+.hero .ctas { justify-content: flex-start; flex-wrap: wrap; margin-top: 30px; }
+.hero .ctas .btn { white-space: nowrap; font-size: 14px; padding: 17px 26px; }
+.proof { list-style: none; padding: 0; margin: 80px auto 0; max-width: 1040px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255, 255, 255, .1); border-radius: 22px; background: rgba(28, 22, 48, .6); text-align: left; }
 .proof li { padding: 22px 26px; border-right: 1px solid rgba(255, 255, 255, .1); }
 .proof li:last-child { border-right: 0; }
 .proof b { display: block; font-size: 19px; font-weight: 800; }
@@ -449,16 +432,27 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 	.sty-frame img, .sty-step, .duo .shot { transition: none; }
 }
 
+/* small laptops and tablets */
+@media (max-width: 1180px) {
+	.split { gap: 40px; }
+	h1 { font-size: 40px; }
+	.demo-ctas .btn { font-size: 12px; padding: 14px; }
+	.chip.c2 { display: none; }
+	.hero .ctas { gap: 10px; }
+	.hero .ctas .btn { font-size: 12px; padding: 15px 16px; }
+	.dancer, .browser .bar span { display: none; }
+}
+
 /* mobile */
 @media (max-width: 860px) {
 	.wrap { padding: 0 20px; }
-	.hero { min-height: 0; padding-bottom: 40px; }
-		.hero-c { padding-top: 110px; }
-	h1 { font-size: 38px; }
-	h1 small { font-size: 18px; }
+	.hero { padding-bottom: 40px; }
+	.hero-c { padding-top: 92px; text-align: center; }
+	.split { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+	h1 { font-size: 36px; margin-top: 16px; }
+	h1 small { font-size: 16px; }
 	.badge { font-size: 12px; }
-	.hero .demo { margin-top: 170px; }
-	.proof { grid-template-columns: 1fr; margin-top: 60px; }
+	.proof { grid-template-columns: 1fr; margin-top: 40px; }
 	.proof li { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, .1); padding: 16px 20px; }
 	.proof li:last-child { border-bottom: 0; }
 	.pmeta { grid-template-columns: 1fr; }
@@ -475,12 +469,12 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 	.agents ol { gap: 22px; }
 	.agent { position: relative; }
 	.more { width: 100%; }
-	.dancer { left: auto; right: -6px; bottom: auto; top: -150px; width: 130px; }
-	.browser .bar span { display: none; }
-	.play { font-size: 12px; right: 10px; bottom: 10px; }
-	.chip { position: static; display: inline-flex; margin: 14px 4px 0; font-size: 12px; }
-	.hero .lead { font-size: 17px; margin-top: 34px; }
+	.chip, .chip.c2 { position: static; display: inline-flex; margin: 14px 4px 0; font-size: 12px; }
+	.hero .lead { font-size: 17px; margin-top: 14px; }
 	.ctas { flex-direction: column; align-items: stretch; gap: 12px; }
+	.hero .ctas, .demo-ctas { flex-flow: row wrap; gap: 8px; margin-top: 22px; }
+	.demo-ctas { margin-top: 14px; }
+	.hero .ctas .btn, .demo-ctas .btn { flex: 1 0 auto; font-size: 12px; padding: 15px 12px; letter-spacing: .03em; }
 	.btn-big { font-size: 15px; padding: 18px; }
 	section { padding-top: 110px; }
 	.kicker { font-size: 22px; letter-spacing: .14em; }

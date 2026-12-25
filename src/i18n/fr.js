@@ -779,7 +779,6 @@ export default {
   },
   "home": {
     "newTab": "nouvel onglet",
-    "demoLabel": "Démo interactive · Unfate",
     "demoAlt": "Démo interactive d'Unfate, la plateforme de cours en ligne",
     "workEyebrow": "Études de cas",
     "caseStudy": "Étude de cas",
