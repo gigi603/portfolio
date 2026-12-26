@@ -829,7 +829,7 @@ export default {
       },
       {
         "t": "Ce site, construit en dirigeant mes agents Claude",
-        "d": "Claude Code code et teste (QA, accessibilité), je valide chaque version"
+        "d": "Claude Code développe et teste (QA, accessibilité), je valide chaque version"
       }
     ],
     "meta": {
