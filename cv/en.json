@@ -1,0 +1,131 @@
+{
+  "docTitle": "Gilbert Trinidad – Product Designer Resume",
+  "city": "Paris, France",
+  "phone": "+33 6 66 51 55 76",
+  "portfolio": "Portfolio: gilbert-trinidad.com",
+  "introLead": "Product designer since 2022, web developer from 2016 to 2021.",
+  "intro": "I design products from research to launch, and I can now build them by orchestrating a team of AI agents (Claude Code): I direct the AI and review every deliverable with a web developer's eye. I'm looking to join a product team in a permanent role.",
+  "h": {
+    "skills": "Skills",
+    "exp": "Experience",
+    "dev": "Web development experience",
+    "edu": "Education",
+    "tools": "Tools",
+    "lang": "Languages"
+  },
+  "skills": [
+    [
+      "UX design",
+      "User flows, information architecture, wireframes, prototyping, gathering user feedback"
+    ],
+    [
+      "UI design",
+      "Created my own design system, used across my projects; web and mobile interfaces, visual identity, logos"
+    ],
+    [
+      "UX writing",
+      "Interface and website copy, information hierarchy, brand voice"
+    ],
+    [
+      "Programming languages / development tools",
+      "HTML, CSS, JavaScript, Tailwind CSS, PHP, Laravel, WordPress, WooCommerce, Elementor and Divi"
+    ]
+  ],
+  "jobs": [
+    {
+      "title": "Product Designer",
+      "place": "Unfate, edtech startup",
+      "date": "V1: Jan. 2022 · V2: 2026",
+      "text": "Online learning platform to learn DeFi (decentralised finance) step by step.",
+      "projects": [],
+      "points": [
+        "V1 with the founder: designed the quiz and the course page, building on his visual identity. The product went live.",
+        "Personal V2: 64 screens reworked and 33 added in Figma, a 20-component design system, a redesigned progress tracker and a mini-quiz at the end of each chapter.",
+        "Coded demo, built by directing Claude Code, available to try on my portfolio."
+      ]
+    },
+    {
+      "title": "Product Designer",
+      "place": "Self-employed, Paris",
+      "date": "Sept. 2022 – present",
+      "text": "End-to-end design for entrepreneurs and independent professionals, from research to live website.",
+      "projects": [
+        {
+          "name": "Mélodie Yeremian",
+          "kind": "career assessment and therapy · website and online shop",
+          "points": [
+            "Two distinct journeys so visitors don't confuse career assessment with therapy, each with its own page and discovery-call booking.",
+            "\"Book a call\" button visible everywhere, personal \"About me\" page to build trust, and an online shop.",
+            "Set up and deployed the site on WordPress: pages first built with Elementor, then migrated to Divi; shop with WooCommerce."
+          ]
+        },
+        {
+          "name": "SPCoach",
+          "kind": "coach and therapist in Paris · website and booking",
+          "points": [
+            "One-page structure that answers the visitor's questions in order: what is it, is it for me, how does it work, how much does it cost.",
+            "Removed barriers to first contact: clear pricing with a featured package, free discovery call, FAQ and trust signals.",
+            "Wrote all the copy in the client's voice. Site built with WordPress and Symfony: I didn't code it, but I worked directly with the developer. The site is live and used to present her services and take bookings."
+          ]
+        }
+      ]
+    }
+  ],
+  "dev": [
+    [
+      "Back-end developer",
+      "Epresspack",
+      "booking module for a SaaS",
+      "PHP, Laravel",
+      "2021"
+    ],
+    [
+      "Full-stack developer",
+      "Bimédiatv",
+      "in-store advertising display",
+      "Laravel, Vue.js",
+      "2019 – 2020"
+    ],
+    [
+      "Full-stack developer",
+      "Simulauto",
+      "driving lesson booking app",
+      "Laravel, Blade (front end)",
+      "2017 – 2018"
+    ],
+    [
+      "Front-end developer",
+      "Applidget",
+      "customer journey for trade show attendance via a SaaS",
+      "Liquid (Shopify)",
+      "2016"
+    ]
+  ],
+  "edu": [
+    [
+      "Web Designer",
+      ", RNCP level 5 (2-year degree) · Doranco",
+      "2022 – 2023"
+    ],
+    [
+      "Web Architect",
+      ", RNCP level 7 (Master's level) · F2i",
+      "2019 – 2020"
+    ],
+    [
+      "Digital Project Manager",
+      ", developer track, RNCP level 6 (Bachelor's level) · F2i",
+      "2017 – 2018"
+    ],
+    [
+      "Bachelor in Software Architecture",
+      ", application developer · ETNA",
+      "2015 – 2016"
+    ]
+  ],
+  "tools": [
+    "Figma",
+    "Claude Code"
+  ],
+  "languages": "French · English (fluent)"
+}

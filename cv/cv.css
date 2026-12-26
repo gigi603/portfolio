@@ -1,0 +1,48 @@
+@font-face { font-family: Poppins; font-weight: 400; src: url('../src/assets/fonts/Poppins/Poppins-Regular-400.ttf'); }
+@font-face { font-family: Poppins; font-weight: 500; src: url('../src/assets/fonts/Poppins/Poppins Medium 500.ttf'); }
+@font-face { font-family: Poppins; font-weight: 600; src: url('../src/assets/fonts/Poppins/Poppins SemiBold 600.ttf'); }
+@font-face { font-family: Montserrat; font-weight: 700; src: url('../src/assets/fonts/Montserrat/static/Montserrat-Bold.ttf'); }
+@font-face { font-family: Montserrat; font-weight: 800; src: url('../src/assets/fonts/Montserrat/static/Montserrat-ExtraBold.ttf'); }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { width: 210mm; height: 297mm; padding: 0 15mm; font: 400 8.75pt/1.45 Poppins, sans-serif; color: #2b2d2f; letter-spacing: -.045pt; position: relative; overflow: hidden; }
+body::before { content: ''; position: absolute; inset: 0 0 auto; height: 4pt; background: linear-gradient(90deg, #9535d7, #c58cff 55%, #eaa6d6); }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+header { display: flex; justify-content: space-between; align-items: flex-end; padding: 27.8pt 0 9pt; border-bottom: .75pt solid #e9dcf7; }
+h1 { font: 800 25pt/1.1 Montserrat; letter-spacing: -.36pt; color: #111; }
+.role { font: 700 12.5pt/1.2 Montserrat; color: #9535d7; margin-top: 2.8pt; letter-spacing: 0; }
+.contact { position: relative; top: 1.5pt; text-align: right; font-size: 8.6pt; line-height: 1.6; color: #4a4a4a; }
+.contact b { font-weight: 600; color: #9535d7; }
+.intro { margin-top: 6.7pt; font-size: 9.2pt; line-height: 1.45; color: #383a3c; }
+.intro b { font-weight: 600; color: #9535d7; }
+h2 { display: flex; align-items: center; gap: 5.7pt; margin: 10.4pt 0 7.7pt; font: 800 9.5pt/1.2 Montserrat; letter-spacing: .1em; text-transform: uppercase; color: #111; }
+h2::after { content: ''; flex: 1; height: .75pt; background: #e9dcf7; }
+.skills { display: grid; grid-template-columns: 1fr 1fr 1fr 1.45fr; gap: 6pt; }
+.skills div { padding: 4.6pt 6.5pt 5.3pt; border-radius: 6pt; background: #f8f3ff; font-size: 8.1pt; line-height: 1.4; letter-spacing: -.02pt; color: #444; }
+.skills h3 { margin-bottom: 2pt; font-weight: 600; font-size: 8.4pt; line-height: 1.4; color: #7b2cb8; }
+.job { display: flex; justify-content: space-between; align-items: baseline; }
+.job h3 { font-weight: 600; font-size: 9.3pt; line-height: 1.45; color: #111; }
+.job h3 span { font-weight: 500; color: #9535d7; }
+.date { font-size: 8.2pt; color: #7a7a7a; white-space: nowrap; }
+.sub { color: #444; }
+.job:not(:first-of-type) { margin-top: 9pt; }
+.proj { margin-top: 7.8pt; padding-left: 7.3pt; border-left: 1.5pt solid #e9dcf7; }
+.proj + .proj { margin-top: 7.2pt; }
+.proj h4 { font-weight: 600; font-size: 9pt; line-height: 1.45; color: #111; }
+.proj h4 span { font-weight: 400; font-size: 8.1pt; color: #7a7a7a; }
+.proj li { position: relative; padding-left: 9.8pt; margin-top: .9pt; }
+.proj li::before { content: ''; position: absolute; left: -1.3pt; top: 4.9pt; width: 3pt; height: 3pt; border-radius: 50%; background: #9535d7; }
+.dev li { display: flex; align-items: baseline; gap: 3pt; margin-top: 2.9pt; }
+.dev li:first-child { margin-top: 0; }
+.dev b, .edu b { font-weight: 600; color: #111; }
+.dev i { font-style: normal; font-size: 8.3pt; color: #7a7a7a; }
+.dev em { font-style: normal; font-weight: 500; font-size: 8.2pt; color: #9535d7; margin-left: 3pt; }
+.dev .date { margin-left: auto; }
+.cols { display: grid; grid-template-columns: 271pt 1fr; gap: 13.5pt; margin-top: 4.6pt; }
+.cols h2 { margin-top: 10.4pt; }
+.edu li { display: flex; justify-content: space-between; gap: 11pt; margin-top: 3.1pt; }
+.edu li:first-child { margin-top: 0; }
+.tools { display: flex; gap: 4pt; }
+.tools li { padding: 1pt 6.1pt; border: .75pt solid #e9dcf7; border-radius: 99pt; font-size: 8.2pt; line-height: 1.5; color: #3d1657; }

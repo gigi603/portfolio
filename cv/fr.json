@@ -1,0 +1,131 @@
+{
+  "docTitle": "Gilbert Trinidad – CV Product Designer",
+  "city": "Paris 20e",
+  "phone": "06 66 51 55 76",
+  "portfolio": "Portfolio : gilbert-trinidad.com",
+  "introLead": "Product designer depuis 2022, développeur web de 2016 à 2021.",
+  "intro": "Je conçois des produits de la recherche jusqu'à la mise en ligne, et je peux aujourd'hui les construire en orchestrant une équipe d'agents IA (Claude Code) : je dirige l'IA et je vérifie chaque livrable, avec mon regard de développeur web. Je souhaite rejoindre une équipe produit en CDI.",
+  "h": {
+    "skills": "Compétences",
+    "exp": "Expérience",
+    "dev": "Expérience en développement web",
+    "edu": "Formation",
+    "tools": "Outils",
+    "lang": "Langues"
+  },
+  "skills": [
+    [
+      "UX design",
+      "Parcours utilisateurs, architecture de l'information, wireframes, prototypage, recueil de retours utilisateurs"
+    ],
+    [
+      "UI design",
+      "Création de mon propre design system, utilisé sur mes projets ; interfaces web et mobile, identité visuelle, logos"
+    ],
+    [
+      "UX writing",
+      "Textes d'interface et de site, hiérarchie de l'information, ton de marque"
+    ],
+    [
+      "Langages de programmation / outils de développement",
+      "HTML, CSS, JavaScript, Tailwind CSS, PHP, Laravel, WordPress, WooCommerce, Elementor et Divi"
+    ]
+  ],
+  "jobs": [
+    {
+      "title": "Product Designer",
+      "place": "Unfate, startup edtech",
+      "date": "V1 : janv. 2022 · V2 : 2026",
+      "text": "Plateforme de cours en ligne pour apprendre la DeFi (finance décentralisée) pas à pas.",
+      "projects": [],
+      "points": [
+        "V1 avec le fondateur : design du quiz et de la fiche de cours, à partir de son identité visuelle. Produit mis en ligne.",
+        "V2 personnelle : 64 écrans repris et 33 ajoutés dans Figma, design system de 20 composants, suivi de progression repensé et mini-quiz à la fin de chaque chapitre.",
+        "Démo codée en dirigeant Claude Code, à tester sur mon portfolio."
+      ]
+    },
+    {
+      "title": "Product Designer",
+      "place": "Indépendant, Paris",
+      "date": "sept. 2022 – aujourd'hui",
+      "text": "Conception de bout en bout pour des entrepreneurs et des indépendants, de la recherche au site en ligne.",
+      "projects": [
+        {
+          "name": "Mélodie Yeremian",
+          "kind": "bilan de compétences et thérapie · site vitrine et boutique",
+          "points": [
+            "Deux parcours distincts pour ne pas confondre bilan de compétences et thérapie, chacun avec sa page et sa réservation découverte.",
+            "Bouton « Prendre RDV » visible partout, page « Qui suis-je » pour créer la confiance, boutique en ligne.",
+            "Mise en place et déploiement du site sur WordPress : pages construites d'abord avec Elementor, puis migration sur Divi ; boutique avec WooCommerce."
+          ]
+        },
+        {
+          "name": "SPCoach",
+          "kind": "coach et thérapeute à Paris · site vitrine et réservation",
+          "points": [
+            "Structure en page unique qui répond aux questions du visiteur dans l'ordre : qu'est-ce que c'est, est-ce pour moi, comment ça marche, combien ça coûte.",
+            "Freins à la prise de contact levés : tarifs clairs avec forfait mis en avant, appel découverte gratuit, FAQ et gages de confiance.",
+            "Rédaction de tous les textes dans la voix de la cliente. Site développé avec WordPress et Symfony : je n'ai pas codé dessus, mais j'ai travaillé en lien direct avec le développeur. Site en ligne, utilisé pour présenter ses offres et prendre ses rendez-vous."
+          ]
+        }
+      ]
+    }
+  ],
+  "dev": [
+    [
+      "Développeur back-end",
+      "Epresspack",
+      "module de prise de rendez-vous d'un SaaS",
+      "PHP, Laravel",
+      "2021"
+    ],
+    [
+      "Développeur full-stack",
+      "Bimédiatv",
+      "diffusion de publicités en points de vente",
+      "Laravel, Vue.js",
+      "2019 – 2020"
+    ],
+    [
+      "Développeur full-stack",
+      "Simulauto",
+      "app de réservation de leçons de conduite",
+      "Laravel, Blade (front)",
+      "2017 – 2018"
+    ],
+    [
+      "Développeur front-end",
+      "Applidget",
+      "parcours client pour participer à des salons via un SaaS",
+      "Liquid (Shopify)",
+      "2016"
+    ]
+  ],
+  "edu": [
+    [
+      "Designer Web",
+      ", RNCP niveau 5 (Bac+2) · Doranco",
+      "2022 – 2023"
+    ],
+    [
+      "Architecte Web",
+      ", RNCP niveau 7 (Bac+5) · F2i",
+      "2019 – 2020"
+    ],
+    [
+      "Chef de projet digital",
+      ", option développeur, RNCP niveau 6 (Bac+3) · F2i",
+      "2017 – 2018"
+    ],
+    [
+      "Bachelor Architecte logiciel",
+      ", développeur d'applications · ETNA",
+      "2015 – 2016"
+    ]
+  ],
+  "tools": [
+    "Figma",
+    "Claude Code"
+  ],
+  "languages": "Français · Anglais (courant)"
+}
