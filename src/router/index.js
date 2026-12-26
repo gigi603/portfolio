@@ -45,6 +45,15 @@ const routes = [
   }
 ]
 
+// Keyboard and screen reader users continue from the section they picked, not from the top of the page
+function focusSection(hash) {
+  const section = document.getElementById(hash.slice(1))
+  if (!section) return
+  const target = section.querySelector('h2') || section
+  target.setAttribute('tabindex', '-1')
+  target.focus({ preventScroll: true })
+}
+
 const router = new VueRouter({
   mode: 'history',
   base: process.env.BASE_URL,
@@ -53,7 +62,10 @@ const router = new VueRouter({
     if (to.hash) {
       // Wait for the page to render before scrolling to the section
       return new Promise(resolve => {
-        setTimeout(() => resolve({ selector: to.hash, offset: { x: 0, y: 96 }, behavior: 'smooth' }), 100)
+        setTimeout(() => {
+          focusSection(to.hash)
+          resolve({ selector: to.hash, offset: { x: 0, y: 96 }, behavior: 'smooth' })
+        }, 100)
       })
     }
     return savedPosition || { x: 0, y: 0 }

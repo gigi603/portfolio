@@ -101,6 +101,12 @@ html {
   background: var(--frame);
   /* Must not be "visible": otherwise the body's overflow (clip) is handed to the window and the page can't scroll */
   overflow-x: hidden;
+  /* Keyboard focus never hides under the fixed navbar */
+  scroll-padding-top: 90px;
+}
+/* Section titles receive focus from the menu, they are not controls */
+h2[tabindex="-1"]:focus {
+  outline: none;
 }
 body {
   background-color: #EEE6FF;

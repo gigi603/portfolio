@@ -42,6 +42,7 @@ const projects = [
       ],
     },
     img:require("@/assets/images/projects/vignette-unfate.webp"),
+    imgSize: [1615, 1136],
     imgEn:require("@/assets/images/projects/vignette-unfate-en.webp"),
     images: [
       // New in the V2: the chapter mini-quiz, captured from the coded demo in both languages.
@@ -74,6 +75,7 @@ const projects = [
     name: "SPCoach",
     sections: ['context', 'challenge', 'decisions', 'outcome', 'retro'],
     img:require("@/assets/images/projects/vignette-spcoach.webp"),
+    imgSize: [1454, 909],
     url_website: "http://spcoach.fr/",
     images: [
       { key: 'intro', src:require("@/assets/images/projects/gallery/spcoach-intro.webp") },
@@ -86,6 +88,7 @@ const projects = [
     name: "Melodie Yeremian",
     sections: ['context', 'challenge', 'decisions', 'outcome', 'retro'],
     img:require("@/assets/images/projects/vignette-melodieyeremian.webp"),
+    imgSize: [1512, 982],
     url_website: "https://melodieyeremian.com/",
     images: [
       { key: 'services', src:require("@/assets/images/projects/gallery/melodie-prestations.jpg") },

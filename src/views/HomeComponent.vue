@@ -63,11 +63,11 @@
 							<a :href="demoPath" class="btn btn-ghost btn-sm">{{ $t('demo.cta') }}</a>
 						</div>
 					</div>
-					<router-link :to="{ name: 'ProjectDetailComponent', params: { id: featured.id } }" class="shot" tabindex="-1" aria-hidden="true"><img loading="lazy" :src="($i18n.locale === 'en' && featured.imgEn) || featured.img" alt=""></router-link>
+					<router-link :to="{ name: 'ProjectDetailComponent', params: { id: featured.id } }" class="shot" tabindex="-1" aria-hidden="true"><img loading="lazy" :src="($i18n.locale === 'en' && featured.imgEn) || featured.img" :width="featured.imgSize[0]" :height="featured.imgSize[1]" alt=""></router-link>
 				</article>
 				<div class="duo">
 					<router-link v-for="(project, i) in others" :key="project.id" :to="{ name: 'ProjectDetailComponent', params: { id: project.id } }" class="duo-item card" data-aos="zoom-in" :data-aos-delay="i * 120">
-						<div class="shot"><img loading="lazy" :src="project.img" alt=""></div>
+						<div class="shot"><img loading="lazy" :src="project.img" :width="project.imgSize[0]" :height="project.imgSize[1]" alt=""></div>
 						<span class="label">{{ $t(`projects.${project.id}.label`) }} · {{ $t(`projects.${project.id}.type`) }}</span>
 						<h3>{{ $t(`home.cards.${project.id}.title`) }}</h3>
 						<p class="role"><b>{{ $t('home.meta.role') }} :</b> {{ $t(`home.cards.${project.id}.role`) }}</p>
@@ -329,7 +329,8 @@ section { padding-top: 120px; position: relative; scroll-margin-top: 90px; }
 .sec-head > p { max-width: 420px; color: var(--muted); font-size: 18px; line-height: 1.55; font-weight: 500; }
 .card { position: relative; border-radius: 28px; background: var(--card); border: 1px solid var(--line); overflow: hidden; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
 .shot { display: block; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 30px 60px rgba(0, 0, 0, .45); }
-.shot img { display: block; width: 100%; }
+/* Images carry width/height so their space is reserved before they load: menu links then land on the right section */
+.shot img { display: block; width: 100%; height: auto; }
 .label { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
 .feat { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; padding: 48px; align-items: center; }
 .feat::before { content: ""; position: absolute; right: -120px; bottom: -160px; width: 620px; height: 520px; background: radial-gradient(closest-side, rgba(143, 123, 255, .45), rgba(166, 75, 235, .25) 50%, transparent); filter: blur(10px); }
@@ -345,7 +346,7 @@ section { padding-top: 120px; position: relative; scroll-margin-top: 90px; }
 .eyb img { width: 28px; height: 28px; object-fit: contain; flex: none; }
 .duo-item.card { display: flex; flex-direction: column; align-items: flex-start; padding: 30px 30px 34px; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
-.duo .shot { margin-bottom: 26px; transition: transform .3s ease; }
+.duo .shot { width: 100%; margin-bottom: 26px; transition: transform .3s ease; }
 .duo-item:hover .shot { transform: translateY(-4px); }
 .duo h3 { font-size: 28px; font-weight: 800; line-height: 1.15; margin: 16px 0 10px; }
 .duo p { color: var(--muted); font-size: 16px; line-height: 1.55; font-weight: 500; }
@@ -394,7 +395,7 @@ section { padding-top: 120px; position: relative; scroll-margin-top: 90px; }
 .quote .mark { font-size: 80px; line-height: .6; font-weight: 900; height: 34px; }
 .quote blockquote { font-size: 22px; line-height: 1.5; font-weight: 600; color: #EEEAF7; margin: 12px 0 0; }
 .who { margin-top: 28px; display: flex; align-items: center; gap: 14px; }
-.ini { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-weight: 900; font-size: 18px; background: linear-gradient(135deg, #34265A, #1A1430); border: 1px solid rgba(255, 255, 255, .14); }
+.ini { flex-shrink: 0; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-weight: 900; font-size: 18px; background: linear-gradient(135deg, #34265A, #1A1430); border: 1px solid rgba(255, 255, 255, .14); }
 .who b { display: block; font-size: 16px; }
 .who span span { font-size: 14px; color: var(--dim); font-weight: 600; }
 
