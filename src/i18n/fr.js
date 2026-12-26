@@ -56,7 +56,6 @@ export default {
     "seeProject": "Voir le projet →",
     "sophie": {
       "job": "Coach et thérapeute",
-      "quote": "Gilbert a conçu mon site et en a écrit les textes. Il a pris le temps de comprendre mes accompagnements et mes clients, souvent anxieux à l'idée de faire le premier pas. Le résultat est un site chaleureux et clair, qui me ressemble et qui permet de réserver une séance facilement.",
       "pullStart": "« Le résultat est un site chaleureux et clair, ",
       "pullEnd": "qui me ressemble",
       "pullAfter": " et qui permet de réserver une séance facilement. »"
@@ -156,7 +155,7 @@ export default {
         "challenge": "Trois offres, trois publics, et des visiteurs qui hésitent à la contacter. Ils devaient comprendre rapidement ce que fait Sophie, si c'est pour eux, comment ça se passe et combien ça coûte, sans se sentir poussés.",
         "decisions": "1. Un appel découverte gratuit de 30 minutes. Pour des visiteurs qui appréhendent le premier pas, un échange sans engagement est plus facile à franchir qu'une séance payante.\n2. Le forfait de 8 séances mis en avant. Il est signalé comme l'offre populaire et l'économie est affichée, pour guider vers l'accompagnement complet sans cacher la séance à l'unité.\n3. Une structure qui suit les questions du visiteur : qu'est-ce que c'est, est-ce pour moi, comment ça marche, combien ça coûte, qui est-elle. La FAQ et les gages de confiance (Sorbonne, Qualiopi) complètent le parcours.\n4. Des maquettes prêtes pour le développement. J'ai conçu le site dans Figma. Il a été développé avec WordPress et Symfony : je n'ai pas codé dessus, mais j'ai travaillé en lien direct avec le développeur.",
         "outcome": "Le site est en ligne et Sophie l'utilise pour présenter ses offres et prendre ses rendez-vous. Des clients l'ont contactée grâce au site. Comme elle le dit : « Le résultat est un site chaleureux et clair, qui me ressemble et qui permet de réserver une séance facilement. »",
-        "retro": "Je n'ai pas utilisé l'IA sur ce projet. Aujourd'hui, je referais tout avec Claude, de la conception jusqu'à la mise en ligne."
+        "retro": "Sophie avait ses textes : je les ai retravaillés avec l'aide de ChatGPT, seule IA utilisée sur ce projet. Aujourd'hui, je referais tout avec Claude, de la conception jusqu'à la mise en ligne."
       },
       "type": "Site vitrine · Réservation",
       "screens": {

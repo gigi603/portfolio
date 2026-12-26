@@ -56,7 +56,6 @@ export default {
     "seeProject": "See the project →",
     "sophie": {
       "job": "Coach and therapist",
-      "quote": "Gilbert designed my website and wrote its copy. He took the time to understand my work and my clients, who are often anxious about taking the first step. The result is a warm, clear site that feels like me and makes booking a session easy.",
       "pullStart": "“The result is a warm, clear site ",
       "pullEnd": "that feels like me",
       "pullAfter": " and makes booking a session easy.”"
@@ -156,7 +155,7 @@ export default {
         "challenge": "Three different offers, three different audiences, and visitors who hesitate to reach out. They needed to understand quickly what Sophie does, whether it's for them, how it works and what it costs, without feeling pushed.",
         "decisions": "1. A free 30-minute discovery call. For visitors who dread the first step, a no-commitment chat is easier to take than a paid session.\n2. The 8-session package up front. It is flagged as the popular offer with the saving shown, guiding people towards the full programme without hiding the single session.\n3. A structure that follows the visitor's questions: what is it, is it for me, how does it work, what does it cost, who is she. The FAQ and trust signals (Sorbonne, Qualiopi) round out the journey.\n4. Designs ready for development. I designed the site in Figma. It was built with WordPress and Symfony: I didn't code it, but I worked directly with the developer.",
         "outcome": "The site is live and Sophie uses it to present her offers and take bookings. Clients have contacted her thanks to the site. In her words: \"The result is a warm, clear site that feels like me and makes booking a session easy.\"",
-        "retro": "I didn't use AI on this project. Today I would redo it all with Claude, from design to launch."
+        "retro": "Sophie had her own copy: I reworked it with help from ChatGPT, the only AI used on this project. Today I would redo it all with Claude, from design to launch."
       },
       "type": "Showcase site · Booking",
       "screens": {
