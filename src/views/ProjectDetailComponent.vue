@@ -507,7 +507,8 @@ a.hero-shot img { height: auto; }
 .cs-disclaimer { margin: 18px auto 0; max-width: 760px; text-align: center; font-size: 13px; line-height: 1.55; color: var(--dim); }
 
 /* sections */
-.cs-sec { padding-top: 140px; scroll-margin-top: 60px; }
+/* Adds up with the global scroll-padding-top (90px, App.vue): sections stop 60px from the top */
+.cs-sec { padding-top: 140px; scroll-margin-top: -30px; }
 .num { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--sky); }
 .num em { font-style: normal; padding: 6px 10px; border-radius: 10px; background: rgba(110, 139, 255, .14); color: #B9CCFF; letter-spacing: .1em; }
 h2 { font-size: 42px; line-height: 1.12; font-weight: 800; margin-top: 18px; max-width: 860px; }
