@@ -148,13 +148,13 @@ export default {
       "tagline": "Un site créé de zéro, grâce auquel des clients contactent Sophie",
       "result": "Des clients contactent Sophie via le site",
       "client": "Sophie Pratt, coach et thérapeute, Paris",
-      "role": "UX/UI design dans Figma et rédaction des textes",
+      "role": "UX/UI design dans Figma",
       "tools": "Figma",
       "visit_label": "Voir spcoach.fr",
       "sections": {
         "context": "Sophie propose du coaching personnel, du coaching en entreprise et une thérapie de la phobie sociale, à Paris et en ligne. Elle n'avait pas encore de site internet. Beaucoup de ses futurs clients appréhendent le premier pas : le site devait d'abord inspirer confiance avant de vendre quoi que ce soit.",
         "challenge": "Trois offres, trois publics, et des visiteurs qui hésitent à la contacter. Ils devaient comprendre rapidement ce que fait Sophie, si c'est pour eux, comment ça se passe et combien ça coûte, sans se sentir poussés.",
-        "decisions": "1. Un appel découverte gratuit de 30 minutes. Pour des visiteurs qui appréhendent le premier pas, un échange sans engagement est plus facile à franchir qu'une séance payante.\n2. Le forfait de 8 séances mis en avant. Il est signalé comme l'offre populaire et l'économie est affichée, pour guider vers l'accompagnement complet sans cacher la séance à l'unité.\n3. Une structure qui suit les questions du visiteur : qu'est-ce que c'est, est-ce pour moi, comment ça marche, combien ça coûte, qui est-elle. J'ai écrit les textes en même temps que la structure, avec la participation de Sophie, et la FAQ et les gages de confiance (Sorbonne, Qualiopi) complètent le parcours.\n4. Des maquettes prêtes pour le développement. J'ai conçu le site dans Figma. Il a été développé avec WordPress et Symfony : je n'ai pas codé dessus, mais j'ai travaillé en lien direct avec le développeur.",
+        "decisions": "1. Un appel découverte gratuit de 30 minutes. Pour des visiteurs qui appréhendent le premier pas, un échange sans engagement est plus facile à franchir qu'une séance payante.\n2. Le forfait de 8 séances mis en avant. Il est signalé comme l'offre populaire et l'économie est affichée, pour guider vers l'accompagnement complet sans cacher la séance à l'unité.\n3. Une structure qui suit les questions du visiteur : qu'est-ce que c'est, est-ce pour moi, comment ça marche, combien ça coûte, qui est-elle. La FAQ et les gages de confiance (Sorbonne, Qualiopi) complètent le parcours.\n4. Des maquettes prêtes pour le développement. J'ai conçu le site dans Figma. Il a été développé avec WordPress et Symfony : je n'ai pas codé dessus, mais j'ai travaillé en lien direct avec le développeur.",
         "outcome": "Le site est en ligne et Sophie l'utilise pour présenter ses offres et prendre ses rendez-vous. Des clients l'ont contactée grâce au site. Comme elle le dit : « Le résultat est un site chaleureux et clair, qui me ressemble et qui permet de réserver une séance facilement. »",
         "retro": "Je n'ai pas utilisé l'IA sur ce projet. Aujourd'hui, je referais tout avec Claude, de la conception jusqu'à la mise en ligne."
       },
@@ -172,7 +172,7 @@ export default {
       },
       "skills": [
         "UX/UI design",
-        "Rédaction",
+        "Parcours utilisateur",
         "Figma"
       ],
       "cs": {
@@ -182,11 +182,11 @@ export default {
           "séance réservée",
           ""
         ],
-        "intro": "Le site de Sophie Pratt, coach et thérapeute à Paris. Elle n'avait pas encore de site : j'ai conçu l'expérience dans Figma et écrit les textes avec elle, pour des visiteurs qui appréhendent souvent le premier pas.",
+        "intro": "Le site de Sophie Pratt, coach et thérapeute à Paris. Elle n'avait pas encore de site : j'ai conçu l'expérience dans Figma, pour des visiteurs qui appréhendent souvent le premier pas.",
         "meta": {
-          "role": "UX/UI design dans Figma et rédaction des textes",
+          "role": "UX/UI design dans Figma",
           "client": "Sophie Pratt, coach et thérapeute, Paris",
-          "scope": "Design et textes · site développé par un développeur",
+          "scope": "Design · site développé par un développeur",
           "tools": "Figma",
           "type": "Site vitrine · Réservation",
           "result": "Des clients contactent Sophie via le site"
@@ -233,7 +233,7 @@ export default {
             },
             {
               "title": "Une structure qui suit les questions du visiteur",
-              "why": "J'ai écrit les textes en même temps que la structure, avec Sophie. La FAQ et les gages de confiance (Sorbonne, Qualiopi) complètent le parcours."
+              "why": "Chaque partie de la page répond à une question, dans l'ordre où le visiteur se la pose. La FAQ et les gages de confiance (Sorbonne, Qualiopi) complètent le parcours."
             },
             {
               "title": "Des maquettes prêtes pour le développement",
@@ -260,7 +260,7 @@ export default {
         },
         "how": {
           "label": "Comment j'ai travaillé",
-          "title": "Design et textes, pensés ensemble",
+          "title": "Des questions du visiteur aux maquettes",
           "steps": [
             {
               "title": "Comprendre",
@@ -271,8 +271,8 @@ export default {
               "text": "Un parcours qui suit les questions du visiteur, de la promesse jusqu'à la réservation."
             },
             {
-              "title": "Écrire",
-              "text": "Les textes en même temps que la structure, avec la participation de Sophie."
+              "title": "Concevoir",
+              "text": "Les écrans dans Figma, avec les tarifs clairs et l'appel découverte mis en avant."
             },
             {
               "title": "Transmettre",
@@ -298,8 +298,8 @@ export default {
               "Des clients l'ont contactée grâce au site."
             ],
             [
-              "Design + textes",
-              "Les deux conçus ensemble, du premier écran à la confirmation."
+              "Un design complet",
+              "Tout le parcours est conçu dans Figma, du premier écran à la confirmation."
             ]
           ]
         }
@@ -847,7 +847,7 @@ export default {
       },
       "1": {
         "title": "SPCoach : de la première visite à la séance réservée",
-        "role": "UX/UI design et textes",
+        "role": "UX/UI design",
         "result": "Le site présente ses offres et prend ses rendez-vous"
       },
       "2": {

@@ -148,13 +148,13 @@ export default {
       "tagline": "A site built from scratch that brings clients to Sophie",
       "result": "Clients now reach Sophie through the site",
       "client": "Sophie Pratt, coach and therapist, Paris",
-      "role": "UX/UI design in Figma and copywriting",
+      "role": "UX/UI design in Figma",
       "tools": "Figma",
       "visit_label": "Visit spcoach.fr",
       "sections": {
         "context": "Sophie offers personal coaching, business coaching and therapy for social anxiety, in Paris and online. She had no website yet. Many of her future clients are anxious about taking the first step, so the site had to feel safe before it could sell anything.",
         "challenge": "Three different offers, three different audiences, and visitors who hesitate to reach out. They needed to understand quickly what Sophie does, whether it's for them, how it works and what it costs, without feeling pushed.",
-        "decisions": "1. A free 30-minute discovery call. For visitors who dread the first step, a no-commitment chat is easier to take than a paid session.\n2. The 8-session package up front. It is flagged as the popular offer with the saving shown, guiding people towards the full programme without hiding the single session.\n3. A structure that follows the visitor's questions: what is it, is it for me, how does it work, what does it cost, who is she. I wrote the copy alongside the structure, with Sophie's input, and the FAQ and trust signals (Sorbonne, Qualiopi) round out the journey.\n4. Designs ready for development. I designed the site in Figma. It was built with WordPress and Symfony: I didn't code it, but I worked directly with the developer.",
+        "decisions": "1. A free 30-minute discovery call. For visitors who dread the first step, a no-commitment chat is easier to take than a paid session.\n2. The 8-session package up front. It is flagged as the popular offer with the saving shown, guiding people towards the full programme without hiding the single session.\n3. A structure that follows the visitor's questions: what is it, is it for me, how does it work, what does it cost, who is she. The FAQ and trust signals (Sorbonne, Qualiopi) round out the journey.\n4. Designs ready for development. I designed the site in Figma. It was built with WordPress and Symfony: I didn't code it, but I worked directly with the developer.",
         "outcome": "The site is live and Sophie uses it to present her offers and take bookings. Clients have contacted her thanks to the site. In her words: \"The result is a warm, clear site that feels like me and makes booking a session easy.\"",
         "retro": "I didn't use AI on this project. Today I would redo it all with Claude, from design to launch."
       },
@@ -172,7 +172,7 @@ export default {
       },
       "skills": [
         "UX/UI design",
-        "Copywriting",
+        "User journey",
         "Figma"
       ],
       "cs": {
@@ -182,11 +182,11 @@ export default {
           "booked session",
           ""
         ],
-        "intro": "The website of Sophie Pratt, a coach and therapist in Paris. She had no site yet: I designed the experience in Figma and wrote the copy with her, for visitors who are often anxious about taking the first step.",
+        "intro": "The website of Sophie Pratt, a coach and therapist in Paris. She had no site yet: I designed the experience in Figma, for visitors who are often anxious about taking the first step.",
         "meta": {
-          "role": "UX/UI design in Figma and copywriting",
+          "role": "UX/UI design in Figma",
           "client": "Sophie Pratt, coach and therapist, Paris",
-          "scope": "Design and copy · site built by a developer",
+          "scope": "Design · site built by a developer",
           "tools": "Figma",
           "type": "Showcase site · Booking",
           "result": "Clients now reach Sophie through the site"
@@ -233,7 +233,7 @@ export default {
             },
             {
               "title": "A structure that follows the visitor's questions",
-              "why": "I wrote the copy alongside the structure, with Sophie. The FAQ and trust signals (Sorbonne, Qualiopi) round out the journey."
+              "why": "Each part of the page answers one question, in the order visitors ask them. The FAQ and trust signals (Sorbonne, Qualiopi) round out the journey."
             },
             {
               "title": "Designs ready for development",
@@ -260,7 +260,7 @@ export default {
         },
         "how": {
           "label": "How I worked",
-          "title": "Design and copy, thought out together",
+          "title": "From the visitor's questions to the designs",
           "steps": [
             {
               "title": "Understand",
@@ -271,8 +271,8 @@ export default {
               "text": "A journey that follows the visitor's questions, from the promise to the booking."
             },
             {
-              "title": "Write",
-              "text": "The copy alongside the structure, with Sophie's input."
+              "title": "Design",
+              "text": "The screens in Figma, with clear pricing and the discovery call up front."
             },
             {
               "title": "Hand over",
@@ -298,8 +298,8 @@ export default {
               "Clients have contacted her thanks to the site."
             ],
             [
-              "Design + copy",
-              "Both designed together, from the first screen to the confirmation."
+              "A complete design",
+              "The whole journey is designed in Figma, from the first screen to the confirmation."
             ]
           ]
         }
@@ -847,7 +847,7 @@ export default {
       },
       "1": {
         "title": "SPCoach: from first visit to booked session",
-        "role": "UX/UI design and copy",
+        "role": "UX/UI design",
         "result": "The site presents her services and takes her bookings"
       },
       "2": {

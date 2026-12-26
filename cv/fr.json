@@ -24,7 +24,7 @@
     ],
     [
       "UX writing",
-      "Textes d'interface et de site, hiérarchie de l'information, ton de marque"
+      "Textes d'interface, hiérarchie de l'information, contenus de cours rédigés avec l'aide de Claude"
     ],
     [
       "Langages de programmation / outils de développement",
@@ -41,7 +41,7 @@
       "points": [
         "V1 avec le fondateur : design du quiz et de la fiche de cours, à partir de son identité visuelle. Produit mis en ligne.",
         "V2 personnelle : 64 écrans repris et 33 ajoutés dans Figma, design system de 20 composants, suivi de progression repensé et mini-quiz à la fin de chaque chapitre.",
-        "Démo codée en dirigeant Claude Code, à tester sur mon portfolio."
+        "Démo codée en dirigeant Claude Code, testée par plusieurs personnes : retours positifs (parcours, interface)."
       ]
     },
     {
@@ -55,8 +55,9 @@
           "kind": "bilan de compétences et thérapie · site vitrine et boutique",
           "points": [
             "Deux parcours distincts pour ne pas confondre bilan de compétences et thérapie, chacun avec sa page et sa réservation découverte.",
-            "Bouton « Prendre RDV » visible partout, page « Qui suis-je » pour créer la confiance, boutique en ligne.",
-            "Mise en place et déploiement du site sur WordPress : pages construites d'abord avec Elementor, puis migration sur Divi ; boutique avec WooCommerce."
+            "Site créé sur WordPress : pages avec Elementor, puis migration sur Divi ; boutique avec WooCommerce.",
+            "Agents Claude configurés pour la cliente : elle fait évoluer son site sans passer par WordPress.",
+            "Résultat : des clientes l'ont contactée après avoir découvert son site."
           ]
         },
         {
@@ -64,8 +65,9 @@
           "kind": "coach et thérapeute à Paris · site vitrine et réservation",
           "points": [
             "Structure en page unique qui répond aux questions du visiteur dans l'ordre : qu'est-ce que c'est, est-ce pour moi, comment ça marche, combien ça coûte.",
-            "Freins à la prise de contact levés : tarifs clairs avec forfait mis en avant, appel découverte gratuit, FAQ et gages de confiance.",
-            "Rédaction de tous les textes dans la voix de la cliente. Site développé avec WordPress et Symfony : je n'ai pas codé dessus, mais j'ai travaillé en lien direct avec le développeur. Site en ligne, utilisé pour présenter ses offres et prendre ses rendez-vous."
+            "Prise de contact facilitée : tarifs clairs, forfait mis en avant, appel découverte gratuit, FAQ.",
+            "Travail en lien direct avec le développeur du site (WordPress et Symfony).",
+            "Résultat : des clients ont contacté la coach grâce à son site."
           ]
         }
       ]
@@ -81,15 +83,15 @@
     ],
     [
       "Développeur full-stack",
-      "Bimédiatv",
+      "Bimédiatv (alternance)",
       "diffusion de publicités en points de vente",
       "Laravel, Vue.js",
       "2019 – 2020"
     ],
     [
       "Développeur full-stack",
-      "Simulauto",
-      "app de réservation de leçons de conduite",
+      "Simulauto (alternance)",
+      "réservation de leçons de conduite",
       "Laravel, Blade (front)",
       "2017 – 2018"
     ],
@@ -109,12 +111,12 @@
     ],
     [
       "Architecte Web",
-      ", RNCP niveau 7 (Bac+5) · F2i",
+      ", formation suivie · F2i",
       "2019 – 2020"
     ],
     [
       "Chef de projet digital",
-      ", option développeur, RNCP niveau 6 (Bac+3) · F2i",
+      ", option développeur, formation suivie · F2i",
       "2017 – 2018"
     ],
     [

@@ -24,7 +24,7 @@
     ],
     [
       "UX writing",
-      "Interface and website copy, information hierarchy, brand voice"
+      "Interface copy, information hierarchy, course content written with Claude's help"
     ],
     [
       "Programming languages / development tools",
@@ -41,7 +41,7 @@
       "points": [
         "V1 with the founder: designed the quiz and the course page, building on his visual identity. The product went live.",
         "Personal V2: 64 screens reworked and 33 added in Figma, a 20-component design system, a redesigned progress tracker and a mini-quiz at the end of each chapter.",
-        "Coded demo, built by directing Claude Code, available to try on my portfolio."
+        "Coded demo, built by directing Claude Code, tried by several people: positive feedback (journey, interface)."
       ]
     },
     {
@@ -55,8 +55,9 @@
           "kind": "career assessment and therapy · website and online shop",
           "points": [
             "Two distinct journeys so visitors don't confuse career assessment with therapy, each with its own page and discovery-call booking.",
-            "\"Book a call\" button visible everywhere, personal \"About me\" page to build trust, and an online shop.",
-            "Set up and deployed the site on WordPress: pages first built with Elementor, then migrated to Divi; shop with WooCommerce."
+            "Site built on WordPress: pages made with Elementor, then migrated to Divi; shop with WooCommerce.",
+            "Claude agents set up for the client: she updates her site without going through WordPress.",
+            "Result: clients contacted her after discovering her site."
           ]
         },
         {
@@ -64,8 +65,9 @@
           "kind": "coach and therapist in Paris · website and booking",
           "points": [
             "One-page structure that answers the visitor's questions in order: what is it, is it for me, how does it work, how much does it cost.",
-            "Removed barriers to first contact: clear pricing with a featured package, free discovery call, FAQ and trust signals.",
-            "Wrote all the copy in the client's voice. Site built with WordPress and Symfony: I didn't code it, but I worked directly with the developer. The site is live and used to present her services and take bookings."
+            "Easier first contact: clear pricing, a featured package, a free discovery call and an FAQ.",
+            "Worked directly with the site's developer (WordPress and Symfony).",
+            "Result: clients contacted her thanks to the site."
           ]
         }
       ]
@@ -81,14 +83,14 @@
     ],
     [
       "Full-stack developer",
-      "Bimédiatv",
+      "Bimédiatv (work-study)",
       "in-store advertising display",
       "Laravel, Vue.js",
       "2019 – 2020"
     ],
     [
       "Full-stack developer",
-      "Simulauto",
+      "Simulauto (work-study)",
       "driving lesson booking app",
       "Laravel, Blade (front end)",
       "2017 – 2018"
@@ -109,12 +111,12 @@
     ],
     [
       "Web Architect",
-      ", RNCP level 7 (Master's level) · F2i",
+      ", course attended · F2i",
       "2019 – 2020"
     ],
     [
       "Digital Project Manager",
-      ", developer track, RNCP level 6 (Bachelor's level) · F2i",
+      ", developer track, course attended · F2i",
       "2017 – 2018"
     ],
     [

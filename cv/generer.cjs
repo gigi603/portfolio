@@ -31,6 +31,9 @@ function page(lang, t) {
     const p = await browser.newPage()
     await p.goto(`file://${tmp}`)
     await p.evaluate(() => document.fonts.ready)
+    // Le CV doit tenir sur une page A4 : sinon, on s'arrête au lieu de publier un CV coupé
+    const reste = await p.evaluate(() => document.body.getBoundingClientRect().height - Math.max(...[...document.body.children].map(e => e.getBoundingClientRect().bottom)))
+    if (reste < 24) throw new Error(`${lang} : le texte est trop long pour une page (marge du bas : ${Math.round(reste)} px)`)
     await p.pdf({ path: path.join(out, files[lang]), preferCSSPageSize: true, printBackground: true, tagged: true })
     fs.unlinkSync(tmp)
   }
