@@ -668,7 +668,7 @@ figcaption strong { color: var(--muted); }
   .tldr div:first-child { border-top: 0; }
   .cs { padding: 0 20px; }
   .cs-top { padding-top: 24px; }
-  h1 { font-size: 38px; }
+  h1 { font-size: min(38px, 9.75vw); overflow-wrap: break-word; }
   .cs-intro { font-size: 17px; }
   .cs-meta { grid-template-columns: 1fr 1fr; }
   .cs-meta div, .cs-meta div:nth-child(3n), .cs-meta div:nth-child(n+4) { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px; }
@@ -705,6 +705,11 @@ figcaption strong { color: var(--muted); }
   .zoom-hint { display: block; margin-top: 10px; font-size: 13px; color: var(--dim); font-weight: 600; }
   .retro p { font-size: 17px; }
   .next { margin-top: 90px; }
+}
+/* Very small phones: long words must not run past the edge */
+@media (max-width: 360px) {
+  h1 { font-size: 30px; }
+  .c4 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ba img, .gal-shot img { transition: none; }

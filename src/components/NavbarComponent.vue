@@ -148,7 +148,13 @@ export default {
       this.$nextTick(() => this.$refs.menuButton && this.$refs.menuButton.focus())
     },
     onSheetClick(event) {
-      if (event.target.closest('a')) this.closeMenu()
+      const link = event.target.closest('a')
+      if (!link) return
+      // A section link moves focus to its section (see the router). The CV, or the logo on the home page,
+      // stays on the same page: focus goes back to the menu button.
+      const staysHere = link.hasAttribute('download') || (link.classList.contains('lockup') && this.$route.path === '/')
+      if (staysHere) this.dismissMenu()
+      else this.closeMenu()
     },
     onSheetKeydown(event) {
       if (event.key === 'Escape') {
@@ -296,14 +302,18 @@ export default {
     inset: 0;
     z-index: 70;
     background: #0d0b17;
-    padding: calc(20px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px));
+    /* Short screens (phone held sideways): the menu scrolls, its top bar stays in view */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 calc(24px + env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px));
     display: flex;
     flex-direction: column;
     font-family: Urbanist, system-ui, sans-serif;
   }
-  .sheet-top { display: flex; align-items: center; justify-content: space-between; }
+  .sheet > * { flex-shrink: 0; }
+  .sheet-top { position: sticky; top: 0; z-index: 1; padding: calc(20px + env(safe-area-inset-top, 0px)) 0 10px; background: #0d0b17; display: flex; align-items: center; justify-content: space-between; }
   .close { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.14); }
-  .sheet-links { list-style: none; margin: 48px 0 0; padding: 0; }
+  .sheet-links { list-style: none; margin: 38px 0 0; padding: 0; }
   .sheet-links a {
     display: flex;
     justify-content: space-between;
@@ -354,5 +364,12 @@ export default {
       padding: 0;
     }
     .menu i { width: 16px; height: 8px; border-top: 2px solid #fff; border-bottom: 2px solid #fff; }
+  }
+  @media (max-height: 640px) {
+    .sheet { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+    .sheet-top { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+    .sheet-links { margin-top: 6px; }
+    .sheet-links a { padding: 11px 0; font-size: 21px; }
+    .sheet-lang { margin-top: 18px; }
   }
 </style>
