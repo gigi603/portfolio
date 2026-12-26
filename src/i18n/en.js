@@ -148,7 +148,7 @@ export default {
       "result": "Clients now reach Sophie through the site",
       "client": "Sophie Pratt, coach and therapist, Paris",
       "role": "UX/UI design in Figma",
-      "tools": "Figma",
+      "tools": "Figma, ChatGPT (copy)",
       "visit_label": "Visit spcoach.fr",
       "sections": {
         "context": "Sophie offers personal coaching, business coaching and therapy for social anxiety, in Paris and online. She had no website yet. Many of her future clients are anxious about taking the first step, so the site had to feel safe before it could sell anything.",
@@ -186,7 +186,7 @@ export default {
           "role": "UX/UI design in Figma",
           "client": "Sophie Pratt, coach and therapist, Paris",
           "scope": "Design · site built by a developer",
-          "tools": "Figma",
+          "tools": "Figma, ChatGPT (copy)",
           "type": "Showcase site · Booking",
           "result": "Clients now reach Sophie through the site"
         },

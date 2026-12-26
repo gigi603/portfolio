@@ -83,7 +83,9 @@ export default {
     $route: {
       immediate: true,
       handler(to, from) {
-        this.closeMenu()
+        // Logo tapped while on a section of the home page (/#about to /): same page, so back to the menu button
+        if (this.showMenu && from && to.path === from.path && !to.hash) this.dismissMenu()
+        else this.closeMenu()
         // A hash change on the same page doesn't need a new observer
         if (from && to.path === from.path) return
         this.$nextTick(this.setupScrollSpy)
@@ -305,6 +307,8 @@ export default {
     /* Short screens (phone held sideways): the menu scrolls, its top bar stays in view */
     overflow-y: auto;
     overscroll-behavior: contain;
+    /* Keyboard focus never hides under the sticky top bar */
+    scroll-padding: calc(78px + env(safe-area-inset-top, 0px)) 0 12px;
     padding: 0 calc(24px + env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px));
     display: flex;
     flex-direction: column;

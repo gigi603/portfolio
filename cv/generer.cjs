@@ -15,7 +15,7 @@ function page(lang, t) {
 <header><div><h1>Gilbert Trinidad</h1><p class="role">Product Designer / Builder</p></div>
 <div class="contact"><p>${t.city}</p><p><a href="mailto:gilbert.trinidad.pro@gmail.com">gilbert.trinidad.pro@gmail.com</a> · ${t.phone}</p><p><a href="https://gilbert-trinidad.com"><b>${t.portfolio}</b></a></p></div></header>
 <p class="intro"><b>${t.introLead}</b> ${t.intro}</p>
-<h2>${t.h.skills}</h2><div class="skills">${t.skills.map(([a, b]) => `<div><h3>${a}</h3>${b}</div>`).join('')}</div>
+<h2>${t.h.skills}</h2><div class="skills">${t.skills.map(([a, b]) => `<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>
 <h2>${t.h.exp}</h2><section>${t.jobs.map(job).join('')}</section>
 <h2>${t.h.dev}</h2><ul class="dev">${t.dev.map(d => `<li><b>${d[0]}</b><span>· ${d[1]}</span><i>· ${d[2]}</i><em>${d[3]}</em><span class="date">${d[4]}</span></li>`).join('')}</ul>
 <div class="cols"><div><h2>${t.h.edu}</h2><ul class="edu">${t.edu.map(e => `<li><span><b>${e[0]}</b>${e[1]}</span><span class="date">${e[2]}</span></li>`).join('')}</ul></div>
