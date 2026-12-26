@@ -280,7 +280,7 @@ export default {
 .ctas-left { justify-content: flex-start; margin-top: 28px; }
 
 /* hero */
-.hero { position: relative; padding-bottom: 60px; }
+.hero { position: relative; padding-bottom: 20px; }
 /* The glow runs past the hero and fades out, so the transition into the projects has no edge */
 .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% + 320px); pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
@@ -324,8 +324,8 @@ h1 small { display: block; font-size: 19px; font-weight: 600; color: var(--muted
 .proof span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--muted); font-weight: 500; }
 
 /* sections */
-section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
-.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 70px; }
+section { padding-top: 120px; position: relative; scroll-margin-top: 90px; }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 48px; }
 .sec-head > p { max-width: 420px; color: var(--muted); font-size: 18px; line-height: 1.55; font-weight: 500; }
 .card { position: relative; border-radius: 28px; background: var(--card); border: 1px solid var(--line); overflow: hidden; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
 .shot { display: block; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 30px 60px rgba(0, 0, 0, .45); }
@@ -399,7 +399,7 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 .who span span { font-size: 14px; color: var(--dim); font-weight: 600; }
 
 /* wave + moonwalk */
-.wave { position: relative; height: 150px; margin-top: 150px; }
+.wave { position: relative; height: 150px; margin-top: 95px; }
 .wave svg { position: absolute; left: 0; right: 0; bottom: 20px; width: 100%; height: 40px; }
 .wave .mw { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); display: flex; align-items: flex-end; }
 .wave .mw img { height: 110px; margin-left: -22px; }
@@ -449,7 +449,7 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 /* mobile */
 @media (max-width: 860px) {
 	.wrap { padding: 0 20px; }
-	.hero { padding-bottom: 40px; }
+	.hero { padding-bottom: 10px; }
 	.hero-c { padding-top: 92px; text-align: center; }
 	.split { grid-template-columns: minmax(0, 1fr); gap: 34px; }
 	h1 { font-size: 36px; margin-top: 16px; }
@@ -479,9 +479,9 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 	.demo-ctas { margin-top: 14px; }
 	.hero .ctas .btn, .demo-ctas .btn { flex: 1 0 auto; font-size: 12px; padding: 15px 12px; letter-spacing: .03em; }
 	.btn-big { font-size: 15px; padding: 18px; }
-	section { padding-top: 110px; }
+	section { padding-top: 80px; }
 	.kicker { font-size: 22px; letter-spacing: .14em; }
-	.sec-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 40px; }
+	.sec-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 32px; }
 	.sec-head > p { font-size: 16px; }
 	.feat { grid-template-columns: 1fr; padding: 22px; gap: 26px; }
 	.feat .shot { order: -1; }
@@ -501,7 +501,7 @@ section { padding-top: 190px; position: relative; scroll-margin-top: 90px; }
 	.quote { padding: 28px; }
 	.duo-item.card { padding: 22px; }
 	.quote blockquote { font-size: 19px; }
-	.wave { margin-top: 100px; height: 120px; }
+	.wave { margin-top: 70px; height: 120px; }
 	.wave .mw img { height: 80px; margin-left: -16px; }
 	.about { gap: 70px; }
 	.portrait { width: 260px; height: 340px; margin-top: 40px; }
