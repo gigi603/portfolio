@@ -35,7 +35,7 @@
               <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ heroUrl }}</span></div>
               <a v-if="project.demo" :href="project.demo.path" class="hero-shot"><img :src="demoShot" :alt="$t('home.demoAlt')" width="1600" height="1000"></a>
               <button v-else type="button" class="hero-shot" :aria-label="$t('gallery.open', { title: screenTitle(project.images[0]) })" @click="showImg(0)">
-                <img :src="project.images[0].src" :alt="screenTitle(project.images[0])">
+                <img :src="project.images[0].src" :alt="screenTitle(project.images[0])" v-bind="sizeAttrs(project.images[0].size)">
               </button>
             </div>
             <div class="cs-cta">
@@ -129,7 +129,7 @@
           <figure v-if="thirdImage" class="big" data-aos="zoom-in">
             <button type="button" class="browser zoomable" :aria-label="`${$t('gallery.open', { title: screenTitle(thirdImage) })}, ${domain(project.url_website)}`" @click="showImg(project.images.indexOf(thirdImage))">
               <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ domain(project.url_website) }}</span></span>
-              <img :src="thirdImage.src" :alt="screenTitle(thirdImage)" loading="lazy">
+              <img :src="thirdImage.src" :alt="screenTitle(thirdImage)" v-bind="sizeAttrs(thirdImage.size)" loading="lazy">
             </button>
             <figcaption>{{ c('third.caption') }}</figcaption>
           </figure>
@@ -137,8 +137,8 @@
           <template v-if="project.evolution">
             <figure v-for="pair in project.evolution.pairs" :key="pair.key" class="ba-fig" data-aos="zoom-in">
               <div class="ba">
-                <button type="button" class="side v1" :aria-label="$t('gallery.open', { title: evoTitle(pair.key, 'before') })" @click="showEvo(pair.key, 'before')"><b>{{ $t('case.evoBefore') }}</b><picture><source v-if="pair.zoomBefore" media="(max-width: 700px)" :srcset="pair.zoomBefore"><img :src="pair.before" :alt="evoTitle(pair.key, 'before')" loading="lazy"></picture></button>
-                <button type="button" class="side v2" :aria-label="$t('gallery.open', { title: evoTitle(pair.key, 'after') })" @click="showEvo(pair.key, 'after')"><b>{{ $t('case.evoAfter') }}</b><picture><source v-if="pair.zoomAfter" media="(max-width: 700px)" :srcset="pair.zoomAfter"><img :src="pair.after" :alt="evoTitle(pair.key, 'after')" loading="lazy"></picture></button>
+                <button type="button" class="side v1" :aria-label="$t('gallery.open', { title: evoTitle(pair.key, 'before') })" @click="showEvo(pair.key, 'before')"><b>{{ $t('case.evoBefore') }}</b><picture><source v-if="pair.zoomBefore" media="(max-width: 700px)" :srcset="pair.zoomBefore"><img :src="pair.before" :alt="evoTitle(pair.key, 'before')" width="1440" height="956" :style="zoomStyle(pair.zoomSizeBefore)" loading="lazy"></picture></button>
+                <button type="button" class="side v2" :aria-label="$t('gallery.open', { title: evoTitle(pair.key, 'after') })" @click="showEvo(pair.key, 'after')"><b>{{ $t('case.evoAfter') }}</b><picture><source v-if="pair.zoomAfter" media="(max-width: 700px)" :srcset="pair.zoomAfter"><img :src="pair.after" :alt="evoTitle(pair.key, 'after')" width="1440" height="956" :style="zoomStyle(pair.zoomSizeAfter)" loading="lazy"></picture></button>
               </div>
               <p v-if="pair.zoomAfter" class="zoom-hint">{{ $t('cs.zoomHint') }}</p>
               <figcaption><strong>{{ $t(`projects.${project.id}.evolution.${pair.key}.title`) }}.</strong> {{ $t(`projects.${project.id}.evolution.${pair.key}.caption`) }}</figcaption>
@@ -155,7 +155,7 @@
           <div class="gal">
             <figure v-for="(img, i) in project.images" :key="img.key" data-aos="zoom-in" :data-aos-delay="(i % 3) * 100">
               <button type="button" class="gal-shot" :aria-label="$t('gallery.open', { title: screenTitle(img) })" @click="showImg(i)">
-                <picture><source v-if="img.zoom" media="(max-width: 700px)" :srcset="imgFile(img, 'zoom')"><img :src="imgFile(img)" :alt="screenTitle(img)" :class="{ zoomed: img.zoom }" loading="lazy"></picture>
+                <picture><source v-if="img.zoom" media="(max-width: 700px)" :srcset="imgFile(img, 'zoom')"><img :src="imgFile(img)" :alt="screenTitle(img)" :class="{ zoomed: img.zoom }" :style="zoomStyle(imgFile(img, 'zoomSize'))" loading="lazy"></picture>
               </button>
               <figcaption><strong>{{ screenTitle(img) }}</strong><template v-if="$te(`projects.${project.id}.screens.${img.key}.caption`, 'en')"> · {{ $t(`projects.${project.id}.screens.${img.key}.caption`) }}</template></figcaption>
             </figure>
@@ -365,6 +365,14 @@ export default {
     imgFile(img, kind = 'src') {
       return (this.$i18n.locale === 'en' && img[`${kind}En`]) || img[kind]
     },
+    // Reserve the space of an image before it loads
+    sizeAttrs(size) {
+      return size ? { width: size[0], height: size[1] } : {}
+    },
+    // Same for the crops shown on phones, whose proportions differ from the full screen (used in the CSS below)
+    zoomStyle(size) {
+      return size ? { '--zoom-w': `${size[0]}px`, '--zoom-ratio': size[0] / size[1] } : null
+    },
     screenTitle(img) {
       return this.$t(`projects.${this.project.id}.screens.${img.key}.title`)
     },
@@ -501,6 +509,7 @@ h1 { position: relative; font-size: 62px; line-height: 1.05; font-weight: 800; m
 .bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
 .bar span { margin-left: 14px; font-size: 12px; font-weight: 600; color: var(--dim); background: rgba(0, 0, 0, .25); padding: 4px 14px; border-radius: 8px; }
 .browser img, .hero-shot { display: block; width: 100%; }
+.browser img { height: auto; }
 a.hero-shot img { height: auto; }
 .cs-cta { position: relative; z-index: 2; width: max-content; max-width: 100%; margin: -30px auto 0; display: flex; gap: 14px; align-items: center; padding: 10px 10px 10px 24px; border-radius: 999px; background: rgba(13, 11, 23, .9); border: 1px solid rgba(181, 110, 240, .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 20px 50px rgba(0, 0, 0, .5); font-size: 15px; font-weight: 600; color: var(--muted); }
 .cs-cta b { color: #fff; }
@@ -583,7 +592,7 @@ figcaption strong { color: var(--muted); }
 .ba .side b { display: inline-block; margin-bottom: 12px; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
 .ba .v1 b { background: rgba(255, 255, 255, .08); color: var(--muted); }
 .ba .v2 b { background: linear-gradient(90deg, rgba(149, 53, 215, .5), rgba(110, 139, 255, .5)); color: #fff; }
-.ba img { display: block; width: 100%; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .1); transition: transform .3s ease; }
+.ba img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .1); transition: transform .3s ease; }
 .ba .v2 img { box-shadow: 0 0 60px rgba(149, 53, 215, .35); }
 .ba .side:hover img { transform: translateY(-3px); }
 
@@ -691,8 +700,8 @@ figcaption strong { color: var(--muted); }
   .cs-meta.m3 { grid-template-columns: 1fr; }
   .cs-meta.m3 div { border-right: none; border-bottom: 1px solid var(--line); }
   .cs-meta.m3 div:last-child { border-bottom: none; }
-  .gal-shot img.zoomed { aspect-ratio: auto; }
-  .ba picture img { width: auto; max-width: 100%; max-height: 460px; margin: 0 auto; }
+  .gal-shot img.zoomed { aspect-ratio: var(--zoom-ratio); }
+  .ba picture img { width: min(100%, var(--zoom-w), calc(460px * var(--zoom-ratio))); aspect-ratio: var(--zoom-ratio); margin: 0 auto; }
   .zoom-hint { display: block; margin-top: 10px; font-size: 13px; color: var(--dim); font-weight: 600; }
   .retro p { font-size: 17px; }
   .next { margin-top: 90px; }

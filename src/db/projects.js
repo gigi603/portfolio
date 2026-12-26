@@ -12,6 +12,7 @@ const projects = [
       path: '/demo/unfate/',
     },
     // V1 (with the founder) next to V2 (rebuilt with Claude in Figma), shown inside the "evolution" section.
+    // Sizes reserve the space of lazy images, so links to a section land in the right place.
     // zoomBefore/zoomAfter: crops of the area that changed, shown instead of the full screen on phones.
     evolution: {
       pairs: [
@@ -21,6 +22,8 @@ const projects = [
           after: require("@/assets/images/projects/unfate/v2-lecon.webp"),
           zoomBefore: require("@/assets/images/projects/unfate/zoom-v1-lecon.webp"),
           zoomAfter: require("@/assets/images/projects/unfate/zoom-v2-lecon.webp"),
+          zoomSizeBefore: [280, 370],
+          zoomSizeAfter: [260, 540],
         },
         {
           key: 'quiz',
@@ -28,6 +31,8 @@ const projects = [
           after: require("@/assets/images/projects/unfate/v2-quiz.webp"),
           zoomBefore: require("@/assets/images/projects/unfate/zoom-v1-quiz.webp"),
           zoomAfter: require("@/assets/images/projects/unfate/zoom-v2-quiz.webp"),
+          zoomSizeBefore: [800, 700],
+          zoomSizeAfter: [842, 490],
         },
         {
           key: 'certificate',
@@ -35,6 +40,8 @@ const projects = [
           after: require("@/assets/images/projects/unfate/v2-certificat.webp"),
           zoomBefore: require("@/assets/images/projects/unfate/zoom-v1-certificat.webp"),
           zoomAfter: require("@/assets/images/projects/unfate/zoom-v2-certificat.webp"),
+          zoomSizeBefore: [800, 761],
+          zoomSizeAfter: [850, 365],
         },
       ],
       extras: [
@@ -53,6 +60,8 @@ const projects = [
         srcEn: require("@/assets/images/projects/unfate/gallery/lecon-en.webp"),
         zoom: require("@/assets/images/projects/unfate/gallery/zoom-lecon.webp"),
         zoomEn: require("@/assets/images/projects/unfate/gallery/zoom-lecon-en.webp"),
+        zoomSize: [768, 630],
+        zoomSizeEn: [768, 630],
       },
       {
         key: 'miniQuiz',
@@ -60,6 +69,8 @@ const projects = [
         srcEn: require("@/assets/images/projects/unfate/gallery/mini-quiz-en.webp"),
         zoom: require("@/assets/images/projects/unfate/gallery/zoom-mini-quiz.webp"),
         zoomEn: require("@/assets/images/projects/unfate/gallery/zoom-mini-quiz-en.webp"),
+        zoomSize: [768, 986],
+        zoomSizeEn: [768, 956],
       },
       {
         key: 'chapterDone',
@@ -67,6 +78,8 @@ const projects = [
         srcEn: require("@/assets/images/projects/unfate/gallery/chapitre-termine-en.webp"),
         zoom: require("@/assets/images/projects/unfate/gallery/zoom-chapitre-termine.webp"),
         zoomEn: require("@/assets/images/projects/unfate/gallery/zoom-chapitre-termine-en.webp"),
+        zoomSize: [768, 588],
+        zoomSizeEn: [768, 549],
       },
     ],
   },
@@ -78,8 +91,8 @@ const projects = [
     imgSize: [1454, 909],
     url_website: "http://spcoach.fr/",
     images: [
-      { key: 'intro', src:require("@/assets/images/projects/gallery/spcoach-intro.webp") },
-      { key: 'pricing', src:require("@/assets/images/projects/gallery/spcoach-tarifs.jpg") },
+      { key: 'intro', src:require("@/assets/images/projects/gallery/spcoach-intro.webp"), size: [1439, 929] },
+      { key: 'pricing', src:require("@/assets/images/projects/gallery/spcoach-tarifs.jpg"), size: [1440, 867] },
       { key: 'confirmation', src:require("@/assets/images/projects/SPCoach/page-de-confirmation-min.png") },
     ],
   },
@@ -91,8 +104,8 @@ const projects = [
     imgSize: [1512, 982],
     url_website: "https://melodieyeremian.com/",
     images: [
-      { key: 'services', src:require("@/assets/images/projects/gallery/melodie-prestations.jpg") },
-      { key: 'pricing', src:require("@/assets/images/projects/gallery/melodie-tarifs.webp") },
+      { key: 'services', src:require("@/assets/images/projects/gallery/melodie-prestations.jpg"), size: [1600, 783] },
+      { key: 'pricing', src:require("@/assets/images/projects/gallery/melodie-tarifs.webp"), size: [1600, 783] },
       { key: 'shop', src:require("@/assets/images/projects/gallery/melodie-boutique.webp") },
     ],
   }

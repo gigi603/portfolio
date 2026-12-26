@@ -45,6 +45,10 @@ const routes = [
   }
 ]
 
+function reduceMotion() {
+  return Boolean(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
 // Keyboard and screen reader users continue from the section they picked, not from the top of the page
 function focusSection(hash) {
   const section = document.getElementById(hash.slice(1))
@@ -64,7 +68,7 @@ const router = new VueRouter({
       return new Promise(resolve => {
         setTimeout(() => {
           focusSection(to.hash)
-          resolve({ selector: to.hash, offset: { x: 0, y: 96 }, behavior: 'smooth' })
+          resolve({ selector: to.hash, offset: { x: 0, y: 96 }, behavior: reduceMotion() ? 'auto' : 'smooth' })
         }, 100)
       })
     }

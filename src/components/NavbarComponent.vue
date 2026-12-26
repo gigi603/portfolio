@@ -19,7 +19,7 @@
         <router-link :to="{ path: '/', hash: '#contact' }" custom v-slot="{ href, navigate }"><a :href="href" class="link" :class="{ active: activeSection === 'contact' }" :data-text="$t('nav.contactShort')" :aria-current="activeSection === 'contact' ? 'location' : null" @click="navigate">{{ $t('nav.contactShort') }}</a></router-link>
         <LanguageSwitcher class="lg"/>
       </div>
-      <button type="button" class="menu" aria-haspopup="dialog" :aria-expanded="showMenu ? 'true' : 'false'" :aria-label="$t('nav.menu')" @click="openMenu"><i aria-hidden="true"></i></button>
+      <button type="button" ref="menuButton" class="menu" aria-haspopup="dialog" :aria-expanded="showMenu ? 'true' : 'false'" :aria-label="$t('nav.menu')" @click="openMenu"><i aria-hidden="true"></i></button>
     </nav>
 
     <!-- Mobile full-screen menu. Clicks on any link inside close it. -->
@@ -29,7 +29,7 @@
           <img src="@/assets/icons/logo-gilbert.svg" alt="" width="32" height="32">
           <span><b>Gilbert Trinidad</b><small>Product Designer</small></span>
         </router-link>
-        <button type="button" ref="closeButton" class="close" :aria-label="$t('nav.closeMenu')" @click="closeMenu">
+        <button type="button" ref="closeButton" class="close" :aria-label="$t('nav.closeMenu')" @click="dismissMenu">
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </div>
@@ -142,12 +142,17 @@ export default {
       this.showMenu = false
       document.body.style.overflow = ''
     },
+    // Closed without picking a link: focus goes back to the button that opened the menu
+    dismissMenu() {
+      this.closeMenu()
+      this.$nextTick(() => this.$refs.menuButton && this.$refs.menuButton.focus())
+    },
     onSheetClick(event) {
       if (event.target.closest('a')) this.closeMenu()
     },
     onSheetKeydown(event) {
       if (event.key === 'Escape') {
-        this.closeMenu()
+        this.dismissMenu()
         return
       }
       if (event.key !== 'Tab') return
