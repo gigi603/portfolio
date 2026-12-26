@@ -10,11 +10,13 @@
       "Bash(git log *)",
       "Bash(git push origin local)",
       "Bash(git push origin cloud-work)",
-      "Bash(bash scripts/synchro.sh *)"
-    ],
-    "ask": [
-      "Bash(git push *)",
-      "Bash(git merge *)"
+      "Bash(bash scripts/synchro.sh *)",
+      "Bash(git push origin dev)",
+      "Bash(git push origin dev:local dev:cloud-work)",
+      "Bash(git merge --ff-only *)",
+      "Bash(git merge --no-edit *)",
+      "Bash(ACCORD_GILBERT=1 git merge --ff-only dev)",
+      "Bash(ACCORD_GILBERT=1 git push origin main)"
     ],
     "deny": [
       "Bash(git push --force *)",
