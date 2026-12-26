@@ -881,7 +881,7 @@ export default {
     "agentsMe": "Je valide",
     "danceEyebrow": "Hors écran",
     "lookLabel": "Ce que je cherche",
-    "lookText": "Un CDI de Product Designer / Builder à Paris, dans une équipe produit qui conçoit et livre vite.",
+    "lookText": "Un CDI de Product Designer / Builder à Paris, dans une équipe qui part des besoins des utilisateurs, soigne les détails et utilise l'IA de la recherche à la mise en ligne.",
     "toolsLabel": "Mes outils",
     "tools": [
       "Figma",

@@ -881,7 +881,7 @@ export default {
     "agentsMe": "I approve",
     "danceEyebrow": "Off screen",
     "lookLabel": "What I'm looking for",
-    "lookText": "A permanent Product Designer / Builder role in Paris, in a product team that designs and ships fast.",
+    "lookText": "A permanent Product Designer / Builder role in Paris, in a team that starts from user needs, cares about the details and uses AI from research to launch.",
     "toolsLabel": "My tools",
     "tools": [
       "Figma",
