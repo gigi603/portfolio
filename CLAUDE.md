@@ -63,4 +63,10 @@ Depuis le 20/11/2026, l'accueil, la navigation et le contact sont en thème somb
 - `/publier-dev` : « publie sur dev », réunit `local` et `cloud-work` dans `dev`.
 - `/publier` : mise en ligne sur `main`, seulement sur demande de Gilbert.
 
+## Agents pour les réseaux sociaux (`.claude/agents/`)
+
+- `community-manager` : accroche, format, description et rythme des posts (Instagram gilbert.build, LinkedIn).
+- `product-designer` : exactitude des conseils et utilité pour un débutant.
+- Pour chaque post : les deux relisent séparément, reçoivent l'avis de l'autre, se mettent d'accord, puis valident les images finales. Publication seulement avec l'accord de Gilbert.
+
 La charte visuelle reste une rule (`.claude/rules/style-visuel.md`) : elle s'applique à chaque modification, alors que les skills sont des méthodes qu'on lance au besoin.
